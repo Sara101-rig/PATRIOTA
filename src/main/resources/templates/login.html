@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PATRIOTA | Iniciar sesión</title>
+  <link rel="stylesheet" th:href="@{/css/auth-experience.css}">
+  <link rel="stylesheet" th:href="@{/css/auth-light-animation.css(v=6)}">
+  <link rel="stylesheet" th:href="@{/css/auth-awakening.css}">
+<link rel="stylesheet" th:href="@{/css/patriota-typography.css}"></head>
+<body class="auth-page auth-page--login">
+  <main class="auth-stage">
+    <div class="auth-stage-art" aria-hidden="true">
+      <img class="auth-stage-art__left" th:src="@{/img/auth-stage-left.jpg}" alt="">
+      <img class="auth-stage-art__right" th:src="@{/img/auth-stage-right.jpg}" alt="">
+    </div>
+    <div class="auth-atmosphere" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="auth-light-scene">
+      <svg class="auth-background-star" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 3l14 30 33 4-24 23 6 33-29-16-29 16 6-33L3 37l33-4z"/></svg>
+      <div class="auth-rig"><div class="auth-wire"></div><div class="auth-shade"></div><div class="auth-bulb"></div><div class="auth-cone"></div><button class="auth-cord" type="button" aria-label="Encender la luz PATRIOTA"></button></div>
+      <div class="auth-side-emblem" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M24 3l17 6v14c0 10-7 18-17 22C14 41 7 33 7 23V9z"/><path d="M24 14l3.2 6.8 7.3.9-5.4 5 1.4 7.3L24 30.4l-6.5 3.6 1.4-7.3-5.4-5 7.3-.9z" fill="currentColor" stroke="none"/></svg><b>PATRIOTA</b></div>
+      <p class="auth-light-hint">Tira del cordón para encender</p>
+    </div>
+    <section class="auth-card" aria-labelledby="auth-title">
+      <div class="auth-card__edge" aria-hidden="true"></div>
+      <div class="auth-brand">
+        <span class="auth-brand__shield"><svg viewBox="0 0 64 72" aria-hidden="true"><path d="M8 7h48v35L32 66 8 42z"/><path class="auth-brand__star" d="m32 15 5.1 10.4 11.5 1.7-8.3 8.1 2 11.5L32 41.3l-10.3 5.4 2-11.5-8.3-8.1 11.5-1.7z"/></svg></span>
+        <span class="auth-brand__word">PATRIOTA<small>CONFECCIÓN MILITAR</small></span>
+      </div>
+      <p class="auth-kicker">ACCESO SEGURO · PATRIOTA</p>
+      <h1 id="auth-title">Bienvenida, bienvenido</h1>
+      <p class="auth-intro">Inicia sesión para continuar</p>
+      <p class="auth-message auth-message--error" role="alert" th:if="${errorLogin}" th:text="${errorLogin}"></p>
+      <p class="auth-message" role="status" th:if="${cuentaCreada}" th:text="${cuentaCreada}"></p>
+      <p class="auth-message" role="status" th:if="${mensajeCarrito}" th:text="${mensajeCarrito}"></p>
+      <p class="auth-message" role="status" th:if="${passwordActualizado}">Tu contraseña se actualizó. Ya puedes iniciar sesión.</p>
+      <form class="auth-form" th:action="@{/login}" method="post">
+        <input th:if="${param.continuar != null}" type="hidden" name="continuar" value="carrito">
+        <label class="auth-field"><span>Correo electrónico</span><span class="auth-input"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><input type="email" id="correo" name="correo" placeholder="correo@ejemplo.com" autocomplete="email" required></span></label>
+        <label class="auth-field"><span>Contraseña</span><span class="auth-input"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input type="password" id="password" name="password" placeholder="Ingresa tu contraseña" autocomplete="current-password" required><button class="auth-password-toggle" type="button" data-toggle-password="password" aria-label="Mostrar contraseña"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+        <div class="auth-options"><label class="auth-check"><input type="checkbox" name="recordarme"><span>Recordarme</span></label><a th:href="@{/recuperar}">¿Olvidaste tu contraseña?</a></div>
+        <button class="auth-submit" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M21 4v16"/></svg>INGRESAR</button>
+      </form>
+      <div class="auth-divider"><span></span><b>✦</b><span></span></div>
+      <a class="auth-secondary" th:href="@{/registro}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 19a6 6 0 0 0-12 0M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M19 8v6M22 11h-6"/></svg>Crear una cuenta</a>
+      <p class="auth-secure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 22 8-4V6l-8-4-8 4v12z"/><path d="m8 12 3 3 5-6"/></svg><span>Acceso seguro</span><i>•</i><span>PATRIOTA</span></p>
+    </section>
+  </main>
+  <footer class="auth-benefits"><div><b>◈</b>Compra segura</div><div><b>➜</b>Envíos a todo el país</div><div><b>✥</b>Calidad garantizada</div><div><b>♧</b>Soporte personalizado</div><strong>VISTE TU PASIÓN, LLEVA TU ACTITUD</strong></footer>
+  <script th:src="@{/JavaScript/auth-experience.js}" defer></script>
+</body>
+</html>

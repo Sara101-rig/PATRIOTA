@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PATRIOTA | Crear cuenta</title>
+  <link rel="stylesheet" th:href="@{/css/auth-experience.css}">
+  <link rel="stylesheet" th:href="@{/css/auth-light-animation.css(v=8)}">
+  <link rel="stylesheet" th:href="@{/css/auth-register-layout.css}">
+<link rel="stylesheet" th:href="@{/css/patriota-typography.css}"></head>
+<body class="auth-page auth-page--register">
+  <main class="auth-stage">
+    <div class="auth-stage-art" aria-hidden="true">
+      <img class="auth-stage-art__left" th:src="@{/img/auth-stage-left.jpg}" alt="">
+      <img class="auth-stage-art__right" th:src="@{/img/auth-stage-right.jpg}" alt="">
+    </div>
+    <div class="auth-atmosphere" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="auth-light-scene">
+      <svg class="auth-background-star" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 3l14 30 33 4-24 23 6 33-29-16-29 16 6-33L3 37l33-4z"/></svg>
+      <div class="auth-rig"><div class="auth-wire"></div><div class="auth-shade"></div><div class="auth-bulb"></div><div class="auth-cone"></div><button class="auth-cord" type="button" aria-label="Encender la luz PATRIOTA"></button></div>
+      <div class="auth-side-emblem" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M24 3l17 6v14c0 10-7 18-17 22C14 41 7 33 7 23V9z"/><path d="M24 14l3.2 6.8 7.3.9-5.4 5 1.4 7.3L24 30.4l-6.5 3.6 1.4-7.3-5.4-5 7.3-.9z" fill="currentColor" stroke="none"/></svg><b>PATRIOTA</b></div>
+      <p class="auth-light-hint">Tira del cordón para encender</p>
+    </div>
+    <section class="auth-card auth-card--register" aria-labelledby="auth-title">
+      <div class="auth-card__edge" aria-hidden="true"></div>
+      <div class="auth-brand"><span class="auth-brand__shield"><svg viewBox="0 0 64 72" aria-hidden="true"><path d="M8 7h48v35L32 66 8 42z"/><path class="auth-brand__star" d="m32 15 5.1 10.4 11.5 1.7-8.3 8.1 2 11.5L32 41.3l-10.3 5.4 2-11.5-8.3-8.1 11.5-1.7z"/></svg></span><span class="auth-brand__word">PATRIOTA<small>CONFECCIÓN MILITAR</small></span></div>
+      <p class="auth-kicker">ÚNETE A NUESTRA MISIÓN</p>
+      <h1 id="auth-title">Crear cuenta</h1>
+      <p class="auth-intro">Regístrate para comprar y seguir tus pedidos.</p>
+      <p class="auth-message auth-message--error" role="alert" th:if="${errorRegistro}" th:text="${errorRegistro}"></p>
+      <form class="auth-form auth-form--register" th:action="@{/registro}" th:object="${registroForm}" method="post">
+        <section class="auth-register-section" aria-labelledby="register-personal-title">
+          <h2 class="auth-register-section__title" id="register-personal-title">Datos personales</h2>
+          <div class="auth-grid auth-grid--six">
+            <label class="auth-field auth-span-3" data-auth-step="1"><span>Nombre</span><span class="auth-input"><input id="nombre" th:field="*{nombre}" autocomplete="given-name" required></span><small class="auth-field-error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></small></label>
+            <label class="auth-field auth-span-3" data-auth-step="2"><span>Apellido</span><span class="auth-input"><input id="apellido" th:field="*{apellido}" autocomplete="family-name" required></span><small class="auth-field-error" th:if="${#fields.hasErrors('apellido')}" th:errors="*{apellido}"></small></label>
+            <label class="auth-field auth-span-2" data-auth-step="3"><span>Tipo de documento</span><span class="auth-input"><select id="tipoDocumento" th:field="*{tipoDocumento}" required><option value="">Selecciona</option><option value="1">Cédula de ciudadanía</option><option value="2">Tarjeta de identidad</option><option value="3">Cédula de extranjería</option><option value="4">Pasaporte</option></select></span></label>
+            <label class="auth-field auth-span-2" data-auth-step="4"><span>Número de identidad</span><span class="auth-input"><input id="numeroIdentidad" th:field="*{numeroIdentidad}" inputmode="numeric" autocomplete="off" maxlength="10" pattern="[0-9]{6,10}" data-digits-only="10" title="Entre 6 y 10 dígitos" required></span><small class="auth-field-error" th:if="${#fields.hasErrors('numeroIdentidad')}" th:errors="*{numeroIdentidad}"></small></label>
+            <label class="auth-field auth-span-2" data-auth-step="5"><span>Fecha de nacimiento</span><span class="auth-input"><input id="fechaNacimiento" type="date" th:field="*{fechaNacimiento}" th:attr="max=${fechaNacimientoMaxima}" required></span><small class="auth-field-hint">El año debe ser anterior al año actual.</small><small class="auth-field-error" th:if="${#fields.hasErrors('fechaNacimiento')}" th:errors="*{fechaNacimiento}"></small></label>
+          </div>
+        </section>
+        <section class="auth-register-section" aria-labelledby="register-contact-title">
+          <h2 class="auth-register-section__title" id="register-contact-title">Contacto</h2>
+          <div class="auth-grid auth-grid--six">
+            <label class="auth-field auth-span-4" data-auth-step="6"><span>Correo electrónico</span><span class="auth-input"><input id="correo" type="email" th:field="*{correo}" autocomplete="email" maxlength="100" pattern="[^@ ]+@[Gg][Mm][Aa][Ii][Ll][.][Cc][Oo][Mm]" title="Usa una dirección @gmail.com" required></span><small class="auth-field-error" th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}"></small></label>
+            <label class="auth-field auth-span-2" data-auth-step="7"><span>Teléfono</span><span class="auth-input"><input id="telefono" type="tel" th:field="*{telefono}" autocomplete="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{7,10}" data-digits-only="10" title="Entre 7 y 10 dígitos" required></span><small class="auth-field-error" th:if="${#fields.hasErrors('telefono')}" th:errors="*{telefono}"></small></label>
+            <label class="auth-field auth-span-6" data-auth-step="8"><span>Dirección</span><span class="auth-input"><input id="direccion" th:field="*{direccion}" autocomplete="street-address" required></span></label>
+          </div>
+        </section>
+        <section class="auth-register-section" aria-labelledby="register-security-title">
+          <h2 class="auth-register-section__title" id="register-security-title">Seguridad</h2>
+          <div class="auth-grid auth-grid--six">
+            <label class="auth-field auth-span-6" data-auth-step="9"><span>Contraseña</span><span class="auth-input"><input id="contrasena" type="password" th:field="*{contrasena}" minlength="8" autocomplete="new-password" required><button class="auth-password-toggle" type="button" data-toggle-password="contrasena" aria-label="Mostrar contraseña"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></span><small class="auth-field-hint">Usa al menos 8 caracteres.</small><small class="auth-field-error" th:if="${#fields.hasErrors('contrasena')}" th:errors="*{contrasena}"></small></label>
+          </div>
+        </section>
+        <label class="auth-field auth-consent"><span class="auth-consent__check"><input type="checkbox" th:field="*{aceptaTratamientoDatos}" required></span><span>Acepto el tratamiento de mis datos personales para gestionar mi cuenta, compras, entregas y reportes. Consulté la <a th:href="@{/politica-datos}" target="_blank" rel="noopener">política de tratamiento de datos</a>.</span></label>
+        <small class="auth-field-error" th:if="${#fields.hasErrors('aceptaTratamientoDatos')}" th:errors="*{aceptaTratamientoDatos}"></small>
+        <button class="auth-submit" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 10V5l7 7-7 7v-5H3v-4z"/></svg>CREAR CUENTA</button>
+      </form>
+      <a class="auth-secondary auth-secondary--back" th:href="@{/login}">Ya tengo cuenta · Iniciar sesión</a>
+      <p class="auth-secure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 22 8-4V6l-8-4-8 4v12z"/><path d="m8 12 3 3 5-6"/></svg><span>Registro seguro</span><i>•</i><span>PATRIOTA</span></p>
+    </section>
+  </main>
+  <footer class="auth-benefits"><div><b>◈</b>Compra segura</div><div><b>➜</b>Envíos a todo el país</div><div><b>✥</b>Calidad garantizada</div><div><b>♧</b>Soporte personalizado</div><strong>VISTE TU PASIÓN, LLEVA TU ACTITUD</strong></footer>
+  <script th:src="@{/JavaScript/auth-experience.js}" defer></script>
+  <script th:src="@{/JavaScript/numeric-fields.js}" defer></script>
+</body>
+</html>

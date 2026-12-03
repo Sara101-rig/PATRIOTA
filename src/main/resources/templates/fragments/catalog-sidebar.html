@@ -1,0 +1,10 @@
+<aside class="catalog-rail" th:fragment="sidebar" aria-label="Navegación del cliente">
+  <a class="catalog-rail__brand" th:href="@{/}" aria-label="PATRIOTA, inicio"><span class="catalog-rail__mark">P★</span><b>PATRIOTA</b><small>ROPA DEPORTIVA MILITAR</small></a>
+  <nav>
+    <a class="is-current" th:href="@{/catalogo}"><span>▦</span>Catálogo</a>
+    <a th:if="${session.usuarioId != null and session.rolUsuario == 3}" th:href="@{/mis-pedidos}"><span>◇</span>Mis pedidos</a>
+    <a th:if="${session.usuarioId != null and session.rolUsuario == 3}" th:href="@{/perfil}"><span>♙</span>Mi cuenta</a>
+    <a th:if="${session.usuarioId != null and session.rolUsuario == 1}" th:href="@{/admin/panel}"><span>⌂</span>Administración</a>
+    <a th:if="${session.usuarioId != null and session.rolUsuario == 2}" th:href="@{/vendedor/pedidos}"><span>⌂</span>Panel de vendedor</a>
+  </nav>
+</aside>

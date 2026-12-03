@@ -1,0 +1,9 @@
+.catalogo-tienda-page{min-height:100vh;background:#d5d1c5;color:#192019;font-family:"DM Sans",Arial,sans-serif}
+.catalogo-tienda-page .catalogo-patriota{width:min(1320px,calc(100% - 48px));margin:0 auto;padding:30px 0 54px}
+.catalogo-tienda-page .catalogo-patriota__intro{min-height:140px;margin-bottom:20px;padding:24px 28px}
+.catalogo-tienda-page .catalogo-patriota__intro h1{font-size:clamp(30px,4vw,45px)}
+.catalogo-tienda-page .catalogo-search{max-width:none}
+.catalogo-tienda-page .catalogo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.catalogo-tienda-page .catalogo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.catalogo-tienda-page .catalogo-patriota{width:min(100% - 26px,520px);padding-top:24px}.catalogo-tienda-page .catalogo-patriota__intro{padding:18px}.catalogo-tienda-page .catalogo-patriota__intro h1{font-size:32px}}
+@media(max-width:430px){.catalogo-tienda-page .catalogo-grid{grid-template-columns:1fr}}

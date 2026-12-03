@@ -1,0 +1,284 @@
+/* Unifica las pantallas administrativas con la escala visual de Resumen. */
+body.admin-operations-page {
+  --admin-text: #20231b;
+  --admin-muted: #66665b;
+  --admin-line: #d4c9ad;
+  min-height: 100vh;
+  color: var(--admin-text);
+  background: linear-gradient(110deg, #e7e1d2e8, #eee9d9df 58%, #e4ddc9df), url('/img/patriota-home-montanas.png') center top / cover fixed !important;
+  font-family: 'DM Sans', Arial, sans-serif !important;
+}
+
+body.admin-operations-page .admin-rail {
+  width: 248px !important;
+  padding: 24px 16px 20px !important;
+  background: radial-gradient(ellipse at 50% 72%, #39432c 0, transparent 33%), linear-gradient(155deg, #202419, #10140e 75%) !important;
+  border-right: 1px solid #9c884a55 !important;
+  box-shadow: 6px 0 22px #15181018 !important;
+}
+body.admin-operations-page .admin-rail__brand {
+  min-height: 139px !important;
+  height: 139px;
+  gap: 3px;
+}
+body.admin-operations-page .admin-rail__brand img {
+  width: 55px !important;
+  height: 55px !important;
+  padding: 5px;
+  object-fit: contain !important;
+  border: 1px solid #bba554;
+  border-radius: 50%;
+  background: #20291b;
+}
+body.admin-operations-page .admin-rail__brand > span {
+  color: #e4ca78 !important;
+  font: italic 800 22px 'DM Sans', Arial, sans-serif !important;
+  letter-spacing: .035em !important;
+}
+body.admin-operations-page .admin-rail__brand small {
+  margin-top: 3px;
+  color: #d3c797 !important;
+  font: 800 8px 'DM Sans', Arial, sans-serif !important;
+  letter-spacing: .25em !important;
+}
+body.admin-operations-page .admin-rail > p {
+  margin: 19px 12px 9px !important;
+  color: #b4aa78 !important;
+  font-size: 10px !important;
+  letter-spacing: .16em !important;
+}
+body.admin-operations-page .admin-rail nav { gap: 8px !important; }
+body.admin-operations-page .admin-rail nav a {
+  min-height: 55px !important;
+  padding: 0 16px !important;
+  gap: 11px !important;
+  border: 1px solid transparent !important;
+  border-radius: 13px !important;
+  color: #f5f0df !important;
+  font: 600 12px/1.3 'DM Sans', Arial, sans-serif !important;
+}
+body.admin-operations-page .admin-rail nav .admin-rail__icon {
+  flex: 0 0 26px;
+  width: 26px !important;
+  color: #dec47a !important;
+  font-size: 21px !important;
+}
+body.admin-operations-page .admin-rail nav .admin-rail__label {
+  flex: 1 1 auto;
+  width: auto !important;
+  min-width: 0;
+  color: inherit !important;
+  text-align: left;
+}
+body.admin-operations-page .admin-rail nav a:hover,
+body.admin-operations-page .admin-rail nav a:focus-visible,
+body.admin-operations-page .admin-rail nav a.is-active {
+  border-color: #8c7a43 !important;
+  background: linear-gradient(105deg, #4b5338, #343c2b) !important;
+  color: #fff3bd !important;
+  box-shadow: inset 0 0 0 1px #b99d4b22 !important;
+}
+
+body.admin-operations-page .admin-rail__footer {
+  min-height: 0 !important;
+  margin-top: auto;
+  padding: 0 !important;
+  display: block !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #f4f0df !important;
+  text-align: left !important;
+}
+body.admin-operations-page .admin-rail__profile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 15px 6px;
+  border-top: 1px solid #77724a66;
+}
+body.admin-operations-page .admin-rail__avatar {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e4cf8655;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #c9ad50, #79652d);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+}
+body.admin-operations-page .admin-rail__profile b,
+body.admin-operations-page .admin-rail__profile small { display: block; }
+body.admin-operations-page .admin-rail__profile b { font-size: 14px; }
+body.admin-operations-page .admin-rail__profile small { margin-top: 2px; color: #bbb797; font-size: 12px; }
+body.admin-operations-page .admin-rail__logout {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  border: 0 !important;
+}
+body.admin-operations-page .admin-rail__logout button {
+  min-height: 53px !important;
+  justify-content: flex-start !important;
+  padding: 0 17px !important;
+  border-color: #424632 !important;
+  border-radius: 12px !important;
+  background: transparent !important;
+  color: #f4f0e4 !important;
+  font: 600 13px 'DM Sans', Arial, sans-serif !important;
+}
+body.admin-operations-page .admin-rail__logout button span { color: #dfd09e !important; }
+
+body.admin-operations-page .admin-ops-topbar {
+  position: sticky;
+  top: 0;
+  min-height: 62px !important;
+  margin-left: 248px !important;
+  padding: 0 32px !important;
+  justify-content: flex-start !important;
+  gap: 19px !important;
+  background: linear-gradient(90deg, #11170ff2, #1d2519ec) !important;
+  border-bottom: 1px solid #a88d3f72 !important;
+  color: #f3efdf !important;
+  box-shadow: 0 5px 18px #05070455 !important;
+  font-size: 14px !important;
+}
+body.admin-operations-page .admin-consistency-topbar::before { content: none !important; display: none !important; }
+body.admin-operations-page .admin-consistency-menu {
+  width: 35px;
+  height: 35px;
+  flex: 0 0 35px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-right: 1px solid #77724a66;
+  background: transparent;
+  color: #e4ca78;
+  cursor: pointer;
+}
+body.admin-operations-page .admin-consistency-menu svg,
+body.admin-operations-page .admin-consistency-notifications svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+body.admin-operations-page .admin-consistency-crumb { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+body.admin-operations-page .admin-consistency-crumb a { color: #d2cfbf; text-decoration: none; }
+body.admin-operations-page .admin-consistency-crumb > span { color: #d0b85d; }
+body.admin-operations-page .admin-consistency-crumb b { color: #f4f0df; }
+body.admin-operations-page .admin-consistency-notifications { position: relative; width: 37px; height: 40px; display: grid; place-items: center; color: #dfc360; }
+body.admin-operations-page .admin-consistency-notifications > span { position: absolute; top: 0; right: 1px; width: 16px; height: 16px; display: grid; place-items: center; border-radius: 50%; background: #c83c31; color: white; font-size: 10px; font-weight: 800; }
+body.admin-operations-page .admin-consistency-user { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+body.admin-operations-page .admin-consistency-user .admin-rail__avatar { width: 39px; height: 39px; flex-basis: 39px; box-shadow: 0 0 0 2px #e4cf8655; }
+body.admin-operations-page .admin-consistency-user b,
+body.admin-operations-page .admin-consistency-user small { display: block; }
+body.admin-operations-page .admin-consistency-user b { font-size: 14px; }
+body.admin-operations-page .admin-consistency-user small { margin-top: 2px; color: #dfc360; font-size: 10px; font-weight: 800; letter-spacing: .08em; }
+
+body.admin-operations-page .admin-ops-content {
+  min-height: calc(100vh - 62px) !important;
+  margin: 0 0 0 248px !important;
+  padding: 23px 28px 40px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #20231b !important;
+  font: 400 15px/1.55 'DM Sans', Arial, sans-serif !important;
+}
+body.admin-operations-page .admin-ops-content > .patriota-back-link {
+  width: max-content;
+  margin: 0 0 16px;
+  padding: 8px 13px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #d5c9a8;
+  border-radius: 999px;
+  background: #f5f0e2;
+  color: #293622 !important;
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none !important;
+}
+body.admin-operations-page .admin-ops-content > .patriota-back-link:hover { border-color: #b69a43; background: #ece3c9; }
+body.admin-operations-page .admin-ops-content h1,
+body.admin-operations-page .admin-ops-content .module-hero h1,
+body.admin-operations-page .admin-ops-content .vendor-hero h1,
+body.admin-operations-page .admin-ops-content .admin-products-hero h1,
+body.admin-operations-page .admin-ops-content .seller-page-intro h1 {
+  color: #202319 !important;
+  font: 800 clamp(32px, 3vw, 46px)/1.12 'Playfair Display', 'DM Sans', Arial, sans-serif !important;
+  letter-spacing: -.035em !important;
+}
+body.admin-operations-page .admin-ops-content .module-kicker,
+body.admin-operations-page .admin-ops-content .vendor-kicker,
+body.admin-operations-page .admin-ops-content .patriota-kicker {
+  color: #987b32 !important;
+  font: 800 12px/1.4 'DM Sans', Arial, sans-serif !important;
+  letter-spacing: .14em !important;
+}
+body.admin-operations-page .admin-ops-content h2 { font: 700 21px/1.3 'Playfair Display', 'DM Sans', Arial, sans-serif !important; }
+body.admin-operations-page .admin-ops-content h3 { font: 700 17px/1.3 'Playfair Display', 'DM Sans', Arial, sans-serif !important; }
+body.admin-operations-page .admin-ops-content .module-hero > p:last-child,
+body.admin-operations-page .admin-ops-content .vendor-hero > p:last-child,
+body.admin-operations-page .admin-ops-content .admin-products-hero > p:last-child,
+body.admin-operations-page .admin-ops-content .seller-page-intro > p:last-child { color: #55564a !important; font-size: 16px !important; }
+body.admin-operations-page .admin-ops-content p,
+body.admin-operations-page .admin-ops-content label,
+body.admin-operations-page .admin-ops-content input,
+body.admin-operations-page .admin-ops-content select,
+body.admin-operations-page .admin-ops-content textarea,
+body.admin-operations-page .admin-ops-content button,
+body.admin-operations-page .admin-ops-content table { font-family: 'DM Sans', Arial, sans-serif; }
+body.admin-operations-page .admin-ops-content label,
+body.admin-operations-page .admin-ops-content .module-form label,
+body.admin-operations-page .admin-ops-content .admin-form-grid label,
+body.admin-operations-page .admin-ops-content .vendor-field { font-size: 13px !important; }
+body.admin-operations-page .admin-ops-content input,
+body.admin-operations-page .admin-ops-content select,
+body.admin-operations-page .admin-ops-content textarea { font-size: 15px !important; }
+body.admin-operations-page .admin-ops-content button { font-size: 14px; }
+body.admin-operations-page .admin-ops-content .module-table,
+body.admin-operations-page .admin-ops-content .admin-products-table { font-size: 14px !important; }
+body.admin-operations-page .admin-ops-content .module-table th,
+body.admin-operations-page .admin-ops-content .module-table td,
+body.admin-operations-page .admin-ops-content .admin-products-table th,
+body.admin-operations-page .admin-ops-content .admin-products-table td { font-size: 14px !important; }
+body.admin-operations-page .admin-ops-content .module-section-label { font-size: 11px !important; }
+body.admin-operations-page .admin-ops-content .module-table-heading > div > p:last-child,
+body.admin-operations-page .admin-ops-content .vendor-management-card > p,
+body.admin-operations-page .admin-ops-content .vendor-account-card p { font-size: 13px !important; }
+body.admin-operations-page .admin-ops-content .admin-product-kpi small { font-size: 13px !important; }
+
+body.admin-operations-page.admin-nav-collapsed .admin-rail { width: 84px !important; padding: 18px 9px !important; }
+body.admin-operations-page.admin-nav-collapsed .admin-rail__brand { min-height: 82px !important; height: 82px; }
+body.admin-operations-page.admin-nav-collapsed .admin-rail__brand img { width: 48px !important; height: 48px !important; }
+body.admin-operations-page.admin-nav-collapsed .admin-rail__brand > span,
+body.admin-operations-page.admin-nav-collapsed .admin-rail > p,
+body.admin-operations-page.admin-nav-collapsed .admin-rail__profile > span:last-child,
+body.admin-operations-page.admin-nav-collapsed .admin-rail__logout button { font-size: 0 !important; }
+body.admin-operations-page.admin-nav-collapsed .admin-rail__footer { display: block !important; }
+body.admin-operations-page.admin-nav-collapsed .admin-rail__profile { justify-content: center; padding: 10px 0; }
+body.admin-operations-page.admin-nav-collapsed .admin-rail__profile .admin-rail__avatar { width: 46px; height: 46px; flex-basis: 46px; }
+body.admin-operations-page.admin-nav-collapsed .admin-rail__logout button { min-height: 48px !important; justify-content: center !important; padding: 0 !important; }
+body.admin-operations-page.admin-nav-collapsed .admin-rail__logout button span { font-size: 22px !important; }
+body.admin-operations-page.admin-nav-collapsed .admin-ops-topbar,
+body.admin-operations-page.admin-nav-collapsed .admin-ops-content { margin-left: 84px !important; }
+
+@media (max-width: 860px) {
+  body.admin-operations-page { background-attachment: scroll !important; }
+  body.admin-operations-page .admin-ops-content { padding: 20px 18px 34px !important; }
+}
+@media (max-width: 760px) {
+  body.admin-operations-page .admin-rail { width: min(280px, 86vw) !important; padding: 18px 15px !important; }
+  body.admin-operations-page .admin-rail__brand { min-height: 120px !important; height: 120px; }
+  body.admin-operations-page .admin-rail__brand img { width: 82px !important; height: 65px !important; }
+  body.admin-operations-page .admin-rail__brand > span { font-size: 19px !important; }
+  body.admin-operations-page .admin-rail__profile > span:last-child { display: block !important; }
+  body.admin-operations-page .admin-rail__logout button { justify-content: flex-start !important; font-size: 13px !important; }
+  body.admin-operations-page.admin-nav-collapsed .admin-rail__logout button { font-size: 13px !important; }
+  body.admin-operations-page .admin-ops-topbar,
+  body.admin-operations-page .admin-ops-content,
+  body.admin-operations-page.admin-nav-collapsed .admin-ops-topbar,
+  body.admin-operations-page.admin-nav-collapsed .admin-ops-content { margin-left: 0 !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.admin-operations-page *, body.admin-operations-page *::before, body.admin-operations-page *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

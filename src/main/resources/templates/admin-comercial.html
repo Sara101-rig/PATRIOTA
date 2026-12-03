@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solicitudes mayoristas | PATRIOTA</title>
+  <link rel="stylesheet" th:href="@{/css/global-header.css(v=2)}">
+  <link rel="stylesheet" th:href="@{/css/admin-operations.css(v=9)}">
+  <link rel="stylesheet" th:href="@{/css/admin-listados.css(v=3)}">
+  <link rel="stylesheet" th:href="@{/css/admin-pages-theme.css(v=4)}">
+  <link rel="stylesheet" th:href="@{/css/admin-management-scale.css(v=7)}">
+<link rel="stylesheet" th:href="@{/css/patriota-typography.css}">  <link rel="stylesheet" th:href="@{/css/admin-consistency.css(v=4)}"></head>
+<body class="admin-operations-page admin-module-page">
+  <div th:replace="~{fragments/admin-navigation :: sidebar}"></div>
+  <div th:replace="~{fragments/admin-navigation :: topbar}"></div>
+  <main class="admin-ops-content admin-module-content"><a class="patriota-back-link" th:href="@{/admin/panel}">← Volver al resumen</a>
+    <header class="module-hero module-hero--majoristas">
+      <p class="module-kicker">MAYORISTAS <span></span></p>
+      <h1>Solicitudes mayoristas</h1>
+      <p>Gestiona las solicitudes desde 6 prendas y aprueba su cotización.</p>
+    </header>
+    <p class="module-alert module-alert--success" th:if="${mensajeAdmin}" th:text="${mensajeAdmin}" role="status"></p>
+    <p class="module-alert module-alert--error" th:if="${errorComercial}" th:text="${errorComercial}" role="alert"></p>
+
+    <section class="module-rule-card">
+      <div><span class="module-rule-icon">◆</span><div><h2>Regla de descuento mayorista</h2><p>Define el descuento que se aplicará a cada prenda al aprobar.</p></div></div>
+      <form th:action="@{/admin/comercial/descuento}" method="post">
+        <label for="descuento">Descuento por prenda</label>
+        <div class="module-rule-input"><span>$</span><input id="descuento" name="descuento" type="number" min="0.01" step="0.01" th:value="${descuentoMayorista}" required><button type="submit">Guardar regla</button></div>
+      </form>
+    </section>
+
+    <section class="module-table-card">
+      <div class="module-table-heading"><div><p class="module-section-label">PEDIDOS DE 6 PRENDAS O MÁS</p><h2>Solicitudes pendientes</h2><p>Revisa el detalle y aprueba las cotizaciones mayoristas.</p></div><span class="module-record-count" th:text="|${#lists.size(mayoristasPendientes)} solicitudes|">0 solicitudes</span></div>
+      <div class="module-toolbar">
+        <label class="module-search"><span aria-hidden="true">⌕</span><input id="majoristaSearch" type="search" placeholder="Buscar solicitante o pedido..." aria-label="Buscar solicitud"></label>
+        <label class="module-filter"><span class="sr-only">Filtrar por estado</span><select id="majoristaState"><option value="">Todos los estados</option><option value="pendiente">Pendientes</option></select></label>
+      </div>
+      <div class="module-table-wrap">
+        <table class="module-table">
+          <thead><tr><th>Fecha</th><th>Solicitante</th><th>Correo</th><th>Prendas</th><th>Total preliminar</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody>
+            <th:block th:each="p : ${mayoristasPendientes}">
+              <tr class="majorista-row" th:attr="data-search=${#strings.toLowerCase(p.cliente.nombre + ' ' + p.cliente.apellido + ' ' + p.id)},data-state='pendiente'">
+                <td class="module-date" th:text="${#temporals.format(p.fechaPedido,'dd/MM/yyyy · HH:mm')}">10/11/2026 · 09:24</td>
+                <td><strong th:text="|${p.cliente.nombre} ${p.cliente.apellido}|">Solicitante</strong><small class="module-subline" th:text="|Pedido #${p.id}|">Pedido #0</small></td>
+                <td class="module-email" th:text="${p.cliente.correo}">correo@ejemplo.com</td>
+                <td><span class="module-count-pill" th:text="|${#lists.size(p.detalles)} líneas|">0 líneas</span></td>
+                <td class="module-money" th:text="${#numbers.formatCurrency(p.total)}">$ 0</td>
+                <td><span class="module-status module-status--pending">Pendiente</span></td>
+                <td class="module-actions">
+                  <button type="button" class="module-icon-button" title="Ver prendas" aria-label="Ver prendas" th:attr="aria-controls=|items-${p.id}|" onclick="toggleDetails(this)">◉</button>
+                  <form th:action="@{/admin/comercial/aprobar}" method="post"><input type="hidden" name="pedido" th:value="${p.id}"><button type="submit" class="module-approve-button" th:disabled="${descuentoMayorista == null}" title="Aprobar solicitud" aria-label="Aprobar solicitud">✓</button></form>
+                </td>
+              </tr>
+              <tr class="module-detail-row" th:id="|items-${p.id}|" hidden><td colspan="7"><div class="module-detail-content"><strong>Prendas solicitadas</strong><ul><li th:each="d : ${p.detalles}" th:text="|${d.cantidad} × ${d.nombreProducto} · Talla ${d.talla} · ${d.color}|">Detalle</li></ul><p th:if="${descuentoMayorista == null}" class="module-inline-note">Configura el descuento mayorista para habilitar la aprobación.</p></div></td></tr>
+            </th:block>
+            <tr class="module-empty-row" th:if="${#lists.isEmpty(mayoristasPendientes)}"><td colspan="7"><span class="module-empty-mark">PT</span><strong>No hay solicitudes pendientes</strong><small>Las solicitudes mayoristas aparecerán aquí cuando un cliente envíe un pedido de 6 prendas o más.</small></td></tr>
+            <tr class="module-empty-row" id="majoristaNoResults" hidden><td colspan="7">No se encontraron solicitudes que coincidan con la búsqueda.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="module-table-footer"><span id="majoristaCount" th:text="|Mostrando ${#lists.size(mayoristasPendientes)} solicitudes|">Mostrando solicitudes</span><span>La aprobación aplica la regla de descuento configurada.</span></footer>
+    </section>
+  </main>
+  <script>
+    function toggleDetails(button){const row=document.getElementById(button.getAttribute('aria-controls'));row.hidden=!row.hidden;button.setAttribute('aria-expanded',String(!row.hidden));}
+    (()=>{const input=document.getElementById('majoristaSearch'),select=document.getElementById('majoristaState'),rows=[...document.querySelectorAll('.majorista-row')],empty=document.getElementById('majoristaNoResults'),count=document.getElementById('majoristaCount');const filter=()=>{let n=0;const q=input.value.trim().toLocaleLowerCase('es');rows.forEach(row=>{const show=row.dataset.search.includes(q)&&(!select.value||row.dataset.state===select.value);row.hidden=!show;const detail=document.getElementById(row.querySelector('[aria-controls]')?.getAttribute('aria-controls'));if(detail&&!show)detail.hidden=true;if(show)n++;});empty.hidden=n>0||rows.length===0;count.textContent=`Mostrando ${n} de ${rows.length} solicitudes`;};input.addEventListener('input',filter);select.addEventListener('change',filter);})();
+  </script>
+  <script th:src="@{/JavaScript/admin-operations-menu.js(v=1)}" defer></script>
+</body>
+</html>

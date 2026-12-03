@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mis pedidos | PATRIOTA</title>
+  <link rel="stylesheet" th:href="@{/css/global-header.css(v=2)}">
+  <link rel="stylesheet" th:href="@{/css/catalogo-patriota.css}">
+  <link rel="stylesheet" th:href="@{/css/pedidos-patriota.css(v=4)}">
+  <link rel="stylesheet" th:href="@{/css/patriota-typography.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header(homeNav=false)}"></div>
+<main class="pedido-page mis-pedidos-page">
+  <nav class="orders-breadcrumb" aria-label="Ruta"><a th:href="@{/}">⌂ <span>Inicio</span></a><span aria-hidden="true">›</span><b>Mis pedidos</b></nav>
+  <header class="orders-hero">
+    <span class="orders-hero__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><path d="M10 13h5l4 21h19l5-15H18M22 40h.1M35 40h.1"/></svg></span>
+    <span class="orders-hero__divider" aria-hidden="true"></span>
+    <div><p>Tu cuenta PATRIOTA <i></i></p><h1>Mis <em>pedidos</em></h1><span>Consulta el estado de tus pedidos y mantente al tanto de tus compras.</span></div>
+    <label class="orders-search"><span aria-hidden="true">⌕</span><input id="ordersSearch" type="search" placeholder="Buscar pedido…" aria-label="Buscar pedido"></label>
+    <span class="orders-hero__stripes" aria-hidden="true"></span>
+  </header>
+
+  <p class="pedido-success orders-flash" th:if="${mensajePedido}" th:text="${mensajePedido}" role="status"></p>
+  <p class="pedido-alerta orders-flash" th:if="${errorPedido}" th:text="${errorPedido}" role="alert"></p>
+  <section class="delivery-notice orders-notice" th:if="${entregasProgramadas > 0}" role="status">
+    <span class="delivery-notice__icon" aria-hidden="true">✓</span><div><b>Tu entrega tiene actualizaciones</b><p>Revisa cada pedido para consultar la fecha estimada y el conductor asignado.</p></div>
+  </section>
+
+  <section class="pedido-empty orders-empty" th:if="${#lists.isEmpty(pedidos)}">
+    <span class="pedido-empty__icon" aria-hidden="true">▣</span><h2>Aún no tienes pedidos</h2><p>Cuando confirmes una compra, podrás consultar aquí su estado y los detalles de entrega.</p><a class="pedido-button" th:href="@{/catalogo}">Explorar catálogo <span aria-hidden="true">→</span></a>
+  </section>
+
+  <section class="mis-pedidos-lista orders-list" th:if="${!#lists.isEmpty(pedidos)}" aria-label="Lista de pedidos">
+    <article class="customer-order orders-card" th:each="pedido : ${pedidos}" th:with="estado=${pedido.estadoSeguimiento == 'ENTREGADO' ? 'Entregado' : (pedido.estadoSeguimiento == 'ENVIADO' ? 'En camino' : (pedido.estadoPedido == 'PENDIENTE_COTIZACION' ? 'En revisión' : 'En preparación'))}, firstItem=${!#lists.isEmpty(pedido.detalles) ? pedido.detalles[0] : null}" th:attr="data-order-search=${'pedido ' + pedido.id + ' ' + (firstItem != null ? firstItem.nombreProducto : '')}">
+      <header class="orders-card__bar">
+        <h2 th:text="|Pedido #${pedido.id}|">Pedido #1</h2>
+        <span class="orders-status" th:classappend="${pedido.estadoSeguimiento == 'ENTREGADO' ? 'orders-status--received' : (pedido.estadoSeguimiento == 'ENVIADO' ? 'orders-status--moving' : '')}"><i aria-hidden="true" th:text="${pedido.estadoSeguimiento == 'ENTREGADO' ? '✓' : (pedido.estadoSeguimiento == 'ENVIADO' ? '➤' : '•')}">•</i><span th:text="${estado}">En preparación</span></span>
+      </header>
+      <div class="orders-card__summary">
+        <div class="orders-product" th:if="${firstItem != null}">
+          <img th:if="${firstItem.variante != null and firstItem.variante.producto != null and firstItem.variante.producto.imagenPrincipal != null and !#strings.isEmpty(firstItem.variante.producto.imagenPrincipal)}" th:src="@{/img/{file}(file=${firstItem.variante.producto.imagenPrincipal})}" th:alt="${firstItem.nombreProducto}" loading="lazy">
+          <span class="orders-product__placeholder" th:if="${firstItem.variante == null or firstItem.variante.producto == null or firstItem.variante.producto.imagenPrincipal == null or #strings.isEmpty(firstItem.variante.producto.imagenPrincipal)}" aria-hidden="true">PT</span>
+          <div class="orders-product__copy"><h3 th:text="${firstItem.nombreProducto}">Prenda</h3><p th:text="|Cantidad: ${firstItem.cantidad}|">Cantidad: 1</p><p th:if="${#lists.size(pedido.detalles) == 1}" th:text="|Talla ${firstItem.talla} · ${firstItem.color}|">Talla · Color</p><small th:if="${#lists.size(pedido.detalles) > 1}" th:text="|+ ${#lists.size(pedido.detalles) - 1} productos|">Más productos</small><strong class="orders-total" th:text="${#numbers.formatCurrency(pedido.total)}">$0</strong></div>
+        </div>
+        <div class="orders-address">
+          <div><span aria-hidden="true">▣</span><p><b th:text="${pedido.estadoSeguimiento == 'ENTREGADO' ? 'Entregado' : 'Entrega estimada'}">Entrega estimada</b><br><span th:text="${pedido.fechaEntregaEstimada != null ? #temporals.format(pedido.fechaEntregaEstimada,'d MMM yyyy') : 'Fecha por coordinar'}">Fecha por coordinar</span></p></div>
+          <div><span aria-hidden="true">⌖</span><p><b>Envío a</b><br><span th:text="|${pedido.ciudadEntrega != null ? pedido.ciudadEntrega : 'Ciudad pendiente'} · ${pedido.direccionEntrega}|">Ciudad · Dirección</span></p></div>
+        </div>
+        <div class="orders-card__action"><button class="orders-details-button" type="button" th:attr="aria-controls=|order-details-${pedido.id}|" aria-expanded="false" data-order-toggle>Ver detalles <span aria-hidden="true">›</span></button></div>
+      </div>
+      <div class="orders-details" th:id="|order-details-${pedido.id}|" hidden>
+        <div class="orders-details__top"><span th:text="|Pedido realizado el ${#temporals.format(pedido.fechaPedido,'d MMM yyyy')}|">Fecha del pedido</span><b th:text="|Total ${#numbers.formatCurrency(pedido.total)}|">Total</b></div>
+        <div class="customer-order__progress" aria-label="Progreso del pedido">
+          <span class="is-done"><i>✓</i>Solicitud recibida</span><span th:classappend="${pedido.estadoSeguimiento == 'ENVIADO' or pedido.estadoSeguimiento == 'ENTREGADO' ? 'is-done' : ''}"><i th:text="${pedido.estadoSeguimiento == 'ENVIADO' or pedido.estadoSeguimiento == 'ENTREGADO' ? '✓' : '2'}">2</i>En camino</span><span th:classappend="${pedido.estadoSeguimiento == 'ENTREGADO' ? 'is-done' : ''}"><i th:text="${pedido.estadoSeguimiento == 'ENTREGADO' ? '✓' : '3'}">3</i>Entregado</span>
+        </div>
+        <ul class="customer-order__items"><li th:each="detalle : ${pedido.detalles}"><span><b th:text="${detalle.nombreProducto}">Prenda</b><small th:text="|Ref. ${detalle.referencia} · Talla ${detalle.talla} · ${detalle.color} · Cant. ${detalle.cantidad}|">Detalle</small></span><strong th:text="${#numbers.formatCurrency(detalle.totalLinea)}">$0</strong></li></ul>
+        <div class="orders-delivery" th:if="${pedido.fechaEntregaEstimada != null or pedido.conductorEntrega != null}"><b>Información de entrega</b><span th:if="${pedido.fechaEntregaEstimada != null}" th:text="|Fecha estimada: ${#temporals.format(pedido.fechaEntregaEstimada,'d MMM yyyy')}|">Fecha estimada</span><span th:if="${pedido.conductorEntrega != null and !#strings.isEmpty(pedido.conductorEntrega)}" th:text="|Conductor: ${pedido.conductorEntrega}|">Conductor</span></div>
+        <p class="orders-pending" th:if="${pedido.fechaEntregaEstimada == null and pedido.estadoSeguimiento != 'ENTREGADO'}">El vendedor coordinará la fecha de entrega y te avisará cuando esté confirmada.</p>
+        <div class="orders-details__footer"><span th:text="|Recibe: ${pedido.destinatario} · ${pedido.telefonoEntrega}|">Destinatario</span><a class="orders-fault-link" th:if="${pedido.estadoSeguimiento == 'ENTREGADO'}" th:href="@{/reportar-falla(pedido=${pedido.id})}">Reportar una falla <span aria-hidden="true">→</span></a></div>
+      </div>
+    </article>
+  </section>
+  <p class="orders-search-empty" id="ordersSearchEmpty" hidden>No encontramos pedidos con ese número o producto.</p>
+</main>
+<script>
+const ordersSearch = document.getElementById('ordersSearch');
+const orderCards = [...document.querySelectorAll('.orders-card')];
+const searchEmpty = document.getElementById('ordersSearchEmpty');
+ordersSearch?.addEventListener('input', () => {
+  const query = ordersSearch.value.trim().toLocaleLowerCase('es');
+  let visible = 0;
+  orderCards.forEach((card) => {
+    const matches = (card.dataset.orderSearch || '').toLocaleLowerCase('es').includes(query);
+    card.hidden = !matches;
+    if (matches) visible += 1;
+  });
+  if (searchEmpty) searchEmpty.hidden = !query || visible > 0;
+});
+document.querySelectorAll('[data-order-toggle]').forEach((button) => {
+  button.addEventListener('click', () => {
+    const panel = document.getElementById(button.getAttribute('aria-controls'));
+    const opening = panel.hidden;
+    panel.hidden = !opening;
+    button.setAttribute('aria-expanded', String(opening));
+    button.querySelector('span').textContent = opening ? '⌃' : '›';
+    button.firstChild.textContent = opening ? 'Ocultar detalles ' : 'Ver detalles ';
+  });
+});
+</script>
+</body>
+</html>

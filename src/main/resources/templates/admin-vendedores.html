@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crear vendedor | PATRIOTA</title>
+  <link rel="stylesheet" th:href="@{/css/global-header.css(v=2)}">
+  <link rel="stylesheet" th:href="@{/css/admin-operations.css(v=8)}">
+  <link rel="stylesheet" th:href="@{/css/admin-vendedores.css(v=11)}">
+  <link rel="stylesheet" th:href="@{/css/admin-pages-theme.css(v=4)}">
+  <link rel="stylesheet" th:href="@{/css/admin-management-scale.css(v=7)}">
+<link rel="stylesheet" th:href="@{/css/patriota-typography.css}">  <link rel="stylesheet" th:href="@{/css/admin-consistency.css(v=4)}"></head>
+<body class="admin-operations-page admin-vendors-view">
+  <div th:replace="~{fragments/admin-navigation :: sidebar}"></div>
+  <div th:replace="~{fragments/admin-navigation :: topbar}"></div>
+
+  <main class="admin-ops-content admin-vendor-content"><a class="patriota-back-link" th:href="@{/admin/panel}">← Volver al resumen</a>
+    <header class="vendor-hero">
+      <p class="vendor-kicker">MAYORISTAS <span aria-hidden="true"></span></p>
+      <h1>Crear cuenta de vendedor</h1>
+      <p>Registra un nuevo vendedor en el sistema</p>
+    </header>
+
+    <p class="vendor-feedback vendor-feedback--success" th:if="${mensajeAdmin}" th:text="${mensajeAdmin}" role="status"></p>
+    <p class="vendor-feedback vendor-feedback--error" th:if="${errorVendedor}" th:text="${errorVendedor}" role="alert"></p>
+
+    <form class="vendor-form-card" th:action="@{/admin/vendedores}" th:object="${vendedorForm}" method="post">
+      <div class="vendor-form-layout">
+        <div class="vendor-form-emblem" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><circle cx="24" cy="20" r="9"/><circle cx="43" cy="23" r="7"/><path d="M7 50c0-10 7-17 17-17s17 7 17 17v2H7zM39 36c10-3 18 4 18 14v2H45"/></svg>
+        </div>
+        <div class="vendor-form-fields">
+          <div class="vendor-field-grid">
+            <label class="vendor-field"><span class="vendor-field-label"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1z"/></svg>Nombre</span><input th:field="*{nombre}" placeholder="Ingresa el nombre" autocomplete="given-name" required></label>
+            <label class="vendor-field"><span class="vendor-field-label"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1z"/><path d="M16 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5"/></svg>Apellido</span><input th:field="*{apellido}" placeholder="Ingresa el apellido" autocomplete="family-name" required></label>
+            <label class="vendor-field"><span class="vendor-field-label"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg>Tipo de documento</span><select th:field="*{tipoDocumento}" required><option value="">Selecciona</option><option value="1">Cédula de ciudadanía</option><option value="2">Tarjeta de identidad</option><option value="3">Cédula de extranjería</option><option value="4">Pasaporte</option></select></label>
+            <label class="vendor-field"><span class="vendor-field-label"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Número de identidad</span><input th:field="*{numeroIdentidad}" placeholder="Ingresa el número" inputmode="numeric" autocomplete="off" maxlength="10" pattern="[0-9]{6,10}" data-digits-only="10" required></label>
+            <label class="vendor-field"><span class="vendor-field-label"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Correo</span><input th:field="*{correo}" type="email" placeholder="Ingresa el correo" autocomplete="email" required></label>
+            <label class="vendor-field"><span class="vendor-field-label"><svg viewBox="0 0 24 24"><path d="M6 3h4l2 5-3 2a15 15 0 0 0 5 5l2-3 5 2v4c0 1-1 2-2 2C10 19 5 14 4 5c0-1 1-2 2-2z"/></svg>Teléfono</span><input th:field="*{telefono}" type="tel" placeholder="Ingresa el teléfono" autocomplete="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{7,10}" data-digits-only="10" required></label>
+            <label class="vendor-field"><span class="vendor-field-label"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h3M8 17h7"/></svg>Fecha de nacimiento</span><input th:field="*{fechaNacimiento}" type="date" th:attr="max=${fechaNacimientoMaxima}" title="El año debe ser anterior al año actual" required></label>
+            <label class="vendor-field"><span class="vendor-field-label"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>Contraseña</span><input th:field="*{contrasena}" type="password" placeholder="Ingresa una contraseña" minlength="8" autocomplete="new-password" required></label>
+            <label class="vendor-field"><span class="vendor-field-label"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M9 15l2 2 4-4"/></svg>Confirmar contraseña</span><input th:field="*{confirmarContrasena}" type="password" placeholder="Confirma la contraseña" minlength="8" autocomplete="new-password" required></label>
+          </div>
+
+          <label class="vendor-field vendor-field--address"><span class="vendor-field-label"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg>Dirección</span><input th:field="*{direccion}" placeholder="Ingresa la dirección" autocomplete="street-address" required></label>
+
+          <div class="vendor-form-actions">
+            <button type="submit" class="vendor-button vendor-button--primary"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M17 8v8M13 12h8"/></svg>Crear vendedor</button>
+            <button type="reset" class="vendor-button vendor-button--secondary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 9a7 7 0 0 1 12-2l2 2M4 13l2 2a7 7 0 0 0 12-2"/></svg>Limpiar formulario</button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <section class="vendor-management-card">
+      <div class="vendor-management-decoration vendor-management-decoration--left" aria-hidden="true"></div>
+      <div class="vendor-management-decoration vendor-management-decoration--right" aria-hidden="true"></div>
+      <div class="vendor-management-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 4h20l9 9v11M29 4v10h9M13 22h13M13 27h13M13 32h9"/><circle cx="34" cy="34" r="10"/><path d="m30 34 3 3 6-7"/></svg></div>
+      <h2>Gestiona tus vendedores</h2>
+      <p>Aquí podrás administrar las cuentas de vendedores registrados en el sistema</p>
+      <p class="vendor-empty-state" th:if="${#lists.isEmpty(vendedores)}">Aún no hay cuentas de vendedores registradas.</p>
+      <div class="vendor-account-grid" th:if="${!#lists.isEmpty(vendedores)}">
+        <article class="vendor-account-card" th:each="v : ${vendedores}">
+          <div class="vendor-account-identity"><span class="vendor-account-avatar" th:text="${#strings.substring(v.nombre,0,1)}">V</span><div><h3 th:text="|${v.nombre} ${v.apellido}|">Vendedor</h3><p th:text="${v.correo}">correo@patriota.co</p></div></div>
+          <span class="vendor-account-status">Activo</span>
+          <form th:action="@{/admin/vendedores/desactivar}" method="post" onsubmit="return confirm('¿Desactivar esta cuenta de vendedor?');"><input type="hidden" name="id" th:value="${v.idUsuario}"><button type="submit">Desactivar cuenta</button></form>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script th:src="@{/JavaScript/numeric-fields.js}" defer></script>
+  <script th:src="@{/JavaScript/admin-operations-menu.js(v=1)}" defer></script>
+</body>
+</html>

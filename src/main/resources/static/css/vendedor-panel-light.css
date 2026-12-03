@@ -1,0 +1,74 @@
+/* Paleta beige de los módulos administrativos para las vistas independientes del vendedor. */
+body.seller-page.admin-page{--text:#1d2118;--muted:#6c6a5e;--line:#d5c9ac;--forest:#202b1a;--card:#f7f3e8;min-height:100vh;color:#20231b;background:linear-gradient(180deg,#e9e2cf 0%,#f4f0e3 260px,#e9e2cf 100%)}
+body.seller-page.admin-page .seller-main{background:transparent}
+body.seller-page.admin-page .seller-topbar{background:linear-gradient(110deg,#151b10ed,#222b18eb);border-bottom:1px solid #bda451;color:#f6f0dd;box-shadow:0 5px 15px #181b1430}
+body.seller-page.admin-page .seller-menu-toggle{color:#f0e8ca;border-color:#bda45166}
+body.seller-page.admin-page .seller-crumb a,body.seller-page.admin-page .seller-crumb b{color:#f0ecdf}
+body.seller-page.admin-page .seller-crumb span{color:#c0a854}
+body.seller-page.admin-page .seller-notifications{color:#e3c664}
+body.seller-page.admin-page .seller-user b{color:#f4f0e5}
+body.seller-page.admin-page .seller-content{max-width:1600px;padding-top:27px}
+body.seller-page.admin-page .seller-welcome h1{color:#202319;text-shadow:none}
+body.seller-page.admin-page .seller-welcome h1 span{color:#92772d}
+body.seller-page.admin-page .seller-welcome>p:last-child{color:#55564a}
+body.seller-page.admin-page .seller-page-intro{border-bottom-color:#cfc4a7}
+body.seller-page.admin-page .seller-page-intro h1{color:#202319}
+body.seller-page.admin-page .seller-page-intro>p:last-child{color:#55564a}
+body.seller-page.admin-page .seller-banner{min-height:150px;border:1px solid #c5ad58;border-radius:18px;background:linear-gradient(90deg,#f7f3e8f8 0%,#f3eedfe9 44%,#eee6d2a8 100%),url('/img/patriota-home-montanas.png') center 48%/cover;color:#202319;box-shadow:0 8px 22px #1c20171d}
+body.seller-page.admin-page .seller-banner:after{display:block;content:"";position:absolute;z-index:0;inset:0 0 0 auto;width:28%;background:linear-gradient(133deg,transparent 0 35%,#fff9 35% 39%,transparent 39% 55%,#b59a4c35 55% 60%,transparent 60%)}
+body.seller-page.admin-page .seller-banner__copy h2{color:#202319}
+body.seller-page.admin-page .seller-banner__copy h2 em{color:#92772d}
+body.seller-page.admin-page .seller-banner__copy p{color:#55564a}
+body.seller-page.admin-page .seller-banner__photo{opacity:.12;mix-blend-mode:multiply}
+body.seller-page.admin-page .seller-banner__stripes{z-index:1;opacity:.45}
+body.seller-page.admin-page .seller-stat{border-color:#d4c9ad;border-radius:16px;background:linear-gradient(135deg,#fffefa,#f0ead9);color:#20231b;box-shadow:0 8px 22px #24201618}
+body.seller-page.admin-page .seller-stat:hover{border-color:#bda451;box-shadow:0 11px 25px #8b783325}
+body.seller-page.admin-page .seller-stat__icon{background:linear-gradient(145deg,#35432a,#172015);color:#e3c75d;box-shadow:0 5px 12px #20261530}
+body.seller-page.admin-page .seller-stat__copy b{color:#182015}
+body.seller-page.admin-page .seller-stat__copy small{color:#56594d}
+body.seller-page.admin-page .seller-stat__arrow{color:#8a7130}
+body.seller-page.admin-page .dashboard-card,body.seller-page.admin-page .seller-orders,body.seller-page.admin-page .seller-details,body.seller-page.admin-page .seller-clients-card,body.seller-page.admin-page .dashboard-board-card{border:1px solid #d4c9ad;border-radius:17px;background:#f7f3e8;color:#20231b;box-shadow:0 9px 24px #25201618}
+body.seller-page.admin-page .dashboard-card-heading h2,body.seller-page.admin-page .seller-section-heading h2,body.seller-page.admin-page .seller-detail-heading h2{color:#24291f}
+body.seller-page.admin-page .dashboard-card-heading small,body.seller-page.admin-page .dashboard-chart-labels{color:#737165}
+body.seller-page.admin-page .dashboard-live{border-color:#d7cba9;color:#5d634b}
+body.seller-page.admin-page .dashboard-chart-total{color:#26301e;text-shadow:none}
+body.seller-page.admin-page .dashboard-chart-grid{stroke:#6c6a5e24}
+body.seller-page.admin-page .dashboard-chart-line{stroke:#9d8134;filter:drop-shadow(0 0 4px #bda45165)}
+body.seller-page.admin-page .dashboard-chart-dot{fill:#e4cb72;stroke:#8f7533;filter:none}
+body.seller-page.admin-page .dashboard-status-row>div:first-child{color:#55594c}
+body.seller-page.admin-page .dashboard-status-row b{color:#20251c}
+body.seller-page.admin-page .dashboard-bar{background:#21271b18}
+body.seller-page.admin-page .dashboard-hint{border-left-color:#bda451;background:#eee8d7;color:#666252}
+body.seller-page.admin-page .seller-orders,body.seller-page.admin-page .seller-details{backdrop-filter:blur(12px)}
+body.seller-page.admin-page .seller-table-wrap{border-color:#d4ccb5}
+body.seller-page.admin-page .seller-table th{background:#202a1a;color:#fff8e8}
+body.seller-page.admin-page .seller-table td{border-color:#e2dccb;color:#292b22}
+body.seller-page.admin-page .seller-table tbody tr:hover,body.seller-page.admin-page .seller-table tbody tr.is-selected{background:#eee9db}
+body.seller-page.admin-page .seller-empty,body.seller-page.admin-page .seller-detail-empty{color:#282a22}
+body.seller-page.admin-page .seller-empty p,body.seller-page.admin-page .seller-detail-empty p{color:#737165}
+body.seller-page.admin-page .seller-update-form{background:#eee9dc}
+body.seller-page.admin-page .seller-update-form label{color:#55584e}
+body.seller-page.admin-page .seller-update-form input{border-color:#d5ccb6;background:#fffefa;color:#24291f}
+body.seller-page.admin-page .seller-footer>div{border:1px solid #d0c6a9;background:linear-gradient(110deg,#e7e0ca,#f0ecdf);color:#292b22}
+body.seller-page.admin-page .seller-footer small{color:#666557}
+body.seller-page.admin-page .seller-count-pill{border-color:#d8cfb4;background:#eee8d7;color:#4f5941}
+body.seller-page.admin-page .seller-nav a.is-active{animation:admin-summary-nav-enter .36s ease-out both}
+.seller-live-update-toast{position:fixed;z-index:1100;right:24px;bottom:24px;max-width:min(420px,calc(100vw - 32px));padding:14px 18px;border:1px solid #bda451;border-radius:14px;background:#202a1a;color:#fff8e8;box-shadow:0 12px 32px #161a1280;font-size:.92rem;line-height:1.45;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .22s ease,transform .22s ease}
+.seller-live-update-toast.is-visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){.seller-live-update-toast{transition:none}}
+@media(max-width:560px){body.seller-page.admin-page .seller-content{padding-top:18px}body.seller-page.admin-page .seller-banner{min-height:142px}}
+
+/* Tipografía uniforme y legible en todo el panel del vendedor. */
+body.seller-page.admin-page :not(h1,h2,h3,h4,h5,h6,h1 *,h2 *,h3 *,h4 *,h5 *,h6 *):not(svg):not(path){font-size:14px!important}
+body.seller-page.admin-page :is(h1,h2,h3,h4,h5,h6){font-family:Montserrat,Arial,sans-serif!important}
+body.seller-page.admin-page .seller-stat__copy b{font-size:30px!important}
+body.seller-page.admin-page .dashboard-chart-total{font-size:30px!important}
+body.seller-page.admin-page .seller-stat__icon{font-size:22px!important}
+body.seller-page.admin-page .seller-stat__arrow{font-size:20px!important}
+body.seller-page.admin-page .seller-avatar{font-size:17px!important}
+body.seller-page.admin-page .seller-brand>span{font-size:25px!important}
+body.seller-page.admin-page .seller-brand small{font-size:12px!important}
+body.seller-page.admin-page .seller-sidebar__motto>span{font-size:28px!important}
+@media(max-width:560px){body.seller-page.admin-page .seller-stat__copy b{font-size:25px!important}body.seller-page.admin-page .seller-stat__icon{font-size:19px!important}body.seller-page.admin-page .seller-sidebar__motto>span{font-size:25px!important}}
+
+

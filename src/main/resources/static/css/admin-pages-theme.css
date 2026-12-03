@@ -1,0 +1,86 @@
+/* Acabado compartido de las secciones administrativas basado en Productos. */
+body.admin-operations-page:not(.admin-products-page){
+  --admin-cream:#eee9da;--admin-paper:#f7f3e8;--admin-ink:#191d16;--admin-green:#1b2517;--admin-gold:#c3a64b;
+  min-height:100vh;color:var(--admin-ink);
+  background:linear-gradient(110deg,#e7e1d2e8,#eee9d9df 58%,#e4ddc9df),url('/img/patriota-home-montanas.png') center top/cover fixed;
+}
+body.admin-operations-page:not(.admin-products-page) .admin-rail{width:236px;padding:18px 15px;background:linear-gradient(180deg,#10160df5,#172014f5 58%,#10160ef7),url('/img/patriota-camuflaje.svg') center/440px auto;border-right:1px solid #b69d52;color:#f2eee2}
+body.admin-operations-page:not(.admin-products-page) .admin-rail__brand{min-height:155px}
+body.admin-operations-page:not(.admin-products-page) .admin-rail__brand img{width:106px;height:82px;object-fit:contain}
+body.admin-operations-page:not(.admin-products-page) .admin-rail__brand>span{color:#dec66f;font-size:20px;font-style:italic;letter-spacing:.1em}
+body.admin-operations-page:not(.admin-products-page) .admin-rail nav{gap:7px}
+body.admin-operations-page:not(.admin-products-page) .admin-rail nav a{min-height:52px;padding:10px 12px;gap:12px;border-radius:12px;color:#eee9d8;font-size:13px;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
+body.admin-operations-page:not(.admin-products-page) .admin-rail nav a span{width:27px;color:#dfc76d;font-size:22px}
+body.admin-operations-page:not(.admin-products-page) .admin-rail nav a:hover{transform:translateX(2px);border-color:#c4a744;background:#3a442b;color:#fff0b7}
+body.admin-operations-page:not(.admin-products-page) .admin-rail nav a.is-active{border-color:#c4a744;background:linear-gradient(110deg,#4a512f,#2d3823);color:#fff0b7;box-shadow:0 0 16px #c3a74630,inset 0 0 0 1px #e4cf7730}
+body.admin-operations-page:not(.admin-products-page) .admin-rail__footer{min-height:125px;border-radius:17px}
+body.admin-operations-page:not(.admin-products-page) .admin-ops-topbar{min-height:90px;margin-left:236px;padding:12px clamp(20px,3vw,46px);background:linear-gradient(100deg,#11170ff2,#202b18ed),url('/img/patriota-camuflaje.svg') center/500px auto;color:#f2eddd;border-bottom:1px solid #b69d52;box-shadow:0 8px 20px #11150f30;font-size:13px}
+body.admin-operations-page:not(.admin-products-page) .admin-ops-topbar>a,body.admin-operations-page:not(.admin-products-page) .admin-ops-topbar>a b{color:#f1eddd}
+body.admin-operations-page:not(.admin-products-page) .admin-ops-topbar>a span{color:#d0b85d}
+body.admin-operations-page:not(.admin-products-page) .admin-ops-topbar__badge{padding:9px 15px;color:#dfca7c;font-size:11px}
+body.admin-operations-page:not(.admin-products-page) .admin-ops-topbar__avatar{width:48px;height:48px;font-size:20px}
+body.admin-operations-page:not(.admin-products-page) .admin-ops-content{min-height:calc(100vh - 90px);margin:0 0 0 236px!important;padding:30px clamp(20px,2.6vw,42px) 45px!important;background:linear-gradient(110deg,#e9e3d3ed,#e9e4d6dd 58%,#e4ddc9d9),url('/img/patriota-home-montanas.png') center top/cover fixed;color:#171a13}
+body.admin-operations-page:not(.admin-products-page) .module-hero,body.admin-operations-page:not(.admin-products-page) .vendor-hero{min-height:178px;margin:0 0 17px;padding:28px 34px;border:1px solid #c5b16b;border-radius:22px 22px 12px 22px;background:linear-gradient(100deg,#f7f1e3f5 0%,#f1ead9dc 54%,#ded3b8a6 100%),url('/img/patriota-home-montanas.png') center 48%/cover;box-shadow:0 10px 25px #171a1228;animation:admin-page-entry .55s ease both}
+body.admin-operations-page:not(.admin-products-page) .module-hero:after,body.admin-operations-page:not(.admin-products-page) .vendor-hero:after{width:31%;opacity:.48;background:linear-gradient(135deg,transparent 0 34%,#fff9 34% 38%,transparent 38% 54%,#b49a4a55 54% 59%,transparent 59%)}
+body.admin-operations-page:not(.admin-products-page) .module-kicker,body.admin-operations-page:not(.admin-products-page) .vendor-kicker{color:#a27d2d;font-size:13px;letter-spacing:.12em}
+body.admin-operations-page:not(.admin-products-page) .module-kicker span,body.admin-operations-page:not(.admin-products-page) .vendor-kicker span{background:#c2a44d}
+body.admin-operations-page:not(.admin-products-page) .module-hero h1,body.admin-operations-page:not(.admin-products-page) .vendor-hero h1{color:#10120e;font-size:clamp(34px,3.4vw,48px);line-height:1.08}
+body.admin-operations-page:not(.admin-products-page) .module-hero>p:last-child,body.admin-operations-page:not(.admin-products-page) .vendor-hero>p:last-child{color:#5a5b52;font-size:17px}
+body.admin-operations-page:not(.admin-products-page) .module-rule-card,body.admin-operations-page:not(.admin-products-page) .module-table-card,body.admin-operations-page:not(.admin-products-page) .vendor-form-card,body.admin-operations-page:not(.admin-products-page) .vendor-management-card{border:1px solid #d0c6ac;border-radius:18px 22px 16px 22px;background:linear-gradient(145deg,#faf7ed,#eee8d9);color:#20251a;box-shadow:0 10px 24px #171a1220;animation:admin-page-entry .55s ease both}
+body.admin-operations-page:not(.admin-products-page) .module-table-card{padding:22px 23px 17px}
+body.admin-operations-page:not(.admin-products-page) .module-table{min-width:1000px;font-size:14px}
+body.admin-operations-page:not(.admin-products-page) .module-table thead{background:linear-gradient(110deg,#1b2517,#303b23)}
+body.admin-operations-page:not(.admin-products-page) .module-table th{padding:17px 15px;color:#f6f1df;font-size:13px}
+body.admin-operations-page:not(.admin-products-page) .module-table td{padding:14px 15px;border-top:1px solid #e9e2d1;color:#25291f}
+body.admin-operations-page:not(.admin-products-page) .module-table tbody tr:nth-child(4n+3){background:#f1ecdf}
+body.admin-operations-page:not(.admin-products-page) .module-table tbody tr:hover{background:#eae3cf}
+body.admin-operations-page:not(.admin-products-page) .module-table-heading h2,body.admin-operations-page:not(.admin-products-page) .module-rule-card h2,body.admin-operations-page:not(.admin-products-page) .vendor-management-card h2{color:#20251a}
+body.admin-operations-page:not(.admin-products-page) .module-section-label{color:#888267}
+body.admin-operations-page:not(.admin-products-page) .module-table-heading>div>p:last-child,body.admin-operations-page:not(.admin-products-page) .module-rule-card p,body.admin-operations-page:not(.admin-products-page) .vendor-management-card>p{color:#68685d}
+body.admin-operations-page:not(.admin-products-page) .module-search,body.admin-operations-page:not(.admin-products-page) .module-filter,body.admin-operations-page:not(.admin-products-page) .module-rule-input,body.admin-operations-page:not(.admin-products-page) .vendor-field input,body.admin-operations-page:not(.admin-products-page) .vendor-field select,body.admin-operations-page:not(.admin-products-page) .failure-response-form,body.admin-operations-page:not(.admin-products-page) .failure-response-form select,body.admin-operations-page:not(.admin-products-page) .failure-response-form textarea{border-color:#d4cbb7;background:#fffefa;color:#22261e}
+body.admin-operations-page:not(.admin-products-page) .module-search input,body.admin-operations-page:not(.admin-products-page) .module-filter select{color:#22261e;font-size:14px}
+body.admin-operations-page:not(.admin-products-page) .module-date,body.admin-operations-page:not(.admin-products-page) .module-email,body.admin-operations-page:not(.admin-products-page) .module-subline,body.admin-operations-page:not(.admin-products-page) .module-description{color:#626459}
+body.admin-operations-page:not(.admin-products-page) .module-count-pill{background:#efdfb6;color:#32392a}
+body.admin-operations-page:not(.admin-products-page) .module-status{font-size:12px}
+body.admin-operations-page:not(.admin-products-page) .module-icon-button,body.admin-operations-page:not(.admin-products-page) .module-approve-button{width:36px;height:36px;font-size:15px}
+body.admin-operations-page:not(.admin-products-page) .module-detail-row>td,body.admin-operations-page:not(.admin-products-page) .failure-detail{background:#f5f0e2!important;color:#282b23}
+body.admin-operations-page:not(.admin-products-page) .failure-detail h3,body.admin-operations-page:not(.admin-products-page) .module-detail-content>strong{color:#24291e}
+body.admin-operations-page:not(.admin-products-page) .module-detail-content ul,body.admin-operations-page:not(.admin-products-page) .failure-detail-copy>p:not(.module-section-label){color:#55584e}
+body.admin-operations-page:not(.admin-products-page) .vendor-field,body.admin-operations-page:not(.admin-products-page) .vendor-field-label,body.admin-operations-page:not(.admin-products-page) .failure-response-form label{color:#20251b}
+body.admin-operations-page:not(.admin-products-page) .vendor-field-label svg{stroke:#34402e}
+body.admin-operations-page:not(.admin-products-page) .vendor-account-card{border-color:#d9cfb8;background:#fffefa;color:#25291f}
+body.admin-operations-page:not(.admin-products-page) .vendor-account-card h3{color:#25291f}
+body.admin-operations-page:not(.admin-products-page) .vendor-account-card p{color:#6b695d}
+body.admin-operations-page:not(.admin-products-page) .vendor-management-icon{color:#283722}
+body.admin-operations-page:not(.admin-products-page) .vendor-management-decoration{opacity:.55}
+body.admin-operations-page:not(.admin-products-page) .module-table-footer{color:#55574d}
+@keyframes admin-page-entry{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1050px){body.admin-operations-page:not(.admin-products-page) .admin-rail{width:210px}body.admin-operations-page:not(.admin-products-page) .admin-ops-topbar,body.admin-operations-page:not(.admin-products-page) .admin-ops-content{margin-left:210px!important}}
+@media(max-width:760px){body.admin-operations-page:not(.admin-products-page) .admin-rail{width:auto}body.admin-operations-page:not(.admin-products-page) .admin-ops-topbar{min-height:58px;margin-left:0;padding:8px 14px}body.admin-operations-page:not(.admin-products-page) .admin-ops-content{min-height:calc(100vh - 110px);margin:0!important;padding:20px 14px 35px!important;background-attachment:scroll}body.admin-operations-page:not(.admin-products-page) .module-hero,body.admin-operations-page:not(.admin-products-page) .vendor-hero{min-height:145px;padding:21px}body.admin-operations-page:not(.admin-products-page) .module-hero h1,body.admin-operations-page:not(.admin-products-page) .vendor-hero h1{font-size:clamp(30px,7vw,42px)}}
+@media(prefers-reduced-motion:reduce){body.admin-operations-page:not(.admin-products-page) .module-hero,body.admin-operations-page:not(.admin-products-page) .vendor-hero,body.admin-operations-page:not(.admin-products-page) .module-rule-card,body.admin-operations-page:not(.admin-products-page) .module-table-card,body.admin-operations-page:not(.admin-products-page) .vendor-form-card,body.admin-operations-page:not(.admin-products-page) .vendor-management-card{animation:none}}
+
+/* Menú lateral idéntico en todas las páginas administrativas. */
+body.admin-operations-page .admin-rail{width:252px;padding:24px 16px;background:linear-gradient(180deg,#10160df5,#172014f5 58%,#10160ef7),url('/img/patriota-camuflaje.svg') center/440px auto;border-right:1px solid #b69d52}
+body.admin-operations-page .admin-rail__brand{min-height:155px}
+body.admin-operations-page .admin-rail nav{gap:9px}
+body.admin-operations-page .admin-rail nav a{min-height:68px;padding:12px 16px;gap:14px;border:1px solid transparent;border-radius:18px;color:#eeeadd;font-size:16px;line-height:1.3;transition:background .25s,border-color .25s,box-shadow .25s,transform .25s}
+body.admin-operations-page .admin-rail nav a span{width:28px;color:#dfc76d;font-size:22px}
+body.admin-operations-page .admin-rail nav a:hover,body.admin-operations-page .admin-rail nav a:focus-visible{transform:translateX(2px);border-color:#bda44e;background:linear-gradient(105deg,#4a5132,#303a25);color:#fff1bc;box-shadow:0 5px 18px #0c100a70}
+body.admin-operations-page .admin-rail nav a.is-active{border-color:#c6aa48;background:linear-gradient(105deg,#383b22,#292d1b);color:#fff0b7;box-shadow:inset 3px 0 #e3ca68,0 0 15px #c2a44023;animation:admin-sidebar-active .36s ease-out both}
+body.admin-operations-page .admin-ops-topbar,body.admin-operations-page .admin-ops-content{margin-left:252px!important}
+@keyframes admin-sidebar-active{from{opacity:.7;transform:translateX(-5px);box-shadow:inset 0 0 #e3ca68}to{opacity:1;transform:translateX(0);box-shadow:inset 3px 0 #e3ca68,0 0 15px #c2a44023}}
+@media(max-width:1050px){body.admin-operations-page .admin-rail{width:252px}body.admin-operations-page .admin-ops-topbar,body.admin-operations-page .admin-ops-content{margin-left:252px!important}}
+@media(max-width:760px){body.admin-operations-page .admin-rail{width:auto;padding:9px 12px}body.admin-operations-page .admin-rail nav{gap:4px}body.admin-operations-page .admin-rail nav a{min-height:42px;padding:7px 10px;gap:6px;border-radius:11px;font-size:12px}body.admin-operations-page .admin-rail nav a span{width:auto;font-size:16px}body.admin-operations-page .admin-ops-topbar,body.admin-operations-page .admin-ops-content{margin-left:0!important}}
+@media(prefers-reduced-motion:reduce){body.admin-operations-page .admin-rail nav a.is-active{animation:none}}
+
+/* El área de gestión comparte el mismo fondo beige del resumen y mantiene el cierre accesible. */
+body.admin-operations-page:not(.admin-products-page),body.admin-operations-page.admin-products-page{background:linear-gradient(110deg,#e7e1d2e8,#eee9d9df 58%,#e4ddc9df),url('/img/patriota-home-montanas.png') center top/cover fixed}
+body.admin-operations-page:not(.admin-products-page) .admin-ops-content,body.admin-operations-page.admin-products-page .admin-ops-content{background:linear-gradient(110deg,#e7e1d2e8,#eee9d9df 58%,#e4ddc9df),url('/img/patriota-home-montanas.png') center top/cover fixed}
+body.admin-operations-page .admin-rail{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#88743c #141a11}
+body.admin-operations-page .admin-rail__footer{min-height:0;padding:14px 10px 12px;flex:0 0 auto}
+.admin-rail__logout{width:100%;margin-top:13px;padding-top:12px;border-top:1px solid #81703c}
+.admin-rail__logout button{width:100%;min-height:49px;padding:10px 12px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #81703c;border-radius:11px;background:linear-gradient(145deg,#252b1e,#151a12);color:#f1ead4;font:700 12px 'DM Sans',Arial,sans-serif;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.admin-rail__logout button:hover,.admin-rail__logout button:focus-visible{border-color:#e1c45b;background:linear-gradient(145deg,#3a4029,#20261a);transform:translateY(-1px);outline:none}
+.admin-rail__logout button span{color:#e1c45b;font-size:19px;line-height:1}
+@media(max-width:760px){body.admin-operations-page:not(.admin-products-page),body.admin-operations-page.admin-products-page,body.admin-operations-page:not(.admin-products-page) .admin-ops-content,body.admin-operations-page.admin-products-page .admin-ops-content{background-attachment:scroll}}
+

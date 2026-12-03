@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reportes de fallas | PATRIOTA</title>
+  <link rel="stylesheet" th:href="@{/css/global-header.css(v=2)}">
+  <link rel="stylesheet" th:href="@{/css/admin-operations.css(v=9)}">
+  <link rel="stylesheet" th:href="@{/css/admin-listados.css(v=3)}">
+  <link rel="stylesheet" th:href="@{/css/admin-pages-theme.css(v=4)}">
+  <link rel="stylesheet" th:href="@{/css/admin-management-scale.css(v=7)}">
+<link rel="stylesheet" th:href="@{/css/patriota-typography.css}">  <link rel="stylesheet" th:href="@{/css/admin-consistency.css(v=4)}"></head>
+<body class="admin-operations-page admin-module-page">
+  <div th:replace="~{fragments/admin-navigation :: sidebar}"></div>
+  <div th:replace="~{fragments/admin-navigation :: topbar}"></div>
+  <main class="admin-ops-content admin-module-content"><a class="patriota-back-link" th:href="@{/admin/panel}">← Volver al resumen</a>
+    <header class="module-hero module-hero--fallas">
+      <p class="module-kicker">ATENCIÓN AL CLIENTE <span></span></p>
+      <h1>Reportes de fallas</h1>
+      <p>Revisa las evidencias y responde cada caso con cambio o arreglo.</p>
+    </header>
+    <p class="module-alert module-alert--success" th:if="${mensajeAdmin}" th:text="${mensajeAdmin}" role="status"></p>
+    <p class="module-alert module-alert--error" th:if="${errorReporteAdmin}" th:text="${errorReporteAdmin}" role="alert"></p>
+
+    <section class="module-table-card">
+      <div class="module-table-heading"><div><p class="module-section-label">SERVICIO PATRIOTA</p><h2>Casos reportados</h2><p>Las imágenes son obligatorias para cada reporte recibido.</p></div><span class="module-record-count" th:text="|${#lists.size(reportesAdmin)} reportes|">0 reportes</span></div>
+      <div class="module-toolbar">
+        <label class="module-search"><span aria-hidden="true">⌕</span><input id="failureSearch" type="search" placeholder="Buscar cliente, prenda o descripción..." aria-label="Buscar reporte"></label>
+        <label class="module-filter"><span class="sr-only">Filtrar reportes por estado</span><select id="failureState"><option value="">Todos los estados</option><option value="recibido">Recibidos</option><option value="en_revision">En revisión</option><option value="respondido">Respondidos</option></select></label>
+      </div>
+      <div class="module-table-wrap">
+        <table class="module-table module-table--failures">
+          <thead><tr><th>Fecha</th><th>Cliente / pedido</th><th>Descripción</th><th>Prenda</th><th>Estado</th><th>Responder antes</th><th>Acciones</th></tr></thead>
+          <tbody>
+            <th:block th:each="r : ${reportesAdmin}">
+              <tr class="failure-row" th:attr="data-search=${#strings.toLowerCase(r.cliente.nombre + ' ' + r.cliente.apellido + ' ' + r.descripcion + ' ' + r.pedidoDetalle.nombreProducto)},data-state=${#strings.toLowerCase(r.estado)}">
+                <td class="module-date" th:text="${#temporals.format(r.reportadoEn,'dd/MM/yyyy · HH:mm')}">10/11/2026 · 08:50</td>
+                <td><strong th:text="|${r.cliente.nombre} ${r.cliente.apellido}|">Cliente</strong><small class="module-subline" th:text="|Pedido #${r.pedidoDetalle.pedido.id}|">Pedido #0</small></td>
+                <td class="module-description" th:text="${r.descripcion}">Descripción de la falla</td>
+                <td><strong th:text="${r.pedidoDetalle.nombreProducto}">Prenda</strong><small class="module-subline" th:text="|REF. ${r.pedidoDetalle.referencia} · ${r.pedidoDetalle.talla} / ${r.pedidoDetalle.color}|">REF. 001</small></td>
+                <td><span class="module-status" th:classappend="${r.estado == 'RECIBIDO' ? 'module-status--pending' : (r.estado == 'EN_REVISION' ? 'module-status--review' : 'module-status--resolved')}" th:text="${r.estado == 'RECIBIDO' ? 'Recibido' : (r.estado == 'EN_REVISION' ? 'En revisión' : 'Respondido')}">Recibido</span></td>
+                <td class="module-date" th:text="${r.fechaLimiteRespuesta != null ? #temporals.format(r.fechaLimiteRespuesta,'dd/MM/yyyy') : '—'}">14/11/2026</td>
+                <td class="module-actions"><button type="button" class="module-icon-button" title="Ver evidencia y detalle" aria-label="Ver evidencia y detalle" th:attr="aria-controls=|failure-${r.id}|" onclick="toggleDetails(this)">◉</button></td>
+              </tr>
+              <tr class="module-detail-row" th:id="|failure-${r.id}|" hidden><td colspan="7"><div class="failure-detail">
+                <div class="failure-detail-copy"><p class="module-section-label">DETALLE DEL REPORTE</p><h3 th:text="${r.descripcion}">Descripción</h3><p th:text="|Pedido #${r.pedidoDetalle.pedido.id} · ${r.pedidoDetalle.nombreProducto} · ${r.pedidoDetalle.talla} / ${r.pedidoDetalle.color}|">Detalle</p>
+                  <div class="failure-evidence"><a th:each="foto : ${r.fotos}" th:href="@{/reportes/foto/{id}(id=${foto.id})}" target="_blank" rel="noopener"><img th:src="@{/reportes/foto/{id}(id=${foto.id})}" alt="Evidencia enviada por el cliente" loading="lazy"></a></div>
+                  <div class="failure-response-saved" th:if="${r.respuestaAdministrador != null}"><strong th:text="|Solución registrada: ${r.solucion == 'CAMBIO' ? 'Cambio' : 'Arreglo'}|">Solución registrada</strong><p th:text="${r.respuestaAdministrador}">Respuesta administrativa</p></div>
+                </div>
+                <form class="failure-response-form" th:if="${r.estado == 'RECIBIDO' or r.estado == 'EN_REVISION'}" th:action="@{/admin/reportes/responder}" method="post">
+                  <p class="module-section-label">RESPUESTA DE ADMINISTRACIÓN</p><input type="hidden" name="reporte" th:value="${r.id}">
+                  <label>Solución<select name="solucion" required><option value="">Selecciona cambio o arreglo</option><option value="CAMBIO">Cambio</option><option value="ARREGLO">Arreglo</option></select></label>
+                  <label>Respuesta al cliente<textarea name="respuesta" maxlength="4000" rows="3" placeholder="Describe la solución acordada..." required></textarea></label>
+                  <button type="submit" class="module-submit-button">Guardar respuesta</button>
+                </form>
+              </div></td></tr>
+            </th:block>
+            <tr class="module-empty-row" th:if="${#lists.isEmpty(reportesAdmin)}"><td colspan="7"><span class="module-empty-mark">PT</span><strong>No hay reportes de fallas</strong><small>Cuando un cliente informe un inconveniente, el caso y su evidencia aparecerán aquí.</small></td></tr>
+            <tr class="module-empty-row" id="failureNoResults" hidden><td colspan="7">No se encontraron reportes que coincidan con la búsqueda.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer class="module-table-footer"><span id="failureCount" th:text="|Mostrando ${#lists.size(reportesAdmin)} reportes|">Mostrando reportes</span><span>Las respuestas y soluciones quedan guardadas en el historial del pedido.</span></footer>
+    </section>
+  </main>
+  <script>
+    function toggleDetails(button){const row=document.getElementById(button.getAttribute('aria-controls'));row.hidden=!row.hidden;button.setAttribute('aria-expanded',String(!row.hidden));}
+    (()=>{const input=document.getElementById('failureSearch'),select=document.getElementById('failureState'),rows=[...document.querySelectorAll('.failure-row')],empty=document.getElementById('failureNoResults'),count=document.getElementById('failureCount');const filter=()=>{let n=0;const q=input.value.trim().toLocaleLowerCase('es');rows.forEach(row=>{const show=row.dataset.search.includes(q)&&(!select.value||row.dataset.state===select.value);row.hidden=!show;const details=document.getElementById(row.querySelector('[aria-controls]')?.getAttribute('aria-controls'));if(details&&!show)details.hidden=true;if(show)n++;});empty.hidden=n>0||rows.length===0;count.textContent=`Mostrando ${n} de ${rows.length} reportes`;};input.addEventListener('input',filter);select.addEventListener('change',filter);})();
+  </script>
+  <script th:src="@{/JavaScript/admin-operations-menu.js(v=1)}" defer></script>
+</body>
+</html>

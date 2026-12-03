@@ -1,0 +1,4 @@
+/* Entrada gradual de las secciones de la página principal al entrar en pantalla. */
+.patriota-page-reveal-ready [data-page-reveal]{opacity:0;transform:translate3d(0,28px,0);filter:blur(1.5px);transition:opacity .78s cubic-bezier(.2,.75,.25,1),transform .78s cubic-bezier(.2,.75,.25,1),filter .78s ease;will-change:opacity,transform}
+.patriota-page-reveal-ready [data-page-reveal].is-in-view{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+@media(prefers-reduced-motion:reduce){.patriota-page-reveal-ready [data-page-reveal]{opacity:1;transform:none;filter:none;transition:none;will-change:auto}}

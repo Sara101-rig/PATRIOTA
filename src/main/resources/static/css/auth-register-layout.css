@@ -1,0 +1,14 @@
+/* Distribución del formulario de registro; la apariencia general vive en auth-experience.css. */
+.auth-card--register{width:min(720px,calc(100vw - 32px))}
+.auth-register-section{min-width:0}
+.auth-register-section__title{display:flex;align-items:center;gap:10px;margin:2px 0 8px;color:#e4cb78;font:700 10px Manrope,'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.auth-register-section__title:after{content:'';height:1px;flex:1;background:linear-gradient(90deg,#b99a4d88,transparent)}
+.auth-grid--six{grid-template-columns:repeat(6,minmax(0,1fr));gap:9px 14px}
+.auth-grid--six .auth-span-2{grid-column:span 2}
+.auth-grid--six .auth-span-3{grid-column:span 3}
+.auth-grid--six .auth-span-4{grid-column:span 4}
+.auth-grid--six .auth-span-6{grid-column:span 6}
+@media(max-width:640px){
+  .auth-card--register{width:min(540px,calc(100vw - 22px))}
+  .auth-grid--six .auth-span-2,.auth-grid--six .auth-span-3,.auth-grid--six .auth-span-4,.auth-grid--six .auth-span-6{grid-column:span 6}
+}

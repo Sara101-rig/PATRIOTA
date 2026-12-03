@@ -1,0 +1,294 @@
+/* Panel administrador: referencia oscura, limpia y militar de PATRIOTA. */
+.admin-page.seller-page {
+  --text: #f5f2e8;
+  --muted: #c4c2b4;
+  --line: rgba(218, 196, 112, .22);
+  --forest: #172014;
+  --card: rgba(20, 27, 17, .86);
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    linear-gradient(105deg, rgba(8, 13, 8, .94), rgba(13, 19, 11, .78) 48%, rgba(9, 14, 8, .84)),
+    url('/img/patriota-despertar-bg.jpg') center / cover fixed;
+}
+
+.admin-page .dashboard-orbs { display: none; }
+.admin-page .seller-main { background: transparent; }
+
+.admin-page .seller-sidebar {
+  background: linear-gradient(180deg, rgba(12, 17, 10, .97), rgba(19, 26, 15, .96));
+  border-right: 1px solid rgba(218, 196, 112, .28);
+  color: var(--text);
+  box-shadow: 8px 0 28px rgba(0, 0, 0, .28);
+}
+
+.admin-page .seller-sidebar__header,
+.admin-page .seller-sidebar__divider,
+.admin-page .seller-sidebar__bottom { border-color: var(--line); }
+.admin-page .seller-sidebar__header { position: relative; }
+.admin-page .seller-brand { color: #e1c76f; }
+.admin-page .seller-brand__seal {
+  border-color: #d2b65a;
+  background: #161d12;
+  box-shadow: inset 0 0 0 4px #10160d, 0 0 18px rgba(215, 190, 91, .12);
+}
+.admin-page .seller-brand__copy { color: #e1c76f; }
+.admin-page .seller-brand__copy small { color: #c7bd91; }
+.admin-page .seller-sidebar__section { color: #c3b36d; }
+.admin-page .seller-nav a {
+  border: 1px solid transparent;
+  background: transparent;
+  color: #eeeadd;
+  box-shadow: none;
+}
+.admin-page .seller-nav a > span:first-child { color: #dfc36b; }
+.admin-page .seller-nav a:hover,
+.admin-page .seller-nav a:focus-visible,
+.admin-page .seller-nav a.is-active {
+  border-color: rgba(221, 195, 102, .68);
+  background: linear-gradient(100deg, rgba(192, 164, 71, .25), rgba(192, 164, 71, .08));
+  color: #fff3c1;
+  box-shadow: inset 3px 0 #dfc36b;
+}
+.admin-page .seller-sidebar__profile-copy b { color: #f3efe2; }
+.admin-page .seller-sidebar__profile-copy small { color: #c0bdad; }
+.admin-page .seller-sidebar__profile .seller-avatar {
+  background: #897638;
+  box-shadow: 0 0 0 2px rgba(226, 202, 115, .58);
+}
+.admin-page .seller-logout button {
+  border-color: rgba(218, 196, 112, .3);
+  background: rgba(255, 255, 255, .025);
+  color: #eeeadd;
+}
+.admin-page .seller-logout button:hover { background: rgba(221, 195, 102, .1); }
+.admin-page .seller-logout button span { color: #dfc36b; }
+
+.admin-page .seller-topbar {
+  height: 68px;
+  background: rgba(12, 17, 10, .9);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, .18);
+  backdrop-filter: blur(12px);
+}
+.admin-page .seller-menu-toggle { color: #f0e8ca; border-color: var(--line); }
+.admin-page .seller-crumb a,
+.admin-page .seller-crumb b { color: #f0ecdf; }
+.admin-page .seller-crumb span { color: #c0a854; }
+.admin-page .seller-notifications { color: #e3c664; }
+.admin-page .seller-user b { color: #f4f0e5; }
+.admin-page .seller-user small { color: #d7c36d; }
+
+.admin-page .seller-content {
+  width: min(1600px, 100%);
+  padding: 28px clamp(18px, 2.2vw, 36px) 32px;
+}
+.admin-page .seller-welcome { padding: 6px 0 20px; }
+.admin-page .seller-welcome h1 {
+  color: #f8f5eb;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: clamp(32px, 3.5vw, 50px);
+  letter-spacing: -.045em;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .4);
+}
+.admin-page .seller-welcome h1 span { color: #dfc36b; }
+.admin-page .seller-welcome > p:last-child { color: #e2e0d5; }
+
+.admin-page .seller-banner {
+  min-height: 126px;
+  padding: 19px 26px;
+  border: 1px solid rgba(220, 199, 118, .3);
+  border-radius: 18px;
+  background:
+    linear-gradient(90deg, rgba(10, 15, 9, .94), rgba(14, 20, 12, .75) 54%, rgba(11, 16, 10, .2)),
+    url('/img/seller-hero-reference.jpg') center 43% / cover;
+  color: #f6f2e7;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .24);
+}
+.admin-page .seller-banner:after { display: none; }
+.admin-page .seller-banner__mark { color: #dfc36b; }
+.admin-page .seller-banner h2 { font-size: clamp(21px, 2.1vw, 29px); }
+.admin-page .seller-banner h2 em { color: #e3c86f; }
+.admin-page .seller-banner p { color: #e6e3d7; }
+.admin-page .seller-banner__stripes { opacity: .55; }
+
+.admin-page .seller-stats { gap: 12px; margin: 14px 0; }
+.admin-page .seller-stat {
+  min-height: 86px;
+  padding: 13px 15px;
+  border-color: rgba(218, 196, 112, .25);
+  border-radius: 17px;
+  background: linear-gradient(135deg, rgba(43, 49, 27, .92), rgba(20, 26, 16, .94));
+  color: #f6f2e7;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .2);
+}
+.admin-page .seller-stat:hover {
+  transform: translateY(-2px);
+  border-color: rgba(226, 198, 100, .65);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, .28);
+}
+.admin-page .seller-stat__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(222, 194, 92, .12);
+  color: #e5c968;
+  box-shadow: none;
+}
+.admin-page .seller-stat__copy b { color: #fff; }
+.admin-page .seller-stat__copy small { color: #e2dfd2; white-space: normal; }
+.admin-page .seller-stat__arrow { color: #dfc36b; }
+
+.admin-page .dashboard-insights { gap: 14px; margin: 14px 0; }
+.admin-page .dashboard-card,
+.admin-page .admin-dashboard-grid .seller-orders {
+  border: 1px solid rgba(218, 196, 112, .24);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(36, 43, 26, .95), rgba(17, 23, 14, .96));
+  color: #f2efe4;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .22);
+}
+.admin-page .dashboard-card { padding: 18px; }
+.admin-page .dashboard-card-heading h2,
+.admin-page .seller-section-heading h2 { color: #f4f0e5; }
+.admin-page .dashboard-card-heading small,
+.admin-page .seller-section-heading .seller-eyebrow { color: #bebaab; }
+.admin-page .dashboard-live {
+  border-color: rgba(218, 196, 112, .28);
+  color: #e2cd83;
+}
+.admin-page .dashboard-live i { background: #8bbd5b; }
+.admin-page .dashboard-chart-total { color: #fff4cd; }
+.admin-page .dashboard-chart-grid { stroke: rgba(255, 255, 255, .12); }
+.admin-page .dashboard-chart-line { stroke: #e0c260; filter: drop-shadow(0 0 5px rgba(224, 194, 96, .4)); }
+.admin-page .dashboard-chart-dot { fill: #f2d77b; stroke: #fff1b5; }
+.admin-page .dashboard-chart-labels,
+.admin-page .dashboard-status-row > div:first-child { color: #d0cdbf; }
+.admin-page .dashboard-status-row b { color: #f7f2df; }
+.admin-page .dashboard-bar { background: rgba(255, 255, 255, .12); }
+.admin-page .dashboard-hint {
+  border-left-color: #d8bd5c;
+  background: rgba(255, 255, 255, .06);
+  color: #d0cdbf;
+}
+
+.admin-page .admin-quick-links { gap: 12px; margin-bottom: 14px; }
+.admin-page .admin-quick-links > a {
+  min-height: 76px;
+  border-color: rgba(218, 196, 112, .26);
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(41, 48, 28, .95), rgba(18, 24, 15, .96));
+  color: #f4f0e5;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .18);
+}
+.admin-page .admin-quick-links > a:hover { border-color: rgba(226, 198, 100, .65); }
+.admin-page .admin-quick-links > a > span { background: rgba(222, 194, 92, .13); color: #e1c45e; }
+.admin-page .admin-quick-links > a > small { color: #c8c5b7; }
+.admin-page .admin-quick-links > a > i,
+.admin-page .admin-section-link { color: #dfc36b; }
+
+.admin-page .admin-dashboard-grid { gap: 14px; }
+.admin-page .admin-dashboard-grid .seller-orders { padding: 17px; }
+.admin-page .admin-report-list li { border-color: rgba(255, 255, 255, .12); }
+.admin-page .admin-report-list li b { color: #f1eddd; }
+.admin-page .admin-report-list li small { color: #c2beaf; }
+.admin-page .admin-report-mark { background: rgba(222, 194, 92, .13); color: #e1c45e; }
+.admin-page .seller-table-wrap { border-color: rgba(218, 196, 112, .2); }
+.admin-page .seller-table th { background: rgba(224, 194, 96, .12); color: #f2e9c8; }
+.admin-page .seller-table td { border-color: rgba(255, 255, 255, .12); color: #e8e4d7; }
+.admin-page .seller-table tbody tr:hover,
+.admin-page .seller-table tbody tr.is-selected { background: rgba(255, 255, 255, .06); }
+.admin-page .seller-empty { color: #f1eddd; }
+.admin-page .seller-empty p { color: #c2beaf; }
+.admin-page .seller-footer { gap: 12px; }
+.admin-page .seller-footer > div {
+  border: 1px solid rgba(218, 196, 112, .24);
+  border-radius: 15px;
+  background: rgba(24, 31, 18, .88);
+  color: #f1eddd;
+}
+.admin-page .seller-footer > div > span { color: #dfc36b; }
+.admin-page .seller-footer small { color: #c3c0b2; }
+
+/* Oscurecer también los módulos exclusivos del panel de vendedor. */
+.admin-page .seller-orders,
+.admin-page .seller-details,
+.admin-page .dashboard-board-card {
+  border: 1px solid rgba(218, 196, 112, .24);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(36, 43, 26, .95), rgba(17, 23, 14, .96));
+  color: #f2efe4;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .22);
+}
+.admin-page .seller-orders,
+.admin-page .seller-details { backdrop-filter: blur(16px); }
+.admin-page .seller-section-heading h2,
+.admin-page .seller-detail-heading h2,
+.admin-page .seller-detail-empty h2,
+.admin-page .dashboard-card-heading h2 { color: #f4f0e5; }
+.admin-page .seller-section-heading .seller-eyebrow,
+.admin-page .seller-detail-empty p,
+.admin-page .dashboard-board-note,
+.admin-page .dashboard-lane-empty { color: #c2beaf; }
+.admin-page .seller-table-wrap { border-color: rgba(218, 196, 112, .2); }
+.admin-page .dashboard-lane {
+  border-color: rgba(218, 196, 112, .22);
+  background: rgba(255, 255, 255, .035);
+}
+.admin-page .dashboard-lane h3 { color: #eeeadd; }
+.admin-page .dashboard-lane h3 em { background: rgba(255, 255, 255, .1); color: #e6dfc8; }
+.admin-page .dashboard-order-card {
+  border-color: rgba(218, 196, 112, .2);
+  background: linear-gradient(135deg, rgba(54, 61, 39, .96), rgba(27, 34, 22, .98));
+  color: #f2efe4;
+}
+.admin-page .dashboard-order-card h4 { color: #f2efe4; }
+.admin-page .dashboard-order-card > small,
+.admin-page .dashboard-order-foot { color: #c2beaf; }
+.admin-page .dashboard-order-foot { border-color: rgba(255, 255, 255, .12); }
+
+@media (max-width: 1120px) {
+  .admin-page .seller-content { padding-inline: 20px; }
+  .admin-page .seller-stat { gap: 9px; padding-inline: 11px; }
+  .admin-page .seller-stat__icon { width: 42px; height: 42px; }
+}
+@media (max-width: 860px) {
+  .admin-page .seller-sidebar,
+  .admin-page .seller-sidebar.is-open { background: #11170f; }
+  .admin-page .seller-topbar { background: rgba(12, 17, 10, .96); }
+  .admin-page .seller-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-page .admin-dashboard-grid,
+  .admin-page .dashboard-insights { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .admin-page.seller-page { background-attachment: scroll; }
+  .admin-page .seller-content { padding: 18px 14px 24px; }
+  .admin-page .seller-welcome { padding-bottom: 15px; }
+  .admin-page .seller-welcome > p:last-child { font-size: 14px; }
+  .admin-page .seller-banner { min-height: 136px; padding: 17px; background-position: center, 62% center; }
+  .admin-page .seller-banner p { max-width: 85%; }
+  .admin-page .seller-stats { gap: 8px; }
+  .admin-page .seller-stat { min-height: 72px; padding: 9px; border-radius: 14px; }
+  .admin-page .seller-stat__icon { width: 37px; height: 37px; font-size: 19px; }
+  .admin-page .seller-stat__copy b { font-size: 22px; }
+  .admin-page .seller-stat__copy small { font-size: 9px; }
+  .admin-page .dashboard-card { padding: 14px; }
+  .admin-page .admin-quick-links { grid-template-columns: 1fr; }
+  .admin-page .admin-dashboard-grid .seller-orders { padding: 13px 11px; }
+  .admin-page .seller-footer { grid-template-columns: 1fr; }
+}
+
+/* El sidebar mantiene el tema militar también al contraerse o abrirse en móvil. */
+body.admin-page.seller-page.is-sidebar-collapsed .seller-sidebar,
+body.admin-page.seller-page .seller-sidebar.is-open {
+  background: linear-gradient(180deg, rgba(12, 17, 10, .98), rgba(19, 26, 15, .97));
+  border-color: rgba(218, 196, 112, .28);
+  color: #f5f2e8;
+}
+body.admin-page.seller-page.is-sidebar-collapsed .seller-sidebar__profile-copy,
+body.admin-page.seller-page .seller-sidebar.is-open .seller-sidebar__profile-copy { color: #f3efe2; }
+body.admin-page.seller-page .seller-sidebar.is-open .seller-sidebar-close {
+  border-color: rgba(218, 196, 112, .28);
+  background: rgba(255, 255, 255, .04);
+  color: #f0e8ca;
+}

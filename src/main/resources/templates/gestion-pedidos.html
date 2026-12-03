@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Panel de vendedor | PATRIOTA</title>
+  <link rel="stylesheet" th:href="@{/css/vendedor-panel.css}">
+  <link rel="stylesheet" th:href="@{/css/vendedor-panel-reference.css}">
+  <link rel="stylesheet" th:href="@{/css/panel-glass.css}">
+  <link rel="stylesheet" th:href="@{/css/admin-panel-reference.css(v=3)}">
+  <link rel="stylesheet" th:href="@{/css/vendedor-panel-light.css(v=3)}">
+<link rel="stylesheet" th:href="@{/css/patriota-typography.css}">
+  <link rel="stylesheet" th:href="@{/css/vendedor-pedidos-refinado.css(v=2)}"></head>
+<body class="seller-page admin-page">
+<div class="dashboard-orbs" aria-hidden="true"><span class="dashboard-orb dashboard-orb--gold"></span><span class="dashboard-orb dashboard-orb--olive"></span><span class="dashboard-orb dashboard-orb--sage"></span></div>
+<aside class="seller-sidebar" id="seller-sidebar">
+  <div class="seller-sidebar__header">
+    <a class="seller-brand" th:href="@{/}" aria-label="PATRIOTA, inicio"><span class="seller-brand__seal"><img th:src="@{/img/seller-brand-icon.jpg}" alt=""></span><span class="seller-brand__copy">PATRIOTA<small>UNIFORMES Y DOTACIÓN</small></span></a>
+    <button class="seller-sidebar-close" type="button" data-sidebar-close aria-controls="seller-sidebar" aria-label="Cerrar menú"><span aria-hidden="true">×</span></button>
+  </div>
+  <div class="seller-sidebar__divider" aria-hidden="true"></div>
+  <p class="seller-sidebar__section">OPERACIONES</p>
+  <nav class="seller-nav" aria-label="Menú del vendedor">
+    <a th:href="@{/vendedor/dashboard}" th:classappend="${sellerSection == 'dashboard' ? 'is-active' : ''}"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5.5 9v11h5v-6h3v6h5V9"/></svg></span><span class="seller-nav__label">Dashboard</span></a>
+    <a th:href="@{/vendedor/mis-pedidos}" th:classappend="${sellerSection == 'pedidos' ? 'is-active' : ''}"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8ZM8 8V6a4 4 0 0 1 8 0v2"/></svg></span><span class="seller-nav__label">Mis pedidos</span></a>
+    <a th:href="@{/vendedor/seguimiento}" th:classappend="${sellerSection == 'seguimiento' ? 'is-active' : ''}"><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 1v3M23 12h-3M12 23v-3M1 12h3"/></svg></span><span class="seller-nav__label">Seguimiento</span></a>
+    <a th:href="@{/vendedor/clientes}" th:classappend="${sellerSection == 'clientes' ? 'is-active' : ''}"><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5.5a3 3 0 0 1 0 5.8M18 14a4 4 0 0 1 3 4v2"/></svg></span><span class="seller-nav__label">Clientes</span></a>
+  </nav>
+  <div class="seller-sidebar__bottom">
+    <div class="seller-sidebar__profile"><span class="seller-avatar" th:text="${#strings.substring(nombreVendedor,0,1)}">V</span><span class="seller-sidebar__profile-copy"><b th:text="${nombreVendedor}">Vendedor</b><small>Vendedor PATRIOTA</small></span></div>
+    <form class="seller-logout" th:action="@{/logout}" method="post"><button type="submit"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg></span>Cerrar sesión</button></form>
+  </div>
+</aside>
+<button class="seller-sidebar-backdrop" type="button" aria-label="Cerrar menú del vendedor"></button>
+
+<div class="seller-main">
+  <header class="seller-topbar">
+    <button class="seller-menu-toggle" type="button" aria-label="Abrir o contraer menú" aria-controls="seller-sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <div class="seller-crumb"><a th:href="@{/}">PATRIOTA</a><span>/</span><b th:text="${sellerSection == 'dashboard' ? 'Dashboard' : (sellerSection == 'pedidos' ? 'Mis pedidos' : (sellerSection == 'seguimiento' ? 'Seguimiento' : 'Clientes'))}">Panel de vendedor</b></div>
+    <a class="seller-notifications" th:href="@{/vendedor/mis-pedidos}" aria-label="Ver pedidos por atender"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span th:text="${porAtender}">0</span></a>
+    <details class="seller-profile-menu"><summary class="seller-user"><span class="seller-avatar" th:text="${#strings.substring(nombreVendedor,0,1)}">V</span><span class="seller-user__copy"><b th:text="${apellidoVendedor != null and !#strings.isEmpty(apellidoVendedor) ? nombreVendedor + ' ' + #strings.substring(apellidoVendedor,0,1) + '.' : nombreVendedor}">Vendedor</b><small>VENDEDOR</small></span><span class="seller-profile-chevron" aria-hidden="true">⌄</span></summary><div class="seller-profile-dropdown"><span th:text="${nombreVendedor}">Vendedor</span><form th:action="@{/logout}" method="post"><button type="submit">Cerrar sesión</button></form></div></details>
+  </header>
+
+  <main class="seller-content" id="resumen" th:attr="data-live-count-url=@{/vendedor/actualizaciones},data-live-order-count=${totalPedidos}">
+    <section class="seller-welcome" th:if="${sellerSection == 'dashboard'}"><p class="seller-eyebrow">CENTRO DE OPERACIONES</p><h1>Hola, <span th:text="${nombreVendedor}">vendedor</span>. ¡Bienvenido!</h1><p>Este es el resumen de los pedidos que tienes a cargo.</p></section>
+    <section class="seller-page-intro" th:if="${sellerSection != 'dashboard'}"><p class="seller-eyebrow">CENTRO DE OPERACIONES</p><h1 th:text="${sellerSection == 'pedidos' ? 'Mis pedidos' : (sellerSection == 'seguimiento' ? 'Seguimiento de entregas' : (sellerSection == 'clientes' ? 'Mis clientes' : 'Reportes de ventas'))}">Mis pedidos</h1><p th:text="${sellerSection == 'pedidos' ? 'Consulta los pedidos asignados y revisa cada detalle.' : (sellerSection == 'seguimiento' ? 'Coordina fechas, conductores y estados de entrega.' : (sellerSection == 'clientes' ? 'Consulta las personas que han realizado pedidos contigo.' : 'Revisa la actividad y el estado de tus pedidos.'))}">Gestiona tu operación diaria.</p></section>
+    <section class="seller-banner" aria-label="Misión del vendedor" th:if="${sellerSection == 'dashboard'}"><div class="seller-banner__copy"><h2>Tu misión: <em>cada pedido,<br>una entrega impecable.</em></h2><p>Consulta tus pedidos, coordina fechas con los clientes<br class="desktop-only"> y mantén actualizado el seguimiento de cada entrega.</p></div><img class="seller-banner__photo" th:src="@{/img/seller-hero-reference.jpg}" alt="Uniformes tácticos PATRIOTA" fetchpriority="high"><div class="seller-banner__stripes" aria-hidden="true"></div></section>
+
+    <section class="seller-stats" aria-label="Resumen de pedidos" th:if="${sellerSection == 'dashboard'}">
+      <a class="seller-stat" th:href="@{/vendedor/mis-pedidos(estado='PENDIENTE')}"><span class="seller-stat__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2 11h11l2-8H6M9 19a1 1 0 1 0 0 .1M17 19a1 1 0 1 0 0 .1"/></svg></span><span class="seller-stat__copy"><b data-count th:text="${porAtender}">0</b><small>Por atender</small></span><span class="seller-stat__arrow">→</span></a>
+      <a class="seller-stat" th:href="@{/vendedor/mis-pedidos(estado='MAYORISTA')}"><span class="seller-stat__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M20 8v6M23 11h-6"/></svg></span><span class="seller-stat__copy"><b data-count th:text="${mayoristasActivos}">0</b><small>Mayoristas activos</small></span><span class="seller-stat__arrow">→</span></a>
+      <a class="seller-stat" th:href="@{/vendedor/mis-pedidos(estado='ENVIADO')}"><span class="seller-stat__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h12v12H2zM14 9h5l3 4v4h-8zM6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4M18 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4M4 9h7M4 12h5"/></svg></span><span class="seller-stat__copy"><b data-count th:text="${enviados}">0</b><small>Enviados</small></span><span class="seller-stat__arrow">→</span></a>
+      <a class="seller-stat" th:href="@{/vendedor/mis-pedidos(estado='ENTREGADO')}"><span class="seller-stat__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></span><span class="seller-stat__copy"><b data-count th:text="${entregados}">0</b><small>Entregados</small></span><span class="seller-stat__arrow">→</span></a>
+    </section>
+
+    <section class="dashboard-insights" aria-label="Actividad de pedidos" th:if="${sellerSection == 'dashboard'}">
+      <article class="dashboard-card dashboard-chart">
+        <div class="dashboard-card-heading"><div><p class="seller-eyebrow">ACTIVIDAD RECIENTE</p><h2>Ventas de la semana</h2><small>Pedidos asignados · últimos 7 días</small></div><span class="dashboard-live"><i></i> En vivo</span></div>
+        <p class="dashboard-chart-total" th:text="${#numbers.formatCurrency(ventasSemana.total)}">$0</p>
+        <svg class="dashboard-chart-svg" viewBox="0 0 600 225" role="img" aria-label="Ventas diarias de los últimos siete días">
+          <defs><linearGradient id="seller-chart-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9e8a4b" stop-opacity=".3"/><stop offset="1" stop-color="#70805a" stop-opacity="0"/></linearGradient></defs>
+          <path class="dashboard-chart-grid" d="M20 35H580M20 85H580M20 135H580M20 185H580"/>
+          <polygon class="dashboard-chart-area" data-chart-area th:attr="points=${ventasSemana.area}" points="30,190 120,190 210,190 300,190 390,190 480,190 570,190 570,205 30,205"/>
+          <polyline class="dashboard-chart-line" data-chart-line th:attr="points=${ventasSemana.polilinea}" points="30,190 120,190 210,190 300,190 390,190 480,190 570,190"/>
+          <circle class="dashboard-chart-dot" th:each="p : ${ventasSemana.puntos}" th:attr="cx=${p.x},cy=${p.y},data-point=${p.etiqueta}" r="4"/>
+        </svg>
+        <div class="dashboard-chart-labels"><span th:each="p : ${ventasSemana.puntos}" th:text="${p.etiqueta}">lun</span></div>
+      </article>
+      <article class="dashboard-card dashboard-status-card">
+        <div class="dashboard-card-heading"><div><p class="seller-eyebrow">SEGUIMIENTO</p><h2>Estado de los pedidos</h2><small>Se calcula desde tus pedidos actuales</small></div></div>
+        <div class="dashboard-status-row"><div><span>Por atender</span><b data-count th:text="${porAtender}">0</b></div><div class="dashboard-bar"><i data-status-bar th:attr="data-value=${porAtender},data-total=${totalPedidos}" style="--bar-color:#b99336"></i></div></div>
+        <div class="dashboard-status-row"><div><span>Enviados</span><b data-count th:text="${enviados}">0</b></div><div class="dashboard-bar"><i data-status-bar th:attr="data-value=${enviados},data-total=${totalPedidos}" style="--bar-color:#7386a0"></i></div></div>
+        <div class="dashboard-status-row"><div><span>Entregados</span><b data-count th:text="${entregados}">0</b></div><div class="dashboard-bar"><i data-status-bar th:attr="data-value=${entregados},data-total=${totalPedidos}" style="--bar-color:#708c65"></i></div></div>
+        <p class="dashboard-hint">Las solicitudes mayoristas pendientes requieren aprobación administrativa antes del envío.</p>
+      </article>
+    </section>
+
+    <p class="pedido-success" th:if="${mensajePedido != null or errorSeguimiento != null}" th:classappend="${errorSeguimiento != null ? 'pedido-alerta' : ''}" th:text="${mensajePedido != null ? mensajePedido : errorSeguimiento}"></p>
+    <section class="seller-workspace" id="pedidos" th:if="${sellerSection == 'pedidos'}">
+      <div class="seller-orders seller-orders--orders">
+        <div class="seller-section-heading" id="clientes"><div><p class="seller-eyebrow">OPERACIÓN DIARIA</p><h2>Pedidos asignados</h2></div><label class="seller-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="pedido-search" type="search" placeholder="Buscar pedido…" aria-label="Buscar pedido o cliente"></label></div>
+        <div class="seller-filters" role="group" aria-label="Filtrar pedidos">
+          <button class="is-active" type="button" data-filter="TODOS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 12h8M8 15h5"/></svg>Todos</button><button type="button" data-filter="PENDIENTE"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Por atender</button><button type="button" data-filter="MAYORISTA"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5.5a3 3 0 0 1 0 5.8M18 14a4 4 0 0 1 3 4v2"/></svg>Mayoristas</button><button type="button" data-filter="ENVIADO"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></svg>Enviados</button><button type="button" data-filter="ENTREGADO"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg>Entregados</button>
+        </div>
+        <div class="seller-table-wrap" th:if="${!#lists.isEmpty(pedidos)}"><table class="seller-table"><thead><tr><th>Pedido</th><th>Cliente</th><th>Tipo</th><th>Entrega est.</th><th>Estado</th><th><span class="visually-hidden">Acciones</span></th></tr></thead>
+          <tbody><tr th:each="p,iter : ${pedidos}" class="seller-order-row" th:with="estado=${p.estadoSeguimiento != null ? p.estadoSeguimiento : (p.estadoPedido == 'PENDIENTE_COTIZACION' ? 'PENDIENTE DE APROBACIÓN' : 'PENDIENTE')}" th:attr="data-status=${p.estadoSeguimiento != null ? p.estadoSeguimiento : 'PENDIENTE'},data-kind=${p.tipoVenta},data-search=${'P-' + p.id + ' ' + p.cliente.nombre + ' ' + p.cliente.apellido + ' ' + p.ciudadEntrega}">
+            <td data-label="Pedido"><b th:text="|P-${p.id}|"></b></td><td data-label="Cliente"><b th:text="|${p.cliente.nombre} ${p.cliente.apellido}|"></b><small th:text="${p.ciudadEntrega}"></small></td><td data-label="Tipo"><span class="seller-tag" th:classappend="${p.tipoVenta == 'MAYORISTA' ? 'seller-tag--bulk' : ''}" th:text="${p.tipoVenta == 'MAYORISTA' ? 'Mayorista' : 'Detalle'}"></span></td><td data-label="Entrega est." th:text="${p.fechaEntregaEstimada != null ? #temporals.format(p.fechaEntregaEstimada,'d MMM yyyy') : 'Por coordinar'}"></td><td data-label="Estado"><span class="seller-status" th:classappend="${p.estadoSeguimiento == 'ENVIADO' ? 'seller-status--sent' : (p.estadoSeguimiento == 'ENTREGADO' ? 'seller-status--done' : '')}" th:text="${estado}"></span></td><td data-label="Acciones"><button class="seller-view-order" type="button" th:attr="data-detail-target=|seller-detail-${p.id}|,aria-pressed=${iter.index == 0}" th:aria-label="${sellerSection == 'seguimiento' ? 'Abrir detalle de entrega' : 'Ver detalle del pedido'}"><svg viewBox="0 0 24 24" aria-hidden="true" th:if="${sellerSection == 'seguimiento'}"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" th:unless="${sellerSection == 'seguimiento'}"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg></button></td>
+          </tr></tbody>
+        </table><p class="seller-no-results" hidden>No hay pedidos que coincidan con la búsqueda.</p><div class="seller-table-footer"><span id="seller-page-summary" th:text="|Mostrando 1 - ${#lists.size(pedidos)} de ${#lists.size(pedidos)} pedidos|">Mostrando pedidos</span><nav class="seller-pagination" aria-label="Paginación de pedidos"><button id="seller-page-prev" type="button" aria-label="Página anterior" disabled>‹</button><span id="seller-page-number">1</span><button id="seller-page-next" type="button" aria-label="Página siguiente">›</button></nav></div></div>
+        <div class="seller-empty" th:if="${#lists.isEmpty(pedidos)}"><span>▣</span><h3>Aún no hay pedidos</h3><p>Cuando se registren pedidos, aparecerán aquí para coordinar su entrega.</p></div>
+      </div>
+
+      <aside class="seller-details" aria-live="polite">
+        <div class="seller-detail-empty" th:if="${#lists.isEmpty(pedidos)}"><span>◈</span><h2>Detalle del pedido</h2><p>Selecciona un pedido para consultar sus datos y actualizar el seguimiento.</p></div>
+        <section class="seller-detail-card" th:each="p,iter : ${pedidos}" th:id="|seller-detail-${p.id}|" th:classappend="${iter.index == 0 ? 'is-selected' : ''}" th:with="estado=${p.estadoSeguimiento != null ? p.estadoSeguimiento : (p.estadoPedido == 'PENDIENTE_COTIZACION' ? 'Pendiente de aprobación' : 'Pendiente')}">
+          <div class="seller-detail-heading"><span class="seller-package">◈</span><div><p class="seller-eyebrow">DETALLE DEL PEDIDO</p><h2 th:text="|P-${p.id}|"></h2></div><span class="seller-status" th:classappend="${p.estadoSeguimiento == 'ENVIADO' ? 'seller-status--sent' : (p.estadoSeguimiento == 'ENTREGADO' ? 'seller-status--done' : '')}" th:text="${estado}"></span></div>
+          <div class="seller-customer"><b th:text="|${p.cliente.nombre} ${p.cliente.apellido}|"></b><span th:text="|⌖ ${p.ciudadEntrega != null ? p.ciudadEntrega : 'Ubicación sin registrar'}|"></span><span th:text="|☎ ${p.telefonoEntrega}|"></span></div>
+          <div class="seller-progress"><span th:classappend="${p.estadoSeguimiento == null ? 'is-current' : 'is-complete'}"><i>1</i><small>Pendiente</small></span><span th:classappend="${p.estadoSeguimiento == 'ENVIADO' || p.estadoSeguimiento == 'ENTREGADO' ? 'is-complete' : (p.estadoSeguimiento == null ? '' : 'is-current')}"><i>2</i><small>Enviado</small></span><span th:classappend="${p.estadoSeguimiento == 'ENTREGADO' ? 'is-complete' : ''}"><i>3</i><small>Entregado</small></span></div>
+          <form class="seller-update-form" th:if="${session.rolUsuario == 2}" th:action="@{/vendedor/pedidos/seguimiento}" method="post" th:attr="data-followup-id=${p.id}">
+            <input type="hidden" name="pedido" th:value="${p.id}">
+            <label>Fecha estimada de entrega<input name="fechaEntregaEstimada" type="date" th:value="${p.fechaEntregaEstimada}" aria-label="Fecha estimada de entrega"></label>
+            <label>Conductor asignado<input name="conductorEntrega" type="text" maxlength="150" th:value="${p.conductorEntrega}" placeholder="Nombre del conductor" aria-label="Nombre del conductor"></label>
+            <input type="hidden" name="estado" th:value="${p.estadoSeguimiento == 'ENVIADO' ? 'ENTREGADO' : (p.estadoSeguimiento == 'ENTREGADO' ? 'ENTREGADO' : 'ENVIADO')}">
+            <button type="submit" name="programar" value="true" th:disabled="${(p.tipoVenta == 'MAYORISTA' and p.estadoPedido == 'PENDIENTE_COTIZACION') or p.estadoSeguimiento == 'ENTREGADO'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span>Avisar fecha y conductor al cliente</span></button>
+            <button type="submit" th:disabled="${(p.tipoVenta == 'MAYORISTA' and p.estadoPedido == 'PENDIENTE_COTIZACION') or p.estadoSeguimiento == 'ENTREGADO'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-8-8 18-2-8-8-2ZM11 13l10-10"/></svg><span th:text="${p.tipoVenta == 'MAYORISTA' and p.estadoPedido == 'PENDIENTE_COTIZACION' ? 'Pendiente de aprobación administrativa' : (p.estadoSeguimiento == 'ENTREGADO' ? 'Pedido entregado' : (p.estadoSeguimiento == 'ENVIADO' ? 'Marcar como Entregado' : 'Marcar como Enviado'))}">Marcar como Enviado</span></button>
+            <small class="seller-admin-note" th:if="${p.tipoVenta == 'MAYORISTA' and p.estadoPedido == 'PENDIENTE_COTIZACION'}">Administración debe aprobar esta solicitud mayorista antes de coordinar el envío.</small>
+            <small class="seller-admin-note" th:if="${p.fechaEntregaEstimada != null and p.conductorEntrega != null}" th:text="|El cliente ya puede ver la fecha ${#temporals.format(p.fechaEntregaEstimada,'d MMM yyyy')} y el conductor ${p.conductorEntrega}.|">El cliente ya puede ver los datos de entrega.</small>
+          </form>
+          <p class="seller-admin-note" th:if="${session.rolUsuario == 1}">Vista de supervisión administrativa: la vendedora asignada es quien actualiza la fecha, el conductor y el estado.</p>
+          <div class="seller-products"><h3>Productos del pedido:</h3><ul><li th:each="d : ${p.detalles}"><img class="seller-product-image" th:if="${d.variante != null and d.variante.producto != null and d.variante.producto.imagenPrincipal != null and !#strings.isEmpty(d.variante.producto.imagenPrincipal)}" th:src="@{/img/{file}(file=${d.variante.producto.imagenPrincipal})}" th:alt="${d.nombreProducto}" loading="lazy"><span class="seller-product-icon" th:if="${d.variante == null or d.variante.producto == null or d.variante.producto.imagenPrincipal == null or #strings.isEmpty(d.variante.producto.imagenPrincipal)}">▧</span><span><b th:text="${d.nombreProducto}"></b><small th:text="|Talla ${d.talla} · ${d.color} · Cant. ${d.cantidad}|"></small></span><b class="seller-product-price" th:text="${#numbers.formatCurrency(d.totalLinea)}"></b></li></ul></div>
+          <div class="seller-total"><span>Total del pedido</span><b th:text="${#numbers.formatCurrency(p.total)}"></b></div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="seller-clients-card" th:if="${sellerSection == 'clientes'}">
+      <div class="seller-section-heading"><div><p class="seller-eyebrow">RELACIÓN CON CLIENTES</p><h2>Clientes con pedidos</h2></div><span class="seller-count-pill" th:text="|${#lists.size(clientesVendedor)} clientes|">0 clientes</span></div>
+      <div class="seller-table-wrap" th:if="${!#lists.isEmpty(clientesVendedor)}"><table class="seller-table"><thead><tr><th>Cliente</th><th>Correo</th><th>Teléfono</th><th>Ciudad</th><th>Pedidos</th><th>Total comprado</th><th>Último pedido</th></tr></thead><tbody><tr th:each="cliente : ${clientesVendedor}"><td data-label="Cliente"><b th:text="|${cliente.nombre} ${cliente.apellido}|">Cliente</b></td><td data-label="Correo" th:text="${cliente.correo}">correo</td><td data-label="Teléfono" th:text="${cliente.telefono}">teléfono</td><td data-label="Ciudad" th:text="${cliente.ciudad != null ? cliente.ciudad : 'Sin registrar'}">Ciudad</td><td data-label="Pedidos" th:text="${cliente.cantidadPedidos}">0</td><td data-label="Total comprado" th:text="${#numbers.formatCurrency(cliente.totalCompras)}">$0</td><td data-label="Último pedido" th:text="${cliente.ultimoPedido != null ? #temporals.format(cliente.ultimoPedido,'d MMM yyyy') : '—'}">—</td></tr></tbody></table></div>
+      <div class="seller-empty" th:if="${#lists.isEmpty(clientesVendedor)}"><span>♙</span><h3>Aún no tienes clientes registrados</h3><p>Cuando recibas pedidos, aquí verás el contacto y el historial de cada cliente.</p></div>
+    </section>
+
+    <section class="dashboard-board-card seller-followup-board" aria-label="Tablero de seguimiento de pedidos" th:if="${sellerSection == 'seguimiento'}">
+      <div class="dashboard-card-heading"><div><p class="seller-eyebrow">SEGUIMIENTO VISUAL</p><h2>Tablero de entregas</h2><small>Arrastra un pedido para actualizar su estado.</small></div><span class="dashboard-board-note">Las solicitudes mayoristas requieren aprobación</span></div>
+      <div class="dashboard-kanban">
+        <section class="dashboard-lane" data-lane="PENDIENTE"><h3><span class="dashboard-lane-dot is-pending"></span>Por atender <em data-lane-count>0</em></h3>
+          <article class="dashboard-order-card" th:each="p : ${pedidos}" th:if="${p.estadoSeguimiento == null}" draggable="true" th:attr="data-order-id=${p.id},data-status='PENDIENTE',data-locked=${p.tipoVenta == 'MAYORISTA' and p.estadoPedido == 'PENDIENTE_COTIZACION'}">
+            <b th:text="|P-${p.id}|">P-0</b><span class="seller-tag" th:if="${p.tipoVenta == 'MAYORISTA'}">Mayorista</span><h4 th:text="|${p.cliente.nombre} ${p.cliente.apellido}|">Cliente</h4><small><span aria-hidden="true">●</span><span th:text="${p.ciudadEntrega != null ? p.ciudadEntrega : 'Ciudad pendiente'}">Ciudad</span></small><p class="dashboard-order-lock" th:if="${p.tipoVenta == 'MAYORISTA' and p.estadoPedido == 'PENDIENTE_COTIZACION'}">En espera de aprobación administrativa</p><div class="dashboard-order-foot"><span th:text="|${#lists.size(p.detalles)} productos · ${#numbers.formatCurrency(p.total)}|">Pedido</span><button type="button" class="dashboard-advance" th:if="${p.tipoVenta != 'MAYORISTA' or p.estadoPedido != 'PENDIENTE_COTIZACION'}" th:attr="data-advance-order=${p.id}" aria-label="Marcar pedido como enviado">›</button></div>
+          </article><p class="dashboard-lane-empty" data-lane-empty>Sin pedidos en esta etapa.</p>
+        </section>
+        <section class="dashboard-lane" data-lane="ENVIADO"><h3><span class="dashboard-lane-dot is-sent"></span>Enviado <em data-lane-count>0</em></h3>
+          <article class="dashboard-order-card" th:each="p : ${pedidos}" th:if="${p.estadoSeguimiento == 'ENVIADO'}" draggable="true" th:attr="data-order-id=${p.id},data-status='ENVIADO',data-locked='false'"><b th:text="|P-${p.id}|">P-0</b><span class="seller-tag" th:if="${p.tipoVenta == 'MAYORISTA'}">Mayorista</span><h4 th:text="|${p.cliente.nombre} ${p.cliente.apellido}|">Cliente</h4><small><span aria-hidden="true">●</span><span th:text="${p.ciudadEntrega != null ? p.ciudadEntrega : 'Ciudad pendiente'}">Ciudad</span></small><div class="dashboard-order-foot"><span th:text="|${#lists.size(p.detalles)} productos · ${#numbers.formatCurrency(p.total)}|">Pedido</span><button type="button" class="dashboard-advance" th:attr="data-advance-order=${p.id}" aria-label="Marcar pedido como entregado">›</button></div></article><p class="dashboard-lane-empty" data-lane-empty>Sin pedidos en esta etapa.</p>
+        </section>
+        <section class="dashboard-lane" data-lane="ENTREGADO"><h3><span class="dashboard-lane-dot is-done"></span>Entregado <em data-lane-count>0</em></h3>
+          <article class="dashboard-order-card" th:each="p : ${pedidos}" th:if="${p.estadoSeguimiento == 'ENTREGADO'}" draggable="true" th:attr="data-order-id=${p.id},data-status='ENTREGADO',data-locked='false'"><b th:text="|P-${p.id}|">P-0</b><span class="seller-tag" th:if="${p.tipoVenta == 'MAYORISTA'}">Mayorista</span><h4 th:text="|${p.cliente.nombre} ${p.cliente.apellido}|">Cliente</h4><small><span aria-hidden="true">●</span><span th:text="${p.ciudadEntrega != null ? p.ciudadEntrega : 'Ciudad pendiente'}">Ciudad</span></small><div class="dashboard-order-foot"><span th:text="|${#lists.size(p.detalles)} productos · ${#numbers.formatCurrency(p.total)}|">Pedido</span><span class="dashboard-done-mark" aria-label="Entregado">✓</span></div></article><p class="dashboard-lane-empty" data-lane-empty>Sin pedidos en esta etapa.</p>
+        </section>
+      </div>
+    </section>
+    <div class="dashboard-toast" role="status" aria-live="polite"></div>
+
+  </main>
+</div>
+<script th:src="@{/JavaScript/panel-glass.js}" defer></script>
+<script th:src="@{/JavaScript/vendedor-panel.js}" defer></script>
+<script th:src="@{/JavaScript/vendedor-live-updates.js(v=1)}" defer></script>
+</body></html>

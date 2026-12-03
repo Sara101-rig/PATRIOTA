@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mi carrito | PATRIOTA</title>
+  <link rel="stylesheet" th:href="@{/css/global-header.css(v=2)}">
+  <link rel="stylesheet" th:href="@{/css/catalogo-patriota.css}">
+  <link rel="stylesheet" th:href="@{/css/pedidos-patriota.css(v=3)}">
+<link rel="stylesheet" th:href="@{/css/patriota-typography.css}"></head>
+<body>
+<div th:replace="~{fragments/header :: header(homeNav=false)}"></div>
+<main class="pedido-page carrito-flow">
+  <header class="carrito-heading">
+    <nav class="carrito-breadcrumb" aria-label="Ruta"><a th:href="@{/catalogo}">← <span>Seguir explorando</span></a><span aria-hidden="true">›</span><b>Mi carrito</b></nav>
+    <div class="carrito-heading__title"><span class="carrito-heading__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 8H6M10 21h.01M18 21h.01"/></svg></span><div><h1>Mi <em>carrito</em></h1><p>Revisa tus productos y continúa con tu compra.</p></div></div>
+  </header>
+  <p class="pedido-alerta" th:if="${errorCarrito}" th:text="${errorCarrito}" role="alert"></p>
+  <p class="pedido-alerta" th:if="${errorPedido}" th:text="${errorPedido}" role="alert"></p>
+  <p class="pedido-success" th:if="${mensajeCarrito}" th:text="${mensajeCarrito}" role="status"></p>
+  <p class="pedido-success" th:if="${mensajePedido}" th:text="${mensajePedido}" role="status"></p>
+  <section class="pedido-empty" th:if="${#lists.isEmpty(lineasCarrito)}">
+    <span class="pedido-empty__icon" aria-hidden="true">▣</span><h2>Tu carrito está vacío</h2>
+    <p>Explora el catálogo, elige talla y color y agrega las prendas que necesitas.</p><a class="pedido-button" th:href="@{/catalogo}">Explorar catálogo</a>
+  </section>
+  <div class="pedido-layout" th:if="${!#lists.isEmpty(lineasCarrito)}">
+    <section class="carrito-lista" aria-labelledby="cart-items-title">
+      <div class="carrito-section-title"><h2 id="cart-items-title"><span aria-hidden="true">🛒</span> Prendas seleccionadas</h2><span class="carrito-count" th:text="|${cantidadUnidadesCarrito} unidades|">0 unidades</span></div>
+      <p class="pedido-alerta" th:if="${cantidadUnidadesCarrito >= 6}"><b>Solicitud mayorista.</b> Desde 6 prendas, administración revisará la cotización antes de que el vendedor confirme la fecha de entrega.</p>
+      <article class="carrito-item" th:each="linea : ${lineasCarrito}">
+        <img class="carrito-item__image" th:if="${linea.imagen != null}" th:src="@{/img/{file}(file=${linea.imagen})}" th:alt="${linea.nombre}">
+        <div class="carrito-item__info"><p class="producto-card__category" th:text="|REF. ${linea.referencia}|"></p><h3 th:text="${linea.nombre}">Prenda</h3><p th:text="|Talla ${linea.talla} · ${linea.color}|">Talla · Color</p>
+          <form th:action="@{/carrito/actualizar}" method="post" class="carrito-item__edit"><input type="hidden" name="variante" th:value="${linea.idVariante}"><input type="hidden" name="accion" value="actualizar"><label th:for="|qty-cart-${linea.idVariante}|">Cantidad:</label><input th:id="|qty-cart-${linea.idVariante}|" type="number" name="cantidad" min="1" max="99" th:value="${linea.cantidad}" required onchange="this.form.requestSubmit()"><button class="carrito-remove" type="submit" onclick="this.form.elements.accion.value='quitar'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg> Eliminar</button></form>
+        </div>
+        <div class="carrito-item__price"><small>Precio unitario</small><b th:text="${#numbers.formatCurrency(linea.precio)}">$0</b><span class="carrito-item__subtotal"><small>Subtotal</small><strong th:text="${#numbers.formatCurrency(linea.total)}">$0</strong></span></div>
+      </article>
+      <a class="carrito-back" th:href="@{/catalogo}">← Seguir explorando prendas</a>
+    </section>
+    <aside class="pedido-checkout" aria-labelledby="delivery-title">
+      <div class="checkout-section-title"><span aria-hidden="true">▣</span><h2>Coordinación de entrega</h2></div>
+      <div class="checkout-body"><h3 id="delivery-title">¿Dónde recibes tu pedido?</h3>
+      <p class="checkout-copy">El vendedor revisará tu solicitud y te avisará desde <b>Mis pedidos</b> cuando confirme la fecha y el conductor.</p>
+      <form th:action="@{/pedidos}" th:object="${pedidoForm}" method="post" class="checkout-form">
+        <label class="checkout-field" for="destinatario"><span class="checkout-field__icon" aria-hidden="true">♟</span><span class="visually-hidden">Nombre de quien recibe</span><input id="destinatario" th:field="*{destinatario}" autocomplete="name" maxlength="150" placeholder="Nombre de quien recibe" required></label>
+        <label class="checkout-field" for="telefono"><span class="checkout-field__icon" aria-hidden="true">☎</span><span class="visually-hidden">Teléfono de contacto</span><input id="telefono" th:field="*{telefono}" type="tel" autocomplete="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{7,10}" data-digits-only="10" title="Entre 7 y 10 dígitos" placeholder="Teléfono de contacto" required></label>
+        <label class="checkout-field" for="direccion"><span class="checkout-field__icon" aria-hidden="true">⌖</span><span class="visually-hidden">Dirección de entrega</span><input id="direccion" th:field="*{direccion}" autocomplete="street-address" maxlength="255" placeholder="Dirección de entrega" required></label>
+        <label class="checkout-field" for="ciudad"><span class="checkout-field__icon" aria-hidden="true">▦</span><span class="visually-hidden">Ciudad</span><input id="ciudad" th:field="*{ciudad}" autocomplete="address-level2" maxlength="100" placeholder="Ciudad" required></label>
+        <label class="checkout-field checkout-field--textarea" for="indicaciones"><span class="checkout-field__icon" aria-hidden="true">ⓘ</span><span class="visually-hidden">Indicaciones adicionales</span><textarea id="indicaciones" th:field="*{indicaciones}" maxlength="255" placeholder="Indicaciones adicionales"></textarea></label>
+        <div class="checkout-summary"><div><span>Unidades</span><b th:text="${cantidadUnidadesCarrito}">0</b></div><div><span>Productos</span><b th:text="${#numbers.formatCurrency(totalCarrito)}">$0</b></div><div><span>Envío</span><b>Por confirmar</b></div><div class="checkout-total"><span>Total de prendas</span><strong th:text="${#numbers.formatCurrency(totalCarrito)}">$0</strong></div></div>
+        <p class="pedido-legal">Pago contraentrega. El vendedor confirma el costo del envío y la fecha antes del despacho. Al confirmar, se crea el pedido y podrás seguir sus actualizaciones en tu cuenta.</p>
+        <button class="pedido-button checkout-submit" type="submit"><span aria-hidden="true">➤</span> Continuar compra <span aria-hidden="true">→</span></button>
+      </form>
+      </div>
+    </aside>
+  </div>
+</main>
+<script th:src="@{/JavaScript/numeric-fields.js}" defer></script>
+</body>
+</html>

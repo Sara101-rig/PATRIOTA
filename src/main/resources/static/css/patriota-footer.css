@@ -1,0 +1,16 @@
+.patriota-home-page .patriota-footer--full{position:relative;isolation:isolate;display:block;overflow:hidden;padding:52px clamp(22px,5vw,84px) 0;background:linear-gradient(120deg,#121a11,#1b2819 52%,#11190f);color:#f3ead8}
+.patriota-home-page .patriota-footer--full:before{position:absolute;z-index:-1;inset:0;content:"";pointer-events:none;opacity:.14;background:repeating-linear-gradient(132deg,transparent 0 110px,#d1b348 111px 113px,transparent 114px 200px);mask-image:linear-gradient(90deg,#000,transparent 58%,#000)}
+.patriota-footer--full .patriota-footer__grid{width:min(1320px,100%);display:grid;grid-template-columns:minmax(220px,1.45fr) repeat(3,minmax(125px,.8fr));gap:clamp(24px,4vw,58px);margin:0 auto;padding-bottom:38px}
+.patriota-footer--full .patriota-footer__brand-mark{width:54px;height:58px;display:grid;place-items:center;margin-bottom:15px;border:2px solid #d6b44f;color:#ead38a;font-size:30px;line-height:1;clip-path:polygon(50% 0,95% 13%,91% 68%,50% 100%,9% 68%,5% 13%);background:#293321;text-decoration:none}
+.patriota-footer--full .patriota-footer__brand h2{margin:0;color:#ead38a;font:800 25px/1.2 Montserrat,Inter,Arial,sans-serif;letter-spacing:.1em}
+.patriota-footer--full .patriota-footer__tag{margin:3px 0 14px;color:#c7c0a9;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.patriota-footer--full .patriota-footer__copy{max-width:280px;margin:0;color:#d5d0c2;font-size:13px;line-height:1.65}
+.patriota-footer--full .patriota-footer__column h3{margin:4px 0 18px;color:#ead38a;font:700 14px Montserrat,Inter,Arial,sans-serif}
+.patriota-footer--full .patriota-footer__column ul{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.patriota-footer--full .patriota-footer__column a{color:#d5d0c2;font-size:13px;line-height:1.4;text-decoration:none;transition:color .18s ease}
+.patriota-footer--full .patriota-footer__column a:hover,.patriota-footer--full .patriota-footer__column a:focus-visible{color:#fff5d5}
+.patriota-footer--full .patriota-footer__bottom{width:min(1320px,100%);display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 auto;padding:17px 0 20px;border-top:1px solid #d6b44f70;color:#c9c3b1;font-size:11px}
+.patriota-footer--full .patriota-footer__bottom strong{color:#ead38a;letter-spacing:.07em}
+@media(max-width:760px){.patriota-footer--full .patriota-footer__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 22px}.patriota-footer--full .patriota-footer__brand{grid-column:1/-1}}
+@media(max-width:480px){.patriota-footer--full{padding:38px 22px 0}.patriota-footer--full .patriota-footer__bottom{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.patriota-footer--full .patriota-footer__column a{transition:none}}

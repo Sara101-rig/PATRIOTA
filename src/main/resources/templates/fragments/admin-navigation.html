@@ -1,0 +1,26 @@
+<aside class="admin-rail admin-consistency-rail" id="admin-navigation" th:fragment="sidebar" aria-label="Navegación administrativa">
+  <a class="admin-rail__brand" th:href="@{/admin/panel}" aria-label="PATRIOTA, panel administrativo">
+    <img th:src="@{/img/seller-brand-icon.jpg}" alt="">
+    <span>PATRIOTA<small>UNIFORMES Y DOTACIÓN</small></span>
+  </a>
+  <p>ADMINISTRACIÓN</p>
+  <nav aria-label="Menú de administración">
+    <a th:href="@{/admin/panel}" th:classappend="${adminSection == 'resumen' ? 'is-active' : ''}" title="Resumen"><span class="admin-rail__icon" aria-hidden="true">⌂</span><span class="admin-rail__label">Resumen</span></a>
+    <a th:href="@{/admin/productos}" th:classappend="${adminSection == 'productos' ? 'is-active' : ''}" title="Productos"><span class="admin-rail__icon" aria-hidden="true">▦</span><span class="admin-rail__label">Productos</span></a>
+    <a th:href="@{/admin/vendedores}" th:classappend="${adminSection == 'vendedores' ? 'is-active' : ''}" title="Vendedores"><span class="admin-rail__icon" aria-hidden="true">♙</span><span class="admin-rail__label">Vendedores</span></a>
+    <a th:href="@{/admin/comercial}" th:classappend="${adminSection == 'mayoristas' ? 'is-active' : ''}" title="Mayoristas"><span class="admin-rail__icon" aria-hidden="true">◇</span><span class="admin-rail__label">Mayoristas</span></a>
+    <a th:href="@{/admin/reportes}" th:classappend="${adminSection == 'reportes' ? 'is-active' : ''}" title="Reportes de fallas"><span class="admin-rail__icon" aria-hidden="true">⚑</span><span class="admin-rail__label">Reportes de fallas</span></a>
+  </nav>
+  <div class="admin-rail__footer">
+    <div class="admin-rail__profile"><span class="admin-rail__avatar" th:text="${#strings.substring(session.nombreUsuario,0,1)}">S</span><span><b th:text="${session.nombreUsuario}">Sandy</b><small>Cuenta administradora</small></span></div>
+    <form class="admin-rail__logout" th:action="@{/logout}" method="post"><button type="submit"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg></span>Cerrar sesión</button></form>
+  </div>
+</aside>
+<header class="admin-ops-topbar admin-consistency-topbar" th:fragment="topbar">
+  <button class="admin-menu-toggle admin-consistency-menu" type="button" aria-controls="admin-navigation" aria-expanded="true" aria-label="Contraer menú" title="Contraer menú">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <div class="admin-consistency-crumb"><a th:href="@{/admin/panel}">PATRIOTA</a><span>/</span><b th:text="${adminSectionLabel != null ? adminSectionLabel : 'Administración'}">Administración</b></div>
+  <a class="admin-consistency-notifications" th:href="@{/admin/reportes}" aria-label="Consultar reportes de fallas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>0</span></a>
+  <div class="admin-consistency-user"><span class="admin-rail__avatar" th:text="${#strings.substring(session.nombreUsuario,0,1)}">S</span><span><b th:text="${session.nombreUsuario}">Sandy</b><small>ADMINISTRADOR</small></span></div>
+</header>

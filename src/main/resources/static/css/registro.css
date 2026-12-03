@@ -1,0 +1,305 @@
+/* Variables unificadas con la paleta de la página de inicio y el login */
+:root {
+    --bg-gradient: linear-gradient(135deg, #f7efe9 0%, #ecd6ce 100%);
+    --color-primary: #a37c6d;  /* Tono terracota principal */
+    --color-primary-hover: #8f6a5b;
+    --card-bg: #ffffff;
+    --input-bg: #f9f4f1;      /* Nude muy suave para los inputs */
+    --text-muted: #7a655c;
+    --border-color: #ebdcd5;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* --- ANIMACIÓN DE CORAZONES FLOTANTES AL FONDO --- */
+.floating-hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    bottom: -50px;
+    color: rgba(163, 124, 109, 0.35);
+    animation: floatUp linear infinite;
+}
+
+/* Posiciones y velocidades variadas para los corazones sin ensuciar el JSP */
+.heart:nth-child(1) { left: 10%; animation-duration: 8s; font-size: 20px; }
+.heart:nth-child(2) { left: 25%; animation-duration: 12s; font-size: 15px; }
+.heart:nth-child(3) { left: 40%; animation-duration: 10s; font-size: 25px; }
+.heart:nth-child(4) { left: 60%; animation-duration: 14s; font-size: 18px; }
+.heart:nth-child(5) { left: 75%; animation-duration: 9s; font-size: 22px; }
+.heart:nth-child(6) { left: 90%; animation-duration: 11s; font-size: 16px; }
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(0.8) rotate(0deg);
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateY(-105vh) scale(1.2) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* --- CONTENEDOR PRINCIPAL --- */
+.main-container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    width: 1020px;
+    max-width: 95%;
+    background: var(--card-bg);
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(163, 124, 109, 0.15);
+    overflow: hidden;
+    margin: 30px 0;
+}
+
+/* --- PANEL IZQUIERDO (Banner informativo) --- */
+.left-banner {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    width: 40%;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.brand-badge {
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+}
+
+.banner-content {
+    margin-top: 20px;
+}
+
+.banner-subtitle {
+    font-size: 0.75rem;
+    color: #f5eae6;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.left-banner h1 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.7rem;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    font-weight: 400;
+}
+
+.left-banner h1 i {
+    font-style: italic;
+}
+
+.banner-description {
+    font-size: 0.82rem;
+    color: #f7ede9;
+    line-height: 1.5;
+}
+
+.feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.8rem;
+    color: #f7ede9;
+}
+
+.feature-icon {
+    font-size: 0.95rem;
+}
+
+/* --- PANEL DERECHO (Formulario) --- */
+.right-form {
+    width: 60%;
+    padding: 35px 40px;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.form-wrapper h2 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.5rem;
+    color: var(--color-primary);
+    margin-bottom: 4px;
+}
+
+.form-subtitle {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: 4px;
+}
+
+.input-container {
+    display: flex;
+    align-items: center;
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0 10px;
+    transition: border-color 0.3s;
+}
+
+.input-container:focus-within {
+    border-color: var(--color-primary);
+}
+
+.input-container svg {
+    min-width: 15px;
+    stroke: var(--color-primary);
+    margin-right: 8px;
+}
+
+.input-container input,
+.input-container select {
+    width: 100%;
+    padding: 9px 0;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 0.85rem;
+    color: #5c4033;
+    font-family: inherit;
+}
+
+.input-container select option {
+    background: #ffffff;
+    color: #5c4033;
+}
+
+.btn-submit {
+    width: 100%;
+    background-color: var(--color-primary);
+    color: #ffffff;
+    padding: 11px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    margin-top: 8px;
+}
+
+.btn-submit:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.register-text {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 15px;
+}
+
+.register-text a {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.register-text a:hover {
+    text-decoration: underline;
+}
+
+/* Scrollbar sutil para el formulario */
+.right-form::-webkit-scrollbar {
+    width: 5px;
+}
+.right-form::-webkit-scrollbar-thumb {
+    background-color: #ebdcd5;
+    border-radius: 4px;
+}
+/* 1. Forzar esquema oscuro para que los calendarios nativos usen paletas oscuras/neutras en lugar de azul brillante */
+input[type="date"] {
+    color-scheme: dark; 
+}
+
+/* 2. Personalizar el icono del calendario para que combine con el tono café principal */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    filter: invert(30%) sepia(50%) saturate(400%) hue-range(340deg) brightness(90%);
+    opacity: 0.85;
+    transition: opacity 0.2s ease;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+}
+/* El encabezado global ocupa su propia fila; el formulario queda debajo. */
+body {
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+.main-container {
+    margin: clamp(24px, 5vh, 56px) auto;
+}

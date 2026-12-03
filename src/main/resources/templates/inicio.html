@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="es" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Explora los uniformes PATRIOTA ya confeccionados. Elige referencia, talla y color y compra contraentrega."><title>PATRIOTA | Uniformes confeccionados</title><link rel="stylesheet" th:href="@{/css/global-header.css(v=2)}"><link rel="stylesheet" th:href="@{/css/inicio-patriota.css(v=6)}"><link rel="stylesheet" th:href="@{/css/sobre-nosotros-home.css(v=5)}"><link rel="stylesheet" th:href="@{/css/vitrina-3d.css}"><link rel="stylesheet" th:href="@{/css/vitrina-3d-showcase.css}"><link rel="stylesheet" th:href="@{/css/vitrina-3d-interactive.css(v=2)}"><link rel="stylesheet" th:href="@{/css/auth-awakening.css}"><link rel="stylesheet" th:href="@{/css/patriota-typography.css}"><link rel="stylesheet" th:href="@{/css/patriota-footer.css(v=1)}"><link rel="stylesheet" th:href="@{/css/patriota-page-scroll.css(v=2)}"></head><body class="patriota-home-page">
+<section id="patriota-awakening" class="patriota-awakening" hidden role="status" aria-live="polite" aria-label="El despertar de PATRIOTA"><div class="patriota-awakening__scene" aria-hidden="true"><span class="patriota-awakening__corner patriota-awakening__corner--top"></span><span class="patriota-awakening__corner patriota-awakening__corner--bottom"></span><span class="patriota-awakening__beam"></span><svg class="patriota-awakening__mark" viewBox="0 0 500 420" aria-hidden="true"><defs><linearGradient id="awakening-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset=".32" stop-color="#d7ae43"/><stop offset=".58" stop-color="#fff0a0"/><stop offset="1" stop-color="#9b7020"/></linearGradient><filter id="awakening-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><ellipse class="patriota-awakening__orbit" cx="250" cy="210" rx="144" ry="173"/><text class="patriota-awakening__p patriota-awakening__p--outline" x="250" y="220">P</text><text class="patriota-awakening__p patriota-awakening__p--metal" x="250" y="220">P</text><path class="patriota-awakening__rule" d="M90 369h320"/></svg><p class="patriota-awakening__name">PATRIOTA</p><div class="patriota-awakening__progress"><span></span></div></div></section><div class="patriota-home-shell" data-awakening-content><div th:replace="~{fragments/header :: header(homeNav=true)}"></div><main>
+<section class="patriota-hero patriota-hero--art" data-home-carousel aria-label="Presentación PATRIOTA">
+  <div class="patriota-hero-art" aria-hidden="true"></div>
+  <article class="patriota-home-slide is-active" data-home-slide aria-hidden="false">
+    <div class="patriota-home-slide__copy"><div class="patriota-home-starline" aria-hidden="true"><span>★</span></div><h1>PATRIOTA</h1><p class="patriota-home-slide__sub">ROPA MILITAR <em>PARA HOMBRE</em></p><div class="patriota-hero__actions"><a class="patriota-button" th:href="@{/catalogo}">Comprar ahora <span class="patriota-button__arrow" aria-hidden="true">›</span></a><a class="patriota-text-link" href="#vitrina-3d">Conoce más</a></div></div>
+  </article>
+  <a class="patriota-home-scroll-cue" href="#vitrina-3d" aria-label="Desplazarse para explorar la página"><span aria-hidden="true">↓</span></a>
+</section>
+<section id="patriota-benefits" class="patriota-benefits" aria-label="Beneficios de compra" data-page-reveal><div><span>✓</span><p><b>Compra contraentrega</b><small>Paga cuando recibas tu pedido</small></p></div><div><span>▣</span><p><b>Prendas confeccionadas</b><small>Referencias disponibles en catálogo</small></p></div><div><span>✦</span><p><b>Calidad PATRIOTA</b><small>Comodidad y resistencia</small></p></div><div><span>⌖</span><p><b>Seguimiento</b><small>Consulta envío y entrega</small></p></div></section>
+<section class="vitrina3d" id="vitrina-3d" aria-labelledby="vitrina-titulo" data-page-reveal>
+  <div class="vitrina3d__topline"><span>COLECCIÓN PATRIOTA</span><span>PRENDAS REALES · EXPLORACIÓN INTERACTIVA</span></div>
+  <div class="vitrina3d__heading"><div><p class="patriota-kicker"><span></span> VITRINA INTERACTIVA</p><h2 id="vitrina-titulo">Explora cada detalle</h2><p>Selecciona una prenda y arrástrala para verla desde todos los ángulos.</p></div><a class="vitrina3d__all" th:href="@{/catalogo}">Ver catálogo <span aria-hidden="true">↗</span></a></div>
+  <div class="vitrina3d__stage vitrina3d__stage--interactive">
+    <aside class="vitrina3d__products" aria-label="Seleccionar prenda">
+      <p class="vitrina3d__products-title">REFERENCIAS</p>
+      <button class="vitrina3d__thumb is-selected" type="button" data-vitrina-item="0" aria-pressed="true"><span class="vitrina3d__thumb-pict" aria-hidden="true"><span class="vitrina3d__photo-placeholder">✦</span></span><span><b>Camiseta deportiva</b><small>PAT-001 · $20.000</small></span></button>
+      <button class="vitrina3d__thumb" type="button" data-vitrina-item="1" aria-pressed="false"><span class="vitrina3d__thumb-pict" aria-hidden="true"><span class="vitrina3d__photo-placeholder">✦</span></span><span><b>Polo táctico manga larga</b><small>PAT-002 · $30.000</small></span></button>
+    </aside>
+    <div class="vitrina3d__viewer vitrina3d__viewer--interactive" aria-label="Vitrina de producto; arrastra la prenda para girarla">
+      <div class="vitrina3d__ambient" aria-hidden="true"></div>
+      <div class="vitrina3d__light-beam" aria-hidden="true"></div>
+      <div class="vitrina3d__garment-wrap vitrina3d__garment-wrap--empty" data-vitrina-drag aria-live="polite">
+      </div>
+      <div class="vitrina3d__platform vitrina3d__platform--interactive" aria-hidden="true"><i></i><i></i></div>
+      <button class="vitrina3d__arrow vitrina3d__arrow--prev" type="button" data-vitrina-prev aria-label="Prenda anterior">‹</button><button class="vitrina3d__arrow vitrina3d__arrow--next" type="button" data-vitrina-next aria-label="Prenda siguiente">›</button>
+      <div class="vitrina3d__counter"><span data-vitrina-current>01</span><i></i><span>02</span></div>
+      <span class="vitrina3d__flash" aria-hidden="true"></span>
+    </div>
+    <aside class="vitrina3d__details" aria-live="polite">
+      <p class="vitrina3d__details-kicker">PATRIOTA · COLECCIÓN DEPORTIVA</p><span class="vitrina3d__reference" data-vitrina-reference>REF. PAT-001</span><h3 data-vitrina-name>Camiseta Deportiva</h3><p class="vitrina3d__details-category" data-vitrina-category>BLANCO / ROJO</p><p class="vitrina3d__description" data-vitrina-description>Camiseta deportiva con franja roja y detalles negros, confeccionada para entrenar.</p><p class="vitrina3d__price" data-vitrina-price>$ 20.000</p>
+      <div class="vitrina3d__features"><span><i>↻</i>Giro 360°</span><span><i>⌕</i>Zoom interactivo</span><span><i>◉</i>Prenda seleccionada</span></div>
+      <div class="vitrina3d__color-group"><b>Color de referencia</b><div class="vitrina3d__colors"><span class="vitrina3d__color-chip is-selected" data-vitrina-color-chip><i></i><span data-vitrina-color-name>Blanco / Rojo</span></span></div></div>
+      <div class="vitrina3d__detail-actions"><a class="vitrina3d__detail" data-vitrina-catalog-link th:href="@{/catalogo(q='PAT-001')}">Ver en catálogo <span aria-hidden="true">↗</span></a></div>
+    </aside>
+  </div>
+  <div class="vitrina3d__footnote"><span>ⓘ</span> Arrastra la prenda para girarla. El cambio entre referencias anima una sola prenda en el centro.</div>
+</section>
+<section class="patriota-about-hero" id="sobre-nosotros" aria-labelledby="about-home-title" data-page-reveal>
+  <img class="patriota-about-hero__photo" th:src="@{/img/sobre-nosotros/taller.jpg}" alt="Máquina industrial trabajando sobre tela en el taller PATRIOTA" loading="lazy">
+  <div class="patriota-about-hero__shade" aria-hidden="true"></div>
+  <div class="patriota-about-hero__copy" data-about-reveal><p class="patriota-about-kicker">SOBRE NOSOTROS <span>·</span> PATRIOTA</p><h2 id="about-home-title">Nuestra historia,<br><em>nuestra fuerza.</em></h2><p>En PATRIOTA creemos en el trabajo bien hecho,<br class="about-home-break"> en la dedicación y en la calidad de cada detalle.</p><a class="patriota-about-button" href="#about-home-essence">Conoce nuestra historia <span aria-hidden="true">→</span></a></div>
+  <a class="patriota-about-scroll" href="#about-home-essence" aria-label="Desplazarse a Nuestra esencia"><span aria-hidden="true">↓</span></a>
+</section>
+<section class="patriota-about-essence" id="about-home-essence" aria-labelledby="about-essence-title" data-page-reveal>
+  <div class="patriota-about-essence__copy" data-about-reveal><p class="patriota-about-kicker patriota-about-kicker--light"><span></span> NUESTRA ESENCIA <span></span></p><h2 id="about-essence-title">El trabajo detrás<br>de cada <em>prenda.</em></h2><p>PATRIOTA nace del trabajo en confección, del conocimiento de los materiales y de la dedicación que hay detrás de cada pieza. Nos enfocamos en crear ropa deportiva militar que combine estilo, comodidad y funcionalidad.</p><div class="patriota-about-values"><div><span aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3 27 7v8c0 6.8-4.1 11.4-11 14-6.9-2.6-11-7.2-11-14V7z"/><path d="m16 9 2 4 4.5.7-3.2 3.1.8 4.5-4.1-2.1-4.1 2.1.8-4.5-3.2-3.1L15 13z"/></svg></span><b>Calidad</b></div><div><span aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 25h24M7 25V12h12l4 5h4v8M10 12V8h7v4M11 18h2m4 0h2m4 0h2M8 25v3m16-3v3"/></svg></span><b>Confección<br>profesional</b></div><div><span aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 5a3 3 0 0 1 3 3c0 2-3 2-3 5l12 9H4l12-9M7 22v4h18v-4"/></svg></span><b>Estilo militar</b></div></div></div>
+  <div class="patriota-about-essence__image" data-about-reveal><img th:src="@{/img/sobre-nosotros/tela.jpg}" alt="Detalle de tela camuflada PATRIOTA" loading="lazy"></div>
+</section>
+<section class="patriota-about-process" aria-labelledby="about-process-title" data-page-reveal><div class="patriota-about-process__heading" data-about-reveal><span class="patriota-about-process__star" aria-hidden="true">★</span><p class="patriota-about-kicker">NUESTRA HISTORIA</p><h2 id="about-process-title">Un proceso hecho con <em>pasión</em></h2><span class="patriota-about-process__underline" aria-hidden="true"></span></div><div class="patriota-about-cards">
+  <article class="patriota-about-card" data-about-reveal><div class="patriota-about-card__image"><img th:src="@{/img/sobre-nosotros/origen.jpg}" alt="Tela de inspiración militar" loading="lazy"><span>01</span></div><div><h3>El origen</h3><p>La experiencia, la tela y el conocimiento de la confección.</p></div></article>
+  <article class="patriota-about-card" data-about-reveal><div class="patriota-about-card__image"><img th:src="@{/img/sobre-nosotros/proceso.jpg}" alt="Trabajo de confección en máquina industrial" loading="lazy"><span>02</span></div><div><h3>Nuestro proceso</h3><p>Cada costura y acabado se realiza con dedicación.</p></div></article>
+  <article class="patriota-about-card" data-about-reveal><div class="patriota-about-card__image"><img th:src="@{/img/sobre-nosotros/identidad.jpg}" alt="Acabados de una prenda deportiva PATRIOTA" loading="lazy"><span>03</span></div><div><h3>Lo que nos representa</h3><p>Prendas hechas con trabajo, identidad y propósito.</p></div></article>
+</div></section>
+
+<section class="patriota-wholesale" id="mayoristas" data-page-reveal><div><p class="patriota-kicker"><span></span> SOLUCIONES PARA EQUIPOS</p><h2>¿Necesitas prendas para tu grupo?</h2><p>Desde 6 unidades, el pedido se gestiona como mayorista. Explora las referencias y solicita una cotización para tu equipo, empresa o institución.</p><a class="patriota-button" th:href="@{/catalogo}">Explorar prendas <span aria-hidden="true">→</span></a></div><div class="patriota-wholesale__seal" aria-hidden="true"><span>06+</span><small>UNIDADES<br>MAYORISTAS</small></div></section><section class="patriota-colors" id="colores" aria-label="Colores de colección" data-page-reveal><div><strong>Colores de colección</strong><span>Consulta la disponibilidad en cada referencia</span></div><ul><li><i class="swatch swatch--olive"></i>Verde militar</li><li><i class="swatch swatch--black"></i>Negro</li><li><i class="swatch swatch--sand"></i>Arena</li><li><i class="swatch swatch--beige"></i>Beige</li><li><i class="swatch swatch--navy"></i>Azul oscuro</li><li><i class="swatch swatch--gray"></i>Gris</li><li><i class="swatch swatch--white"></i>Blanco</li></ul></section>
+<section class="patriota-how" id="como-funciona" data-page-reveal><div class="patriota-how__heading"><p class="patriota-kicker patriota-kicker--dark"><span></span> COMPRA CON CONFIANZA</p><h2>Encuentra el uniforme indicado</h2><p>Elige una prenda existente y recibe tu pedido contraentrega.</p></div><div class="patriota-steps"><article><span>01</span><h3>Explora las referencias</h3><p>Conoce los uniformes confeccionados y revisa sus fotos y precios.</p></article><article><span>02</span><h3>Elige talla y color</h3><p>Selecciona las opciones disponibles y la cantidad que necesitas.</p></article><article><span>03</span><h3>Compra contraentrega</h3><p>Registra tus datos de envío y confirma tu pedido.</p></article><article><span>04</span><h3>Sigue tu pedido</h3><p>Consulta cuándo esté enviado y cuándo sea entregado.</p></article></div><a class="patriota-button patriota-button--dark" th:href="@{/catalogo}">Ver uniformes disponibles <span aria-hidden="true">→</span></a></section>
+</main></div><footer class="patriota-footer patriota-footer--full" data-awakening-content data-page-reveal>
+  <div class="patriota-footer__grid">
+    <section class="patriota-footer__brand" aria-label="PATRIOTA">
+      <a class="patriota-footer__brand-mark" th:href="@{/}" aria-label="Volver al inicio">★</a>
+      <h2>PATRIOTA</h2>
+      <p class="patriota-footer__tag">Ropa deportiva militar</p>
+      <p class="patriota-footer__copy">Confección, identidad y resistencia en cada prenda.</p>
+    </section>
+    <nav class="patriota-footer__column" aria-label="Explora PATRIOTA">
+      <h3>Explora</h3>
+      <ul>
+        <li><a th:href="@{/}">Inicio</a></li>
+        <li><a th:href="@{/catalogo}">Catálogo</a></li>
+        <li><a th:href="@{/#vitrina-3d}">Vitrina 3D</a></li>
+        <li><a th:href="@{/sobre-nosotros}">Sobre nosotros</a></li>
+      </ul>
+    </nav>
+    <nav class="patriota-footer__column" aria-label="Tu cuenta">
+      <h3>Tu cuenta</h3>
+      <ul>
+        <li th:if="${session.usuarioId != null and session.rolUsuario == 3}"><a th:href="@{/mis-pedidos}">Mis pedidos</a></li>
+        <li th:if="${session.usuarioId != null and session.rolUsuario == 3}"><a th:href="@{/perfil}">Mi perfil</a></li>
+        <li th:if="${session.usuarioId != null and session.rolUsuario == 3}"><a th:href="@{/mis-reportes}">Mis reportes</a></li>
+        <li th:if="${session.usuarioId == null}"><a th:href="@{/login}">Iniciar sesión</a></li>
+        <li th:if="${session.usuarioId == null}"><a th:href="@{/registro}">Crear cuenta</a></li>
+      </ul>
+    </nav>
+    <nav class="patriota-footer__column" aria-label="Compras e información">
+      <h3>Compras e información</h3>
+      <ul>
+        <li><a th:href="@{/#como-funciona}">Cómo comprar</a></li>
+        <li><a th:href="@{/#mayoristas}">Pedidos mayoristas</a></li>
+        <li><a th:href="@{/politica-datos}">Tratamiento de datos</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="patriota-footer__bottom"><span>© PATRIOTA · Ropa deportiva militar</span><strong>Hecho con disciplina y compromiso.</strong></div>
+</footer><script th:src="@{/JavaScript/auth-experience.js}" defer></script><script th:src="@{/JavaScript/vitrina-3d-interactive.js(v=2)}" defer></script><script th:src="@{/JavaScript/sobre-nosotros-home.js(v=2)}" defer></script></body></html>
+

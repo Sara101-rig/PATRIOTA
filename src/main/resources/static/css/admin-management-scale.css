@@ -1,0 +1,170 @@
+/* Escala común de administración, alineada con el Resumen. */
+body.admin-operations-page{font-family:"DM Sans",Arial,sans-serif}
+body.admin-operations-page:not(.admin-products-page) .admin-rail,body.admin-operations-page.admin-products-page .admin-rail{width:248px;padding:24px 16px 20px}
+body.admin-operations-page:not(.admin-products-page) .admin-rail__brand,body.admin-operations-page.admin-products-page .admin-rail__brand{min-height:139px}
+body.admin-operations-page:not(.admin-products-page) .admin-rail__brand img,body.admin-operations-page.admin-products-page .admin-rail__brand img{width:106px;height:82px;object-fit:contain}
+body.admin-operations-page:not(.admin-products-page) .admin-rail nav,body.admin-operations-page.admin-products-page .admin-rail nav{gap:8px}
+body.admin-operations-page:not(.admin-products-page) .admin-rail nav a,body.admin-operations-page.admin-products-page .admin-rail nav a{min-height:55px;padding:10px 16px;gap:15px;border-radius:13px;font-family:"DM Sans",Arial,sans-serif;font-size:14px;line-height:1.3}
+body.admin-operations-page:not(.admin-products-page) .admin-rail nav a span,body.admin-operations-page.admin-products-page .admin-rail nav a span{width:27px;font-size:22px}
+body.admin-operations-page:not(.admin-products-page) .admin-ops-topbar,body.admin-operations-page.admin-products-page .admin-ops-topbar{min-height:68px;margin-left:248px;padding:10px 32px;font-family:"DM Sans",Arial,sans-serif;font-size:13px}
+body.admin-operations-page:not(.admin-products-page) .admin-ops-topbar__badge,body.admin-operations-page.admin-products-page .admin-ops-topbar__badge{padding:9px 15px;font-size:11px}
+body.admin-operations-page:not(.admin-products-page) .admin-ops-topbar__avatar,body.admin-operations-page.admin-products-page .admin-ops-topbar__avatar{width:48px;height:48px;font-size:20px}
+body.admin-operations-page:not(.admin-products-page) .admin-ops-content,body.admin-operations-page.admin-products-page .admin-ops-content{min-height:calc(100vh - 68px);margin-left:248px!important}
+
+/* Misma jerarquía de encabezado de productos en las vistas hermanas. */
+body.admin-operations-page:not(.admin-products-page) .module-hero,
+body.admin-operations-page:not(.admin-products-page) .vendor-hero{min-height:178px}
+body.admin-operations-page:not(.admin-products-page) .module-kicker,
+body.admin-operations-page:not(.admin-products-page) .vendor-kicker{font-size:13px;letter-spacing:.12em}
+body.admin-operations-page:not(.admin-products-page) .module-hero h1,
+body.admin-operations-page:not(.admin-products-page) .vendor-hero h1{font-size:clamp(32px,3.2vw,45px);line-height:1.08}
+body.admin-operations-page:not(.admin-products-page) .module-hero>p:last-child,
+body.admin-operations-page:not(.admin-products-page) .vendor-hero>p:last-child{font-size:16px}
+body.admin-products-page .admin-products-hero h1{font-size:clamp(32px,3.2vw,45px)}
+body.admin-products-page .admin-products-hero>p:last-child{font-size:16px}
+
+/* Tipografía de lectura: filas, etiquetas, campos y botones con la escala de Productos. */
+body.admin-operations-page .module-table,
+body.admin-operations-page .admin-products-table{font-family:"DM Sans",Arial,sans-serif;font-size:14px}
+body.admin-operations-page .module-table th,
+body.admin-operations-page .admin-products-table th{font-family:"DM Sans",Arial,sans-serif;font-size:14px}
+body.admin-operations-page .module-table td,
+body.admin-operations-page .admin-products-table td{font-size:14px}
+body.admin-operations-page .module-search input,
+body.admin-operations-page .module-filter select,
+body.admin-operations-page .module-rule-input input,
+body.admin-operations-page .failure-response-form select,
+body.admin-operations-page .failure-response-form textarea,
+body.admin-operations-page .vendor-field input,
+body.admin-operations-page .vendor-field select{font-family:"DM Sans",Arial,sans-serif;font-size:14px}
+body.admin-operations-page .module-rule-card form>label,
+body.admin-operations-page .vendor-field{font-size:12px}
+body.admin-operations-page .module-icon-button,
+body.admin-operations-page .module-approve-button{width:38px;height:38px}
+body.admin-operations-page .module-submit-button,
+body.admin-operations-page .vendor-button{font-family:"DM Sans",Arial,sans-serif;font-size:14px}
+body.admin-operations-page .module-section-label{font-size:10px}
+body.admin-operations-page .module-table-heading h2{font-size:21px}
+body.admin-operations-page .module-table-heading>div>p:last-child{font-size:12px}
+body.admin-operations-page .vendor-management-card h2{font-size:17px}
+body.admin-operations-page .vendor-management-card>p{font-size:12px}
+body.admin-operations-page .vendor-account-card h3{font-size:13px}
+body.admin-operations-page .vendor-account-card p{font-size:11px}
+
+/* Efecto del menú de Resumen en todos los módulos administrativos. */
+body.admin-operations-page:not(.admin-products-page) .admin-rail nav a,
+body.admin-operations-page.admin-products-page .admin-rail nav a{transition:background .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease,transform .2s ease}
+body.admin-operations-page:not(.admin-products-page) .admin-rail nav a:hover,
+body.admin-operations-page:not(.admin-products-page) .admin-rail nav a:focus-visible,
+body.admin-operations-page.admin-products-page .admin-rail nav a:hover,
+body.admin-operations-page.admin-products-page .admin-rail nav a:focus-visible{transform:translateX(2px);border-color:#bca34d;background:linear-gradient(110deg,#3b442b,#293321);color:#fff3c1;box-shadow:0 7px 18px #090c0870}
+body.admin-operations-page:not(.admin-products-page) .admin-rail nav a.is-active,
+body.admin-operations-page.admin-products-page .admin-rail nav a.is-active{border-color:#bca34d;background:linear-gradient(110deg,#4e5632,#303b25);color:#fff3c1;box-shadow:0 0 18px #c2a44030,inset 0 0 0 1px #e5cf7133;animation:admin-summary-nav-enter .36s ease-out both}
+@keyframes admin-summary-nav-enter{from{opacity:.72;transform:translateX(-5px);box-shadow:inset 0 0 0 0 #dfc36b}to{opacity:1;transform:translateX(0);box-shadow:0 0 18px #c2a44030,inset 0 0 0 1px #e5cf7133}}
+
+/* Respuesta de botones consistente: elevación al pasar y presión al pulsar. */
+body.admin-operations-page .admin-add-product,
+body.admin-operations-page .module-submit-button,
+body.admin-operations-page .module-icon-button,
+body.admin-operations-page .module-approve-button,
+body.admin-operations-page .vendor-button,
+body.admin-operations-page .vendor-account-card button{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease,border-color .18s ease}
+body.admin-operations-page .admin-add-product:hover,
+body.admin-operations-page .module-submit-button:hover,
+body.admin-operations-page .module-icon-button:hover,
+body.admin-operations-page .module-approve-button:not(:disabled):hover,
+body.admin-operations-page .vendor-button:hover,
+body.admin-operations-page .vendor-account-card button:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 7px 18px #11170f45}
+body.admin-operations-page .admin-add-product:active,
+body.admin-operations-page .module-submit-button:active,
+body.admin-operations-page .module-icon-button:active,
+body.admin-operations-page .module-approve-button:not(:disabled):active,
+body.admin-operations-page .vendor-button:active,
+body.admin-operations-page .vendor-account-card button:active{transform:translateY(0) scale(.98)}
+body.admin-operations-page .admin-add-product:focus-visible,
+body.admin-operations-page .module-submit-button:focus-visible,
+body.admin-operations-page .module-icon-button:focus-visible,
+body.admin-operations-page .module-approve-button:focus-visible,
+body.admin-operations-page .vendor-button:focus-visible,
+body.admin-operations-page .vendor-account-card button:focus-visible{outline:2px solid #dfc36b;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){body.admin-operations-page .admin-rail nav a,body.admin-operations-page .admin-add-product,body.admin-operations-page .module-submit-button,body.admin-operations-page .module-icon-button,body.admin-operations-page .module-approve-button,body.admin-operations-page .vendor-button,body.admin-operations-page .vendor-account-card button{transition:none;animation:none}}
+
+@media(max-width:1050px){
+  body.admin-operations-page:not(.admin-products-page) .admin-rail,body.admin-operations-page.admin-products-page .admin-rail{width:210px}
+  body.admin-operations-page:not(.admin-products-page) .admin-ops-topbar,body.admin-operations-page.admin-products-page .admin-ops-topbar,
+  body.admin-operations-page:not(.admin-products-page) .admin-ops-content,body.admin-operations-page.admin-products-page .admin-ops-content{margin-left:210px!important}
+}
+@media(max-width:760px){
+  body.admin-operations-page:not(.admin-products-page) .admin-rail,body.admin-operations-page.admin-products-page .admin-rail{width:auto;padding:9px 12px}
+  body.admin-operations-page:not(.admin-products-page) .admin-rail nav,body.admin-operations-page.admin-products-page .admin-rail nav{display:flex;gap:4px}
+  body.admin-operations-page:not(.admin-products-page) .admin-rail nav a,body.admin-operations-page.admin-products-page .admin-rail nav a{min-height:42px;padding:7px 10px;gap:6px;border-radius:11px;font-size:12px}
+  body.admin-operations-page:not(.admin-products-page) .admin-rail nav a span,body.admin-operations-page.admin-products-page .admin-rail nav a span{width:auto;font-size:16px}
+  body.admin-operations-page:not(.admin-products-page) .admin-ops-topbar,body.admin-operations-page.admin-products-page .admin-ops-topbar,
+  body.admin-operations-page:not(.admin-products-page) .admin-ops-content,body.admin-operations-page.admin-products-page .admin-ops-content{margin-left:0!important}
+}
+
+/* Replicar el hover y la animación activa del menú del Resumen. */
+body.admin-operations-page:not(.admin-products-page) .admin-rail nav a,
+body.admin-operations-page.admin-products-page .admin-rail nav a{transition:background .25s,border-color .25s,box-shadow .25s,transform .25s}
+body.admin-operations-page:not(.admin-products-page) .admin-rail nav a:hover,
+body.admin-operations-page:not(.admin-products-page) .admin-rail nav a:focus-visible,
+body.admin-operations-page.admin-products-page .admin-rail nav a:hover,
+body.admin-operations-page.admin-products-page .admin-rail nav a:focus-visible{transform:translateX(2px);border-color:#bda44e;background:linear-gradient(105deg,#4a5132,#303a25);color:#fff1bc;box-shadow:0 5px 18px #0c100a70}
+body.admin-operations-page:not(.admin-products-page) .admin-rail nav a.is-active,
+body.admin-operations-page.admin-products-page .admin-rail nav a.is-active{border-color:#c6aa48;background:linear-gradient(105deg,#383b22,#292d1b);color:#fff0b7;box-shadow:inset 3px 0 #e3ca68,0 0 15px #c2a44023;animation:admin-sidebar-active .36s ease-out both}
+@media(prefers-reduced-motion:reduce){body.admin-operations-page .admin-rail nav a{transition:none}body.admin-operations-page .admin-rail nav a.is-active{animation:none}}
+
+/* Botón funcional y navegación plegable compartida por todas las secciones administrativas. */
+body.admin-operations-page .admin-menu-toggle{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;padding:0;border:1px solid #b79d50;border-radius:10px;background:#1b2619;color:#e6cc70;cursor:pointer;transition:background .18s,transform .18s,box-shadow .18s}
+body.admin-operations-page .admin-menu-toggle:hover{transform:translateY(-1px);background:#303c27;box-shadow:0 4px 12px #080b0760}
+body.admin-operations-page .admin-menu-toggle:focus-visible{outline:2px solid #e3cc71;outline-offset:3px}
+body.admin-operations-page .admin-menu-toggle svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+body.admin-operations-page .admin-ops-topbar{justify-content:flex-start;gap:14px}
+body.admin-operations-page .admin-ops-topbar>a{margin-right:auto}
+body.admin-operations-page .admin-rail nav a{display:flex;align-items:center}
+body.admin-operations-page .admin-rail nav .admin-rail__icon{display:inline-grid;flex:0 0 27px;place-items:center;width:27px}
+body.admin-operations-page .admin-rail nav .admin-rail__label{display:block;min-width:0;width:auto;color:inherit;font-size:inherit;line-height:inherit;text-align:left}
+body.admin-operations-page.admin-nav-collapsed .admin-rail{width:84px!important;padding:18px 9px!important;transition:width .22s ease,padding .22s ease}
+body.admin-operations-page.admin-nav-collapsed .admin-rail__brand{min-height:84px}
+body.admin-operations-page.admin-nav-collapsed .admin-rail__brand img{width:54px;height:50px}
+body.admin-operations-page.admin-nav-collapsed .admin-rail__brand>span,
+body.admin-operations-page.admin-nav-collapsed .admin-rail>p,
+body.admin-operations-page.admin-nav-collapsed .admin-rail__footer{display:none!important}
+body.admin-operations-page.admin-nav-collapsed .admin-rail nav a{justify-content:center;gap:0;padding-inline:6px}
+body.admin-operations-page.admin-nav-collapsed .admin-rail nav .admin-rail__icon{flex-basis:auto;width:auto;font-size:23px}
+body.admin-operations-page.admin-nav-collapsed .admin-rail nav .admin-rail__label{display:none}
+body.admin-operations-page.admin-nav-collapsed .admin-ops-topbar,
+body.admin-operations-page.admin-nav-collapsed .admin-ops-content{margin-left:84px!important}
+body.admin-operations-page:not(.admin-nav-collapsed) .admin-rail,
+body.admin-operations-page:not(.admin-nav-collapsed) .admin-ops-topbar,
+body.admin-operations-page:not(.admin-nav-collapsed) .admin-ops-content{transition:width .22s ease,margin-left .22s ease}
+body.admin-operations-page.admin-nav-collapsed .admin-ops-topbar,
+body.admin-operations-page.admin-nav-collapsed .admin-ops-content{transition:margin-left .22s ease,width .22s ease}
+body.admin-operations-page .admin-menu-backdrop[hidden]{display:none}
+@media(max-width:760px){
+  body.admin-operations-page{--admin-topbar-height:64px}
+  body.admin-operations-page.admin-nav-collapsed .admin-rail{width:min(280px,86vw)!important;padding:18px 15px!important}
+  body.admin-operations-page.admin-nav-collapsed .admin-rail__brand>span,
+  body.admin-operations-page.admin-nav-collapsed .admin-rail>p,
+  body.admin-operations-page.admin-nav-collapsed .admin-rail__footer{display:grid!important}
+  body.admin-operations-page.admin-nav-collapsed .admin-rail nav .admin-rail__label{display:block}
+  body.admin-operations-page .admin-rail{position:fixed!important;inset:var(--admin-topbar-height) auto 0 0!important;z-index:131;width:min(280px,86vw)!important;height:auto!important;max-height:none;align-items:stretch!important;flex-direction:column!important;gap:0!important;padding:18px 15px!important;overflow-y:auto!important;border-right:1px solid #b69d52;box-shadow:14px 0 35px #070a07a8;transform:translateX(-105%);transition:transform .22s ease}
+  body.admin-operations-page.admin-nav-mobile-open .admin-rail{transform:translateX(0)}
+  body.admin-operations-page .admin-rail__brand{min-height:120px;min-width:0;flex-direction:column;gap:3px}
+  body.admin-operations-page .admin-rail__brand img{width:82px;height:65px}
+  body.admin-operations-page .admin-rail__brand>span{display:block;font-size:19px}
+  body.admin-operations-page .admin-rail__brand small{display:block;font-size:7px}
+  body.admin-operations-page .admin-rail>p{display:block;margin:17px 8px 9px}
+  body.admin-operations-page .admin-rail nav{display:grid!important;width:auto;gap:7px;overflow:visible}
+  body.admin-operations-page .admin-rail nav a{min-height:50px;flex:initial;padding:10px 12px;gap:12px;white-space:normal;font-size:14px}
+  body.admin-operations-page .admin-rail nav .admin-rail__icon{flex:0 0 27px;width:27px;font-size:22px}
+  body.admin-operations-page .admin-rail nav .admin-rail__label{display:block!important;font-size:14px}
+  body.admin-operations-page .admin-rail__footer{display:grid;min-height:105px;margin-top:auto}
+  body.admin-operations-page .admin-ops-topbar{position:relative;z-index:140;min-height:var(--admin-topbar-height);margin-left:0!important;padding:8px 14px;gap:10px}
+  body.admin-operations-page .admin-ops-topbar>a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+  body.admin-operations-page .admin-ops-topbar>div{flex:0 0 auto}
+  body.admin-operations-page .admin-ops-content{margin-left:0!important;width:100%!important}
+  body.admin-operations-page .admin-menu-backdrop{position:fixed;inset:var(--admin-topbar-height) 0 0;z-index:130;border:0;background:#080b07a6;cursor:pointer}
+}
+@media(max-width:480px){body.admin-operations-page{--admin-topbar-height:54px}body.admin-operations-page .admin-menu-toggle{flex-basis:38px;width:38px;height:38px}body.admin-operations-page .admin-ops-topbar{gap:7px;padding-inline:10px}body.admin-operations-page .admin-ops-topbar>a{font-size:9px}body.admin-operations-page .admin-ops-topbar__badge{display:none}}
+@media(prefers-reduced-motion:reduce){body.admin-operations-page .admin-rail,body.admin-operations-page .admin-ops-topbar,body.admin-operations-page .admin-ops-content,body.admin-operations-page .admin-menu-toggle{transition:none!important}}

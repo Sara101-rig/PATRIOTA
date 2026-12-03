@@ -1,0 +1,55 @@
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+# Credenciales locales de la base de datos
+/src/main/resources/application-local.properties
+.maven-cache/
+.maven-tmp/
+.maven-settings.xml
+.maven-user-home/
+
+# Secret and local-only environment files
+.env
+.env.*
+!.env.example
+application-local.properties
+
+# IDE artifacts that are not required to build or deploy
+Patriota.eml
+Patriota.userlibraries
+
+# Local logs and temporary files
+*.log
+*.tmp
+

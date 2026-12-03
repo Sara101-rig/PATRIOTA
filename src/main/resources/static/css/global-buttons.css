@@ -1,0 +1,221 @@
+/* Estilo único para los botones y acciones con apariencia de botón de PATRIOTA. */
+:where(
+  button,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  a[class*="btn-"],
+  a[class~="btn"],
+  a.boton,
+  a[class*="boton-"],
+    a.ln-global-appointment,
+    a.ln-global-login,
+    a.maps-link
+) {
+  box-sizing: border-box;
+  border: 1px solid #c8a89d !important;
+  border-radius: 12px !important;
+  background-color: #ead8d2 !important;
+  color: #5e3b32 !important;
+  font-family: inherit !important;
+  font-weight: 500 !important;
+  letter-spacing: .02em !important;
+  text-decoration: none !important;
+  box-shadow: 0 3px 10px rgba(94, 59, 50, .08) !important;
+  transition: background-color .25s ease, border-color .25s ease, box-shadow .25s ease, color .25s ease;
+}
+
+:where(
+  button,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  a[class*="btn-"],
+  a[class~="btn"],
+  a.boton,
+  a[class*="boton-"],
+    a.ln-global-appointment,
+    a.ln-global-login,
+    a.maps-link
+):hover:not(:disabled) {
+  background-color: #ead8d2 !important;
+  border-color: #a8756b !important;
+  color: #5e3b32 !important;
+  box-shadow: 0 8px 18px rgba(94, 59, 50, .13) !important;
+}
+
+:where(
+  button,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  a[class*="btn-"],
+  a[class~="btn"],
+  a.boton,
+  a[class*="boton-"],
+    a.ln-global-appointment,
+    a.ln-global-login,
+    a.maps-link
+):focus-visible {
+  outline: 3px solid rgba(168, 117, 107, .35) !important;
+  outline-offset: 3px;
+}
+
+:where(
+  button,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  a[class*="btn-"],
+  a[class~="btn"],
+  a.boton,
+  a[class*="boton-"],
+    a.ln-global-appointment,
+    a.ln-global-login,
+    a.maps-link
+):disabled,
+:where(
+  button,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  a[class*="btn-"],
+  a[class~="btn"],
+  a.boton,
+  a[class*="boton-"],
+    a.ln-global-appointment,
+    a.ln-global-login,
+    a.maps-link
+)[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: .58;
+  box-shadow: none !important;
+}
+
+/* El anillo rosa comunica selección sin cambiar la familia visual. */
+:where(button.active, button.is-active, button.activa, button.on,
+       button[aria-selected="true"], button[aria-pressed="true"]):not(:disabled) {
+  box-shadow: 0 3px 10px rgba(94, 59, 50, .08), inset 0 0 0 2px rgba(168, 117, 107, .50) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(
+    button,
+    input[type="button"],
+    input[type="submit"],
+    input[type="reset"],
+    a[class*="btn-"],
+    a[class~="btn"],
+    a.boton,
+    a[class*="boton-"],
+    a.ln-global-appointment,
+    a.ln-global-login,
+    a.maps-link
+  ) {
+    transition: none;
+  }
+}
+
+/* Onda de esmalte sutil: sube desde la base al pasar o enfocar. */
+:where(
+  button,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  a[class*="btn-"],
+  a[class~="btn"],
+  a.boton,
+  a[class*="boton-"],
+  a.ln-global-appointment,
+  a.ln-global-login,
+  a.maps-link
+) {
+  isolation: isolate;
+}
+
+:where(
+  button,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  a[class*="btn-"],
+  a[class~="btn"],
+  a.boton,
+  a[class*="boton-"],
+  a.ln-global-appointment,
+  a.ln-global-login,
+  a.maps-link
+):not(.cart-fab):not(.services-gallery__arrow) {
+  position: relative;
+}
+
+:where(
+  button,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  a[class*="btn-"],
+  a[class~="btn"],
+  a.boton,
+  a[class*="boton-"],
+  a.ln-global-appointment,
+  a.ln-global-login,
+  a.maps-link
+)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: #e2c9c0;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform .58s cubic-bezier(.2, .8, .2, 1);
+  pointer-events: none;
+}
+
+:where(
+  button,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  a[class*="btn-"],
+  a[class~="btn"],
+  a.boton,
+  a[class*="boton-"],
+  a.ln-global-appointment,
+  a.ln-global-login,
+  a.maps-link
+):hover:not(:disabled)::before,
+:where(
+  button,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  a[class*="btn-"],
+  a[class~="btn"],
+  a.boton,
+  a[class*="boton-"],
+  a.ln-global-appointment,
+  a.ln-global-login,
+  a.maps-link
+):focus-visible::before {
+  transform: scaleY(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(
+    button,
+    input[type="button"],
+    input[type="submit"],
+    input[type="reset"],
+    a[class*="btn-"],
+    a[class~="btn"],
+    a.boton,
+    a[class*="boton-"],
+    a.ln-global-appointment,
+    a.ln-global-login,
+    a.maps-link
+  )::before {
+    transition: none;
+  }
+}

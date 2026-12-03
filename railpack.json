@@ -1,0 +1,7 @@
+{
+  "$schema": "https://schema.railpack.com",
+  "provider": "java",
+  "deploy": {
+    "startCommand": "java -jar target/Patriota-0.0.1-SNAPSHOT.jar"
+  }
+}

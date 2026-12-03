@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Catálogo | PATRIOTA</title>
+  <link rel="stylesheet" th:href="@{/css/global-header.css(v=2)}">
+  <link rel="stylesheet" th:href="@{/css/catalogo-patriota.css}">
+  <link rel="stylesheet" th:href="@{/css/pedidos-patriota.css}">
+  <link rel="stylesheet" th:href="@{/css/catalogo-tienda.css}">
+  <link rel="stylesheet" th:href="@{/css/catalogo-vitrina.css(v=18)}">
+<link rel="stylesheet" th:href="@{/css/patriota-typography.css}"></head>
+<body class="catalogo-tienda-page">
+  <div th:replace="~{fragments/header :: header(homeNav=false)}"></div>
+  <div class="catalog-shell">
+    <div th:replace="~{fragments/catalog-sidebar :: sidebar}"></div>
+    <main class="catalog-content">
+      <header class="catalog-heading">
+        <div><p class="patriota-kicker">COLECCIÓN PATRIOTA</p><h1>Catálogo PATRIOTA</h1><p>Prendas deportivas con identidad y resistencia.</p></div>
+        <span class="catalog-heading__mark" aria-hidden="true">✦</span>
+      </header>
+
+      <section class="catalog-tools" aria-label="Buscar y filtrar productos">
+        <form class="catalog-search" th:action="@{/catalogo}" method="get">
+          <label class="visually-hidden" for="catalogQuery">Buscar productos</label>
+          <span aria-hidden="true">⌕</span><input id="catalogQuery" name="q" type="search" th:value="${busqueda}" placeholder="Buscar productos...">
+          <button type="submit" aria-label="Buscar">Buscar</button>
+        </form>
+        <label class="catalog-filter"><span class="catalog-filter__icon" aria-hidden="true">▦</span><span class="visually-hidden">Categoría</span><select id="filterCategory"><option value="">Categoría</option><option th:each="categoria : ${categorias}" th:value="${categoria.nombre}" th:text="${categoria.nombre}">Categoría</option></select></label>
+        <label class="catalog-filter"><span class="catalog-filter__icon" aria-hidden="true">♟</span><span class="visually-hidden">Talla</span><select id="filterSize"><option value="">Talla</option><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option></select></label>
+        <label class="catalog-filter"><span class="catalog-filter__icon" aria-hidden="true">◉</span><span class="visually-hidden">Color</span><select id="filterColor"><option value="">Color</option><option value="ROJO">Rojo / blanco</option><option value="VERDE MILITAR">Verde militar</option><option value="NEGRO">Negro</option><option value="CAMUFLADO">Camuflado</option></select></label>
+        <p class="catalog-total"><span aria-hidden="true">⬡</span><b id="catalogVisibleCount" th:text="${#lists.size(productos)}">0</b> productos</p>
+      </section>
+
+      <section class="catalog-products" aria-label="Prendas disponibles">
+        <article class="catalog-product" th:each="producto : ${productos}"
+                 th:attr="data-category=${producto.categoria != null ? producto.categoria.nombre : 'UNIFORME DEPORTIVO'}">
+          <div class="catalog-product__photo"
+               th:classappend="${producto.imagenPrincipal == 'patriota-camiseta-arena-frente.png' ? ' has-gallery' : ''}"
+               th:attr="data-gallery=${producto.imagenPrincipal == 'patriota-camiseta-arena-frente.png'}">
+            <div class="catalog-product__gallery-track">
+              <img th:if="${producto.imagenPrincipal != null and !#strings.isEmpty(producto.imagenPrincipal)}" th:src="@{/img/{file}(file=${producto.imagenPrincipal})}" th:alt="|${producto.nombre}, vista frontal|" loading="lazy">
+              <img th:if="${producto.imagenPrincipal == 'patriota-camiseta-arena-frente.png'}" th:src="@{/img/patriota-camiseta-arena-espalda.png}" th:alt="|${producto.nombre}, vista trasera|" loading="lazy">
+            </div>
+            <span class="catalog-product__gallery-label" th:if="${producto.imagenPrincipal == 'patriota-camiseta-arena-frente.png'}" aria-hidden="true">Vista frontal <span>↔</span> Vista trasera</span>
+            <span class="catalog-product__placeholder" th:if="${producto.imagenPrincipal == null or #strings.isEmpty(producto.imagenPrincipal)}">PT</span>
+            <span class="catalog-product__ref">REF. <span th:text="${producto.referencia}">PAT-001</span></span>
+          </div>
+          <div class="catalog-product__body">
+            <div class="catalog-product__title"><div><h2 th:text="${producto.nombre}">Camiseta Deportiva</h2><p>Ref. <span th:text="${producto.referencia}">PAT-001</span></p></div><strong class="catalog-product__price" th:text="|$ ${#numbers.formatDecimal(producto.precio,1,'POINT',0,'COMMA')}|">$ 20.000</strong></div>
+            <p class="catalog-product__description" th:text="${producto.descripcion}">Confección cómoda y resistente para acompañarte.</p>
+            <div class="catalog-product__options" th:if="${!#lists.isEmpty(producto.variantes)}">
+              <div class="catalog-product__swatches" aria-label="Color disponible">
+                <span class="catalog-swatch" th:each="color : ${#sets.toSet(producto.variantes.![color])}"
+                      th:classappend="${#strings.containsIgnoreCase(color,'VERDE') ? ' is-olive' : (#strings.containsIgnoreCase(color,'ROJO') ? ' is-red' : ' is-neutral')}"
+                      th:title="${color}" th:aria-label="${color}"></span>
+              </div>
+              <div class="catalog-product__sizes" aria-label="Tallas">
+                <button class="catalog-size" th:each="variante, varianteStat : ${producto.variantes}" type="button" th:disabled="${session.usuarioId != null and session.rolUsuario != 3}"
+                        th:classappend="${varianteStat.first ? ' is-selected' : ''}"
+                        th:data-variant-id="${variante.id}" th:data-size="${variante.talla}" th:data-color="${variante.color}"
+                        th:aria-label="|Seleccionar talla ${variante.talla}|"
+                        th:text="${variante.talla}">S</button>
+              </div>
+            </div>
+            <form class="catalog-product__buy" th:if="${!#lists.isEmpty(producto.variantes) and (session.usuarioId == null or session.rolUsuario == 3)}" th:action="@{/carrito/agregar}" method="post" th:attr="data-cart-ajax=${session.usuarioId != null and session.rolUsuario == 3}">
+              <input type="hidden" name="variante" th:value="${producto.variantes[0].id}">
+              <label class="visually-hidden" th:for="|qty-${producto.id}|">Cantidad</label><input th:id="|qty-${producto.id}|" name="cantidad" type="number" min="1" max="99" value="1">
+              <button type="submit" aria-label="Agregar al carrito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 8H6M10 21h.01M18 21h.01"/></svg><span class="catalog-buy-label">Agregar al carrito</span></button>
+            </form>
+            <p class="catalog-product__unavailable" th:if="${!#lists.isEmpty(producto.variantes) and session.usuarioId != null and session.rolUsuario != 3}">La compra está disponible para cuentas de cliente.</p>
+            <p class="catalog-product__unavailable" th:if="${#lists.isEmpty(producto.variantes)}">Disponibilidad por confirmar</p>
+          </div>
+        </article>
+      </section>
+      <section class="catalog-empty" th:if="${#lists.isEmpty(productos)}"><span class="catalog-empty__mark">PT</span><h2 th:text="${#strings.isEmpty(busqueda) ? 'Estamos preparando el catálogo' : 'No encontramos esa referencia'}"></h2><p th:text="${#strings.isEmpty(busqueda) ? 'Las prendas de PATRIOTA estarán aquí muy pronto.' : 'Prueba con otra referencia o nombre.'}"></p></section>
+      <section class="catalog-empty catalog-empty--filtered" id="filterEmpty" hidden><h2>No encontramos prendas con esos filtros</h2><p>Prueba con otra talla, color o categoría.</p></section>
+      <p class="catalog-note">Pago contraentrega. Desde 6 prendas, el pedido pasa a cotización mayorista. El envío y su costo se confirman antes del despacho.</p>
+    </main>
+  </div>
+  <aside id="patriotaCartDock" class="patriota-cart-dock" th:if="${session.usuarioId != null and session.rolUsuario == 3}">
+    <div id="cartAddToast" class="cart-add-toast" role="status" aria-live="polite"></div>
+    <section id="cartMiniPanel" class="cart-mini-panel" aria-label="Tu selección" hidden>
+      <button class="cart-mini-panel__close" id="cartPanelClose" type="button" aria-label="Cerrar">×</button>
+      <p class="cart-mini-panel__eyebrow">TU EQUIPO ESTÁ TOMANDO FORMA</p>
+      <h2>Tu selección</h2>
+      <div class="cart-mini-panel__items" id="cartMiniItems" aria-live="polite">
+        <div class="cart-mini-panel__item" th:each="linea : ${lineasCarrito}">
+          <img th:if="${linea.imagen != null}" th:src="@{/img/{file}(file=${linea.imagen})}" th:alt="${linea.nombre}">
+          <span class="cart-mini-panel__empty-mark" th:if="${linea.imagen == null}">PT</span>
+          <div class="cart-mini-panel__item-info"><strong th:text="${linea.nombre}">Prenda</strong><span th:text="|Talla ${linea.talla} · ${linea.color} · ${linea.cantidad} ${linea.cantidad == 1 ? 'unidad' : 'unidades'}|">Talla · Color</span><small th:text="|REF. ${linea.referencia}|">REF.</small></div>
+        </div>
+        <div class="cart-mini-panel__item cart-mini-panel__empty" th:if="${#lists.isEmpty(lineasCarrito)}"><span class="cart-mini-panel__empty-mark">PT</span><p>Agrega una prenda y aparecerá aquí.</p></div>
+      </div>
+      <div class="cart-mini-panel__summary"><span id="cartMiniUnits" th:text="|${cantidadUnidadesCarrito} ${cantidadUnidadesCarrito == 1 ? 'prenda' : 'prendas'}|">0 prendas</span><strong id="cartMiniTotal" th:text="|$ ${#numbers.formatDecimal(totalCarrito,1,'POINT',0,'COMMA')}|">$ 0</strong></div>
+      <p class="cart-mini-panel__note">El vendedor coordinará disponibilidad, fecha y entrega después de recibir tu pedido.</p>
+      <div class="cart-mini-panel__actions"><button type="button" id="cartContinueShopping">Seguir explorando</button><a th:href="@{/carrito}">Continuar con mi pedido <span aria-hidden="true">→</span></a></div>
+    </section>
+    <button class="cart-dock-toggle" id="cartDockToggle" type="button" aria-expanded="false" aria-controls="cartMiniPanel">
+      <span class="cart-dock-toggle__icon" id="cartDockTarget" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 8H6M10 21h.01M18 21h.01"/></svg><b id="cartDockCount" th:text="${cantidadUnidadesCarrito}">0</b></span>
+      <span class="cart-dock-toggle__copy"><small>TU SELECCIÓN</small><strong id="cartDockTotal" th:text="|$ ${#numbers.formatDecimal(totalCarrito,1,'POINT',0,'COMMA')}|">$ 0</strong></span>
+      <span class="cart-dock-toggle__expand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
+    </button>
+  </aside>
+  <script th:src="@{/js/catalogo-vitrina.js(v=6)}" defer></script>
+</body>
+</html>

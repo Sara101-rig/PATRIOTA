@@ -1,0 +1,310 @@
+/* Paleta unificada con el tono terracota/arena de tus botones principales */
+:root {
+    --bg-gradient: linear-gradient(135deg, #f7efe9 0%, #ecd6ce 100%);
+    --color-primary: #a37c6d;  /* El tono terracota exacto de tus botones */
+    --color-primary-hover: #8f6a5b; /* Tono un poco más oscuro para cuando pasas el mouse */
+    --card-bg: #ffffff;
+    --input-bg: #f9f4f1;
+    --text-muted: #7a655c;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-gradient);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* --- ANIMACIÓN DE CORAZONES FLOTANTES AL FONDO --- */
+.floating-hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    bottom: -50px;
+    color: rgba(163, 124, 109, 0.4); /* Corazones sutiles con el mismo tono */
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(0.8) rotate(0deg);
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateY(-105vh) scale(1.2) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* --- CONTENEDOR PRINCIPAL DEL LOGIN --- */
+.login-container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    width: 900px;
+    max-width: 95%;
+    background: var(--card-bg);
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(163, 124, 109, 0.15);
+    overflow: hidden;
+}
+
+/* --- PANEL IZQUIERDO (Con el tono terracota unificado) --- */
+.login-left-panel {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    width: 45%;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.login-brand {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-badge {
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+}
+
+.login-subtitle {
+    font-size: 0.85rem;
+    color: #f5eae6;
+    margin-bottom: 8px;
+}
+
+.login-left-panel h1 {
+    font-family: 'Georgia', serif;
+    font-size: 1.8rem;
+    line-height: 1.2;
+    margin-bottom: 15px;
+    font-weight: normal;
+}
+
+.login-desc {
+    font-size: 0.85rem;
+    color: #f7ede9;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.login-features {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 0.85rem;
+    color: #f7ede9;
+}
+
+.login-footer-copy {
+    font-size: 0.75rem;
+    color: #ebdcd5;
+    margin-top: 20px;
+}
+
+/* --- PANEL DERECHO (FORMULARIO) --- */
+.login-right-panel {
+    width: 55%;
+    padding: 50px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-right-panel h2 {
+    font-family: 'Georgia', serif;
+    font-size: 1.6rem;
+    color: var(--color-primary);
+    margin-bottom: 5px;
+}
+
+.form-instruction {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 25px;
+}
+
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: 6px;
+}
+
+.input-with-icon {
+    display: flex;
+    align-items: center;
+    background: var(--input-bg);
+    border: 1px solid #ebdcd5;
+    border-radius: 8px;
+    padding: 0 12px;
+    transition: border-color 0.3s;
+}
+
+.input-with-icon:focus-within {
+    border-color: var(--color-primary);
+}
+
+.input-with-icon span {
+    color: var(--color-primary);
+    font-size: 0.95rem;
+    margin-right: 10px;
+}
+
+.input-with-icon input {
+    width: 100%;
+    padding: 11px 0;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 0.9rem;
+    color: #5c4033;
+}
+
+.form-actions-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    margin-bottom: 20px;
+}
+
+.remember-me {
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.forgot-password {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+.btn-login {
+    width: 100%;
+    background-color: var(--color-primary);
+    color: #ffffff;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.btn-login:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.register-redirect {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 20px;
+}
+
+.register-redirect a {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.register-redirect a:hover {
+    text-decoration: underline;
+}
+
+/* --- ANIMACIÓN DE CORAZONES FLOTANTES (Configurados 100% desde CSS) --- */
+.floating-hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    bottom: -50px;
+    color: rgba(163, 124, 109, 0.35);
+    animation: floatUp linear infinite;
+}
+
+/* Configuramos cada corazón individualmente desde el CSS */
+.heart:nth-child(1) { left: 10%; animation-duration: 8s; font-size: 20px; }
+.heart:nth-child(2) { left: 25%; animation-duration: 12s; font-size: 15px; }
+.heart:nth-child(3) { left: 40%; animation-duration: 10s; font-size: 25px; }
+.heart:nth-child(4) { left: 60%; animation-duration: 14s; font-size: 18px; }
+.heart:nth-child(5) { left: 75%; animation-duration: 9s; font-size: 22px; }
+.heart:nth-child(6) { left: 90%; animation-duration: 11s; font-size: 16px; }
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(0.8) rotate(0deg);
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateY(-105vh) scale(1.2) rotate(360deg);
+        opacity: 0;
+    }
+}/* Auth layout: header on top, form below. */
+
+/* El encabezado global ocupa su propia fila; el formulario queda debajo. */
+body {
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+.login-container {
+    margin: clamp(24px, 5vh, 56px) auto;
+}

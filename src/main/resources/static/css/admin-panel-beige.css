@@ -1,0 +1,135 @@
+/* Tema beige del resumen administrativo, alineado con Productos e inventario. */
+body.admin-page.seller-page {
+  --text: #20231b;
+  --muted: #6c6a5e;
+  --line: #d4c9ad;
+  --forest: #202b1a;
+  min-height: 100vh;
+  color: #20231b;
+  background: linear-gradient(110deg, #e7e1d2e8, #eee9d9df 58%, #e4ddc9df), url('/img/patriota-home-montanas.png') center top / cover fixed;
+}
+
+.admin-page .seller-main { background: transparent; }
+.admin-page .seller-content { color: #20231b; }
+.admin-page .seller-welcome h1 { color: #202319; text-shadow: none; }
+.admin-page .seller-welcome h1 span { color: #92772d; }
+.admin-page .seller-welcome > p:last-child { color: #55564a; }
+
+.admin-page .seller-banner {
+  border-color: #c5b16b;
+  background: linear-gradient(100deg, #f7f1e3f5 0%, #f1ead9dc 54%, #ded3b8a6 100%), url('/img/patriota-home-montanas.png') center 48% / cover;
+  color: #202319;
+  box-shadow: 0 10px 25px #171a1228;
+}
+.admin-page .seller-banner__mark { color: #a27d2d; }
+.admin-page .seller-banner h2 { color: #171a13; }
+.admin-page .seller-banner h2 em { color: #92772d; }
+.admin-page .seller-banner p { color: #55564a; }
+.admin-page .seller-banner__stripes { opacity: .45; }
+
+.admin-page .seller-stat {
+  border-color: #d4c9ad;
+  background: linear-gradient(135deg, #fffefa, #f0ead9);
+  color: #20231b;
+  box-shadow: 0 8px 22px #24201618;
+}
+.admin-page .seller-stat:hover { border-color: #bda451; box-shadow: 0 11px 25px #8b783325; }
+.admin-page .seller-stat__icon { background: linear-gradient(145deg, #35432a, #172015); color: #e3c75d; }
+.admin-page .seller-stat__copy b { color: #182015; }
+.admin-page .seller-stat__copy small { color: #56594d; }
+.admin-page .seller-stat__arrow { color: #8a7130; }
+
+.admin-page .dashboard-card,
+.admin-page .admin-dashboard-grid .seller-orders {
+  border-color: #d4c9ad;
+  background: linear-gradient(145deg, #faf7ed, #eee8d9);
+  color: #20231b;
+  box-shadow: 0 9px 24px #25201618;
+}
+.admin-page .dashboard-card-heading h2,
+.admin-page .seller-section-heading h2 { color: #24291f; }
+.admin-page .dashboard-card-heading small,
+.admin-page .dashboard-card-heading .seller-eyebrow,
+.admin-page .seller-section-heading .seller-eyebrow { color: #737165; }
+.admin-page .dashboard-live { border-color: #d7cba9; color: #5d634b; }
+.admin-page .dashboard-chart-total { color: #26301e; text-shadow: none; }
+.admin-page .dashboard-chart-grid { stroke: #6c6a5e24; }
+.admin-page .dashboard-chart-line { stroke: #9d8134; filter: drop-shadow(0 0 4px #bda45165); }
+.admin-page .dashboard-chart-dot { fill: #e4cb72; stroke: #8f7533; filter: none; }
+.admin-page .dashboard-chart-labels,
+.admin-page .dashboard-status-row > div:first-child { color: #55594c; }
+.admin-page .dashboard-status-row b { color: #20251c; }
+.admin-page .dashboard-bar { background: #21271b18; }
+.admin-page .dashboard-hint { border-left-color: #bda451; background: #eee8d7; color: #666252; }
+
+.admin-page .admin-quick-links > a {
+  border-color: #d4c9ad;
+  background: linear-gradient(135deg, #fffefa, #f0ead9);
+  color: #20231b;
+  box-shadow: 0 8px 22px #24201618;
+}
+.admin-page .admin-quick-links > a:hover { border-color: #bda451; box-shadow: 0 11px 25px #8b783325; }
+.admin-page .admin-quick-links > a > span { background: #e7dfc5; color: #76612b; }
+.admin-page .admin-quick-links > a > small { color: #666557; }
+.admin-page .admin-quick-links > a > i,
+.admin-page .admin-section-link { color: #71602c; }
+
+.admin-page .admin-dashboard-grid .seller-orders { backdrop-filter: blur(12px); }
+.admin-page .admin-report-list li { border-color: #ddd6c3; }
+.admin-page .admin-report-list li b { color: #292b22; }
+.admin-page .admin-report-list li small { color: #737165; }
+.admin-page .admin-report-mark { background: #e8dfc3; color: #79662e; }
+.admin-page .seller-table-wrap { border-color: #d4ccb5; }
+.admin-page .seller-table th { background: #202a1a; color: #fff8e8; }
+.admin-page .seller-table td { border-color: #e2dccb; color: #292b22; }
+.admin-page .seller-table tbody tr:hover,
+.admin-page .seller-table tbody tr.is-selected { background: #eee9db; }
+.admin-page .seller-empty { color: #282a22; }
+.admin-page .seller-empty p { color: #737165; }
+.admin-page .seller-footer > div { border-color: #d0c6a9; background: linear-gradient(110deg, #e7e0ca, #f0ecdf); color: #292b22; }
+.admin-page .seller-footer > div > span { color: #8a7130; }
+.admin-page .seller-footer small { color: #666557; }
+
+@media (max-width: 860px) {
+  .admin-page.seller-page { background-attachment: scroll; }
+}
+
+/* Escala de lectura del panel principal de administración (Resumen). */
+.admin-page .seller-welcome .seller-eyebrow { font-size: 12px; }
+.admin-page .seller-welcome h1 { font-size: clamp(36px, 3.4vw, 48px); line-height: 1.12; }
+.admin-page .seller-welcome > p:last-child { font-size: 16px; line-height: 1.55; }
+.admin-page .seller-banner__mark { font-size: 10px; }
+.admin-page .seller-banner h2 { font-size: clamp(24px, 2.2vw, 31px); line-height: 1.12; }
+.admin-page .seller-banner p { font-size: 13px; line-height: 1.5; }
+.admin-page .seller-stat__copy b { font-size: 29px; line-height: 1; }
+.admin-page .seller-stat__copy small { font-size: 12px; line-height: 1.35; }
+.admin-page .dashboard-card-heading .seller-eyebrow { font-size: 10px; letter-spacing: .12em; }
+.admin-page .dashboard-card-heading h2,
+.admin-page .seller-section-heading h2 { font-size: 19px; line-height: 1.25; }
+.admin-page .dashboard-card-heading small { font-size: 12px; line-height: 1.4; }
+.admin-page .dashboard-live { font-size: 11px; }
+.admin-page .dashboard-chart-total { font-size: 28px; line-height: 1.1; }
+.admin-page .dashboard-chart-labels,
+.admin-page .dashboard-status-row > div:first-child { font-size: 12px; }
+.admin-page .dashboard-status-row b { font-size: 13px; }
+.admin-page .dashboard-hint { font-size: 11px; line-height: 1.5; }
+.admin-page .admin-quick-links > a > b { font-size: 13px; line-height: 1.3; }
+.admin-page .admin-quick-links > a > small { font-size: 11px; line-height: 1.4; }
+.admin-page .admin-section-link { font-size: 12px; }
+.admin-page .admin-report-list li b { font-size: 12px; }
+.admin-page .admin-report-list li small { font-size: 11px; }
+.admin-page .admin-report-list .seller-status { font-size: 10px; }
+.admin-page .admin-recent-orders .seller-table th { font-size: 12px; }
+.admin-page .admin-recent-orders .seller-table td,
+.admin-page .admin-recent-orders .seller-table td b { font-size: 12px; }
+
+@media (max-width: 560px) {
+  .admin-page .seller-welcome h1 { font-size: clamp(30px, 8vw, 38px); }
+  .admin-page .seller-welcome > p:last-child { font-size: 14px; }
+  .admin-page .seller-stat__copy small { font-size: 11px; }
+  .admin-page .dashboard-chart-labels,
+  .admin-page .dashboard-status-row > div:first-child { font-size: 11px; }
+  .admin-page .admin-quick-links > a > b { font-size: 13px; }
+  .admin-page .admin-quick-links > a > small { font-size: 11px; }
+  .admin-page .admin-report-list li b { font-size: 11px; }
+}

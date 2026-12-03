@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Panel administrativo | PATRIOTA</title>
+  <link rel="stylesheet" th:href="@{/css/vendedor-panel.css}">
+  <link rel="stylesheet" th:href="@{/css/panel-glass.css}">
+  <link rel="stylesheet" th:href="@{/css/admin-panel.css}">
+  <link rel="stylesheet" th:href="@{/css/admin-panel-reference.css(v=1)}">
+  <link rel="stylesheet" th:href="@{/css/admin-panel-beige.css(v=2)}">
+<link rel="stylesheet" th:href="@{/css/patriota-typography.css}"></head>
+<body class="seller-page admin-page">
+<div class="dashboard-orbs" aria-hidden="true"><span class="dashboard-orb dashboard-orb--gold"></span><span class="dashboard-orb dashboard-orb--olive"></span><span class="dashboard-orb dashboard-orb--sage"></span></div>
+<aside class="seller-sidebar" id="admin-sidebar">
+  <div class="seller-sidebar__header">
+    <a class="seller-brand" th:href="@{/}" aria-label="PATRIOTA, inicio"><span class="seller-brand__seal"><img th:src="@{/img/seller-brand-icon.jpg}" alt=""></span><span class="seller-brand__copy">PATRIOTA<small>UNIFORMES Y DOTACIÓN</small></span></a>
+    <button class="seller-sidebar-close" type="button" data-sidebar-close aria-controls="admin-sidebar" aria-label="Cerrar menú"><span aria-hidden="true">×</span></button>
+  </div>
+  <div class="seller-sidebar__divider" aria-hidden="true"></div>
+  <p class="seller-sidebar__section">ADMINISTRACIÓN</p>
+  <nav class="seller-nav" aria-label="Menú de administración">
+    <a class="is-active" th:href="@{/admin/panel}"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5.5 9v11h5v-6h3v6h5V9"/></svg></span><span class="seller-nav__label">Resumen</span></a>
+    <a th:href="@{/admin/productos}"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM7 7h4v4H7zM13 8h4M13 11h4M7 15h10M7 18h10"/></svg></span><span class="seller-nav__label">Productos</span></a>
+    <a th:href="@{/admin/vendedores}"><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5.5a3 3 0 0 1 0 5.8M18 14a4 4 0 0 1 3 4v2"/></svg></span><span class="seller-nav__label">Vendedores</span></a>
+    <a th:href="@{/admin/comercial}"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 7 9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10M7 5l9 4"/></svg></span><span class="seller-nav__label">Mayoristas</span></a>
+    <a th:href="@{/admin/reportes}"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4m0 1 14-2-3.5 5L19 13 5 11"/></svg></span><span class="seller-nav__label">Reportes de fallas</span></a>
+  </nav>
+  <div class="seller-sidebar__bottom">
+    <div class="seller-sidebar__profile"><span class="seller-avatar" th:text="${#strings.substring(nombreAdmin,0,1)}">A</span><span class="seller-sidebar__profile-copy"><b th:text="${nombreAdmin}">Administración</b><small>Cuenta administradora</small></span></div>
+    <form class="seller-logout" th:action="@{/logout}" method="post"><button type="submit"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg></span>Cerrar sesión</button></form>
+  </div>
+</aside>
+<button class="seller-sidebar-backdrop" type="button" aria-label="Cerrar menú de administración"></button>
+
+<div class="seller-main">
+  <header class="seller-topbar"><button class="seller-menu-toggle" type="button" aria-label="Abrir menú" aria-controls="admin-sidebar" aria-expanded="false">☰</button><div class="seller-crumb"><a th:href="@{/}">PATRIOTA</a><span>/</span><b>Panel administrativo</b></div><a class="seller-notifications" th:href="@{/admin/reportes}" aria-label="Ver reportes por responder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span th:text="${reportesAbiertos + mayoristasPendientes}">0</span></a><div class="seller-user"><span class="seller-avatar" th:text="${#strings.substring(nombreAdmin,0,1)}">A</span><span><b th:text="${nombreAdmin}">Administración</b><small>ADMINISTRADOR</small></span></div></header>
+
+  <main class="seller-content" id="resumen-admin">
+    <section class="seller-welcome"><p class="seller-eyebrow">CENTRO DE ADMINISTRACIÓN</p><h1>Hola, <span th:text="${nombreAdmin}">administración</span>.</h1><p>Gestiona el catálogo, el equipo y las solicitudes de PATRIOTA.</p></section>
+    <section class="seller-banner admin-banner"><div class="seller-banner__mark">PATRIOTA <span>·</span> CONTROL ADMINISTRATIVO</div><h2>Una operación sólida,<br><em>un equipo listo para servir.</em></h2><p>Administra productos, vendedores, ventas mayoristas y reportes de fallas.</p><div class="seller-banner__stripes" aria-hidden="true"></div></section>
+
+    <section class="seller-stats" aria-label="Resumen administrativo">
+      <a class="seller-stat" th:href="@{/admin/productos}"><span class="seller-stat__icon">▧</span><span class="seller-stat__copy"><b data-count th:text="${totalProductos}">0</b><small>Productos registrados</small></span><span class="seller-stat__arrow">→</span></a>
+      <a class="seller-stat" th:href="@{/admin/vendedores}"><span class="seller-stat__icon">♙</span><span class="seller-stat__copy"><b data-count th:text="${totalVendedores}">0</b><small>Vendedores</small></span><span class="seller-stat__arrow">→</span></a>
+      <a class="seller-stat" th:href="@{/admin/comercial}"><span class="seller-stat__icon">▣</span><span class="seller-stat__copy"><b data-count th:text="${mayoristasPendientes}">0</b><small>Mayoristas por aprobar</small></span><span class="seller-stat__arrow">→</span></a>
+      <a class="seller-stat" th:href="@{/admin/reportes}"><span class="seller-stat__icon">⚑</span><span class="seller-stat__copy"><b data-count th:text="${reportesAbiertos}">0</b><small>Reportes por responder</small></span><span class="seller-stat__arrow">→</span></a>
+    </section>
+
+    <section class="dashboard-insights" aria-label="Ventas y estado de pedidos">
+      <article class="dashboard-card dashboard-chart">
+        <div class="dashboard-card-heading"><div><p class="seller-eyebrow">RESUMEN COMERCIAL</p><h2>Ventas de la semana</h2><small>Pedidos registrados · últimos 7 días</small></div><span class="dashboard-live"><i></i> Actualizado</span></div>
+        <p class="dashboard-chart-total" th:text="${#numbers.formatCurrency(ventasSemana.total)}">$0</p>
+        <svg class="dashboard-chart-svg" viewBox="0 0 600 225" role="img" aria-label="Ventas diarias de los últimos siete días">
+          <defs><linearGradient id="admin-chart-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9e8a4b" stop-opacity=".3"/><stop offset="1" stop-color="#70805a" stop-opacity="0"/></linearGradient></defs>
+          <path class="dashboard-chart-grid" d="M20 35H580M20 85H580M20 135H580M20 185H580"/>
+          <polygon class="dashboard-chart-area" data-chart-area th:attr="points=${ventasSemana.area}" points="30,190 120,190 210,190 300,190 390,190 480,190 570,190 570,205 30,205"/>
+          <polyline class="dashboard-chart-line" data-chart-line th:attr="points=${ventasSemana.polilinea}" points="30,190 120,190 210,190 300,190 390,190 480,190 570,190"/>
+          <circle class="dashboard-chart-dot" th:each="p : ${ventasSemana.puntos}" th:attr="cx=${p.x},cy=${p.y},data-point=${p.etiqueta}" r="4"/>
+        </svg>
+        <div class="dashboard-chart-labels"><span th:each="p : ${ventasSemana.puntos}" th:text="${p.etiqueta}">lun</span></div>
+      </article>
+      <article class="dashboard-card dashboard-status-card">
+        <div class="dashboard-card-heading"><div><p class="seller-eyebrow">OPERACIÓN</p><h2>Estado de los pedidos</h2><small>Distribución de todos los pedidos</small></div></div>
+        <div class="dashboard-status-row"><div><span>Por atender</span><b data-count th:text="${pedidosPorAtender}">0</b></div><div class="dashboard-bar"><i data-status-bar th:attr="data-value=${pedidosPorAtender},data-total=${totalPedidos}" style="--bar-color:#b99336"></i></div></div>
+        <div class="dashboard-status-row"><div><span>Enviados</span><b data-count th:text="${pedidosEnviados}">0</b></div><div class="dashboard-bar"><i data-status-bar th:attr="data-value=${pedidosEnviados},data-total=${totalPedidos}" style="--bar-color:#7386a0"></i></div></div>
+        <div class="dashboard-status-row"><div><span>Entregados</span><b data-count th:text="${pedidosEntregados}">0</b></div><div class="dashboard-bar"><i data-status-bar th:attr="data-value=${pedidosEntregados},data-total=${totalPedidos}" style="--bar-color:#708c65"></i></div></div>
+        <p class="dashboard-hint">Las cotizaciones mayoristas y las decisiones de fallas son responsabilidad de administración.</p>
+      </article>
+    </section>
+
+    <section class="admin-quick-links" aria-label="Acciones administrativas"><a th:href="@{/admin/productos}"><span>＋</span><b>Administrar catálogo</b><small>Productos, precios y variantes</small><i>→</i></a><a th:href="@{/admin/vendedores}"><span>♙</span><b>Crear vendedor</b><small>Agregar una cuenta del equipo</small><i>→</i></a><a th:href="@{/admin/comercial}"><span>▣</span><b>Revisar mayoristas</b><small>Aprobar solicitudes desde 6 prendas</small><i>→</i></a></section>
+
+    <section class="admin-dashboard-grid">
+      <div class="seller-orders admin-recent-orders"><div class="seller-section-heading"><div><p class="seller-eyebrow">ACTIVIDAD RECIENTE</p><h2>Pedidos recientes</h2></div><a class="admin-section-link" th:href="@{/vendedor/seguimiento}">Supervisar todos los pedidos →</a></div>
+        <div class="seller-table-wrap" th:if="${!#lists.isEmpty(ultimosPedidos)}"><table class="seller-table"><thead><tr><th>Pedido</th><th>Cliente</th><th>Tipo</th><th>Total</th><th>Estado</th></tr></thead><tbody><tr th:each="p : ${ultimosPedidos}"><td data-label="Pedido"><b th:text="|P-${p.id}|"></b></td><td data-label="Cliente"><b th:text="|${p.cliente.nombre} ${p.cliente.apellido}|"></b></td><td data-label="Tipo"><span class="seller-tag" th:classappend="${p.tipoVenta == 'MAYORISTA' ? 'seller-tag--bulk' : ''}" th:text="${p.tipoVenta == 'MAYORISTA' ? 'Mayorista' : 'Detalle'}"></span></td><td data-label="Total" th:text="${#numbers.formatCurrency(p.total)}"></td><td data-label="Estado"><span class="seller-status" th:classappend="${p.estadoSeguimiento == 'ENVIADO' ? 'seller-status--sent' : (p.estadoSeguimiento == 'ENTREGADO' ? 'seller-status--done' : '')}" th:text="${p.estadoSeguimiento != null ? p.estadoSeguimiento : p.estadoPedido}"></span></td></tr></tbody></table></div>
+        <div class="seller-empty" th:if="${#lists.isEmpty(ultimosPedidos)}"><span>▣</span><h3>Sin pedidos todavía</h3><p>Cuando haya pedidos, su actividad aparecerá aquí.</p></div>
+      </div>
+      <div class="seller-orders admin-recent-reports"><div class="seller-section-heading"><div><p class="seller-eyebrow">ATENCIÓN AL CLIENTE</p><h2>Reportes de fallas</h2></div><a class="admin-section-link" th:href="@{/admin/reportes}">Ver todos →</a></div>
+        <ul class="admin-report-list" th:if="${!#lists.isEmpty(ultimosReportes)}"><li th:each="r : ${ultimosReportes}"><span class="admin-report-mark">⚑</span><div><b th:text="|Reporte #${r.id} · ${r.cliente.nombre} ${r.cliente.apellido}|"></b><small th:text="${#temporals.format(r.reportadoEn,'d MMM yyyy')}"></small></div><span class="seller-status" th:classappend="${r.estado == 'RESPONDIDO' ? 'seller-status--done' : ''}" th:text="${r.estado}"></span></li></ul>
+        <div class="seller-empty" th:if="${#lists.isEmpty(ultimosReportes)}"><span>✓</span><h3>No hay reportes</h3><p>Las fallas reportadas aparecerán aquí para su revisión.</p></div>
+      </div>
+    </section>
+    <footer class="seller-footer"><div><span>▧</span><b>Catálogo de productos</b><small>Administra referencias, precios y variantes.</small></div><div><span>♙</span><b>Equipo de ventas</b><small>Crea y consulta cuentas de vendedores.</small></div><div><span>⚑</span><b>Decisiones administrativas</b><small>Aprueba mayoristas y resuelve reportes de fallas.</small></div></footer>
+  </main>
+</div>
+<script th:src="@{/JavaScript/panel-glass.js}" defer></script>
+<script th:src="@{/JavaScript/admin-panel.js}" defer></script>
+</body></html>

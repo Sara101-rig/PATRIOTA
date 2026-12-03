@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Productos | PATRIOTA</title>
+  <link rel="stylesheet" th:href="@{/css/global-header.css(v=2)}">
+  <link rel="stylesheet" th:href="@{/css/catalogo-patriota.css}">
+  <link rel="stylesheet" th:href="@{/css/pedidos-patriota.css}">
+  <link rel="stylesheet" th:href="@{/css/admin-operations.css(v=7)}">
+  <link rel="stylesheet" th:href="@{/css/admin-products.css(v=1)}">
+  <link rel="stylesheet" th:href="@{/css/admin-pages-theme.css(v=4)}">
+  <link rel="stylesheet" th:href="@{/css/admin-management-scale.css(v=7)}">
+<link rel="stylesheet" th:href="@{/css/patriota-typography.css}">  <link rel="stylesheet" th:href="@{/css/admin-consistency.css(v=4)}"></head>
+<body class="admin-operations-page admin-products-page">
+  <div th:replace="~{fragments/admin-navigation :: sidebar}"></div>
+  <div th:replace="~{fragments/admin-navigation :: topbar}"></div>
+
+  <main class="catalogo-patriota admin-ops-content admin-products-content"><a class="patriota-back-link" th:href="@{/admin/panel}">← Volver al resumen</a>
+    <header class="catalogo-patriota__intro admin-products-hero">
+      <p class="patriota-kicker">ADMINISTRADOR <span></span></p>
+      <h1>Gestión de Productos</h1>
+      <p>Administra el catálogo de prendas y accesorios.</p>
+    </header>
+
+    <p class="pedido-success" th:if="${mensajeAdmin}" th:text="${mensajeAdmin}" role="status"></p>
+    <p class="pedido-alerta" th:if="${errorAdminCatalogo}" th:text="${errorAdminCatalogo}" role="alert"></p>
+
+    <section class="admin-product-kpis" aria-label="Resumen de productos">
+      <article class="admin-product-kpi"><span class="kpi-icon">⬡</span><span><small>Total productos</small><b th:text="${totalProductos}">0</b></span></article>
+      <article class="admin-product-kpi"><span class="kpi-icon">◆</span><span><small>En oferta</small><b th:text="${productosEnOferta}">0</b></span></article>
+      <article class="admin-product-kpi"><span class="kpi-icon">▥</span><span><small>Categorías</small><b th:text="${totalCategorias}">0</b></span></article>
+    </section>
+
+    <section class="admin-product-inventory" aria-label="Catálogo de productos">
+      <div class="admin-product-toolbar">
+        <label class="admin-product-search"><span aria-hidden="true">⌕</span><input id="productSearch" type="search" placeholder="Buscar producto..." aria-label="Buscar producto"></label>
+        <label class="admin-product-select"><span class="sr-only">Filtrar por categoría</span><select id="categoryFilter"><option value="">Todas las categorías</option><option value="Sin categoría">Sin categoría</option><option th:each="c : ${categorias}" th:value="${c.nombre}" th:text="${c.nombre}"></option></select></label>
+        <label class="admin-product-select"><span class="sr-only">Filtrar por estado</span><select id="statusFilter"><option value="">Todos los estados</option><option value="activo">Activos</option><option value="inactivo">Inactivos</option></select></label>
+        <button class="admin-add-product" type="button" id="openProductForm">＋ <span>Agregar producto</span></button>
+      </div>
+
+      <div class="admin-product-table-wrap">
+        <table class="admin-products-table">
+          <thead><tr><th>Imagen</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Tallas y colores</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody id="productRows">
+            <tr class="admin-product-row" th:each="p : ${productosAdmin}"
+                th:attr="data-name=${#strings.toLowerCase(p.nombre)},data-ref=${#strings.toLowerCase(p.referencia)},data-category=${p.categoria != null ? p.categoria.nombre : 'Sin categoría'},data-status=${p.activo == 1 ? 'activo' : 'inactivo'},data-id=${p.id},data-reference=${p.referencia},data-product-name=${p.nombre},data-description=${p.descripcion},data-price=${p.precio},data-image=${p.imagenPrincipal},data-category-id=${p.categoria != null ? p.categoria.id : ''},data-size=${!#lists.isEmpty(p.variantes) ? p.variantes[0].talla : ''},data-color=${!#lists.isEmpty(p.variantes) ? p.variantes[0].color : ''}">
+              <td class="admin-product-thumb">
+                <img th:if="${p.imagenPrincipal != null and !#strings.isEmpty(p.imagenPrincipal)}" th:src="@{/img/{file}(file=${p.imagenPrincipal})}" th:alt="${p.nombre}" loading="lazy">
+                <span th:if="${p.imagenPrincipal == null or #strings.isEmpty(p.imagenPrincipal)}">PT</span>
+              </td>
+              <td class="admin-product-name"><b th:text="${p.nombre}">Prenda</b><small th:text="|REF. ${p.referencia}|">REF. 001</small></td>
+              <td><span class="admin-category-pill" th:text="${p.categoria != null ? p.categoria.nombre : 'Sin categoría'}">Ropa</span></td>
+              <td class="admin-price" th:text="${#numbers.formatCurrency(p.precio)}">$ 0</td>
+              <td class="admin-product-variants"><span th:each="v : ${p.variantes}" th:text="|${v.talla} · ${v.color}|">M · Negro</span><span th:if="${#lists.isEmpty(p.variantes)}">Sin variantes</span></td>
+              <td><span class="admin-state-pill" th:classappend="${p.activo == 1 ? 'is-active' : 'is-inactive'}" th:text="${p.activo == 1 ? 'Activo' : 'Inactivo'}">Activo</span></td>
+              <td class="admin-product-actions">
+                <button type="button" class="admin-action-edit" aria-label="Editar producto" title="Editar producto" onclick="editProduct(this)">✎</button>
+                <form th:action="@{/admin/productos/estado}" method="post">
+                  <input type="hidden" name="producto" th:value="${p.id}"><input type="hidden" name="valor" th:value="${p.activo == 1 ? 0 : 1}">
+                  <button type="submit" class="admin-action-state" th:classappend="${p.activo == 1 ? 'is-active' : 'is-inactive'}" th:attr="aria-label=${p.activo == 1 ? 'Desactivar producto' : 'Activar producto'}" th:text="${p.activo == 1 ? '▤' : '✓'}">▤</button>
+                </form>
+              </td>
+            </tr>
+            <tr class="admin-products-empty-row" id="noProductsRow" th:if="${#lists.isEmpty(productosAdmin)}"><td class="admin-products-empty" colspan="7">Aún no hay productos registrados. Selecciona “Agregar producto” para crear el primero.</td></tr>
+            <tr class="admin-products-empty-row" id="noFilterResults" hidden><td class="admin-products-empty" colspan="7">No hay productos que coincidan con la búsqueda.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="admin-products-footer"><p class="admin-product-count" id="productCount" th:text="|Mostrando ${#lists.size(productosAdmin)} productos|">Mostrando productos</p><nav class="admin-pagination" aria-label="Paginación"><button type="button" disabled aria-label="Página anterior">‹</button><button type="button" class="is-current" aria-current="page">1</button><button type="button" disabled aria-label="Página siguiente">›</button></nav></div>
+    </section>
+
+    <details class="admin-product-form-disclosure" id="productFormDisclosure">
+      <summary class="sr-only">Crear o editar producto</summary>
+      <form class="admin-product-form" th:action="@{/admin/productos}" th:object="${productoForm}" method="post">
+        <div class="admin-form-heading"><div><p class="patriota-kicker">CATÁLOGO</p><h2>Crear o editar producto</h2><p>Completa los datos de la prenda y su primera variante.</p></div><button type="button" class="admin-form-close" id="closeProductForm" aria-label="Cerrar formulario">×</button></div>
+        <input type="hidden" th:field="*{id}">
+        <div class="admin-form-grid">
+          <label>Referencia del producto<input th:field="*{referencia}" pattern="([Rr][Ee][Ff]\. )?[A-Za-z0-9-]{1,30}" title="Usa letras, números y guiones; por ejemplo PAT-003 o REF. PAT-003." placeholder="Ej. PAT-003" maxlength="35" required></label>
+          <label>Nombre<input th:field="*{nombre}" placeholder="Ej. Camiseta deportiva" required maxlength="150"></label>
+          <label>Categoría<select th:field="*{categoriaId}"><option value="">Sin categoría</option><option th:each="c : ${categorias}" th:value="${c.id}" th:text="${c.nombre}"></option></select></label>
+          <label>Precio<input th:field="*{precio}" type="number" min="0" step="0.01" placeholder="0" required></label>
+          <label>Imagen (nombre del archivo)<input th:field="*{imagenPrincipal}" placeholder="imagen-prenda.jpg"></label>
+          <label>Descripción<textarea th:field="*{descripcion}" maxlength="10000" placeholder="Describe la prenda"></textarea></label>
+          <label>Talla de variante<input th:field="*{talla}" maxlength="20" placeholder="Ej. M"></label>
+          <label>Color<select th:field="*{color}"><option value="">Sin variante</option><option value="VERDE MILITAR">Verde militar</option><option value="NEGRO">Negro</option><option value="ARENA">Arena</option><option value="BEIGE">Beige</option><option value="AZUL OSCURO">Azul oscuro</option><option value="GRIS">Gris</option><option value="BLANCO">Blanco</option><option value="ROJO / BLANCO">Rojo / blanco</option><option value="VERDE MILITAR / CAMUFLADO">Verde militar / camuflado</option></select></label>
+        </div>
+        <div class="admin-form-actions"><button type="button" class="admin-form-reset" id="resetProductForm">Limpiar formulario</button><button type="submit" class="admin-add-product">＋ Guardar producto</button></div>
+      </form>
+    </details>
+  </main>
+
+  <script>
+    (() => {
+      const disclosure = document.getElementById('productFormDisclosure');
+      const openButton = document.getElementById('openProductForm');
+      const closeButton = document.getElementById('closeProductForm');
+      const resetButton = document.getElementById('resetProductForm');
+      const form = disclosure.querySelector('form');
+      openButton.addEventListener('click', () => { form.reset(); form.querySelector('[name="id"]').value = ''; disclosure.open = true; disclosure.scrollIntoView({behavior:'smooth',block:'center'}); });
+      closeButton.addEventListener('click', () => { disclosure.open = false; });
+      resetButton.addEventListener('click', () => { form.reset(); form.querySelector('[name="id"]').value = ''; });
+      window.editProduct = button => {
+        const row = button.closest('tr');
+        const values = {id:'id', referencia:'reference', nombre:'productName', descripcion:'description', precio:'price', imagenPrincipal:'image', categoriaId:'categoryId', talla:'size', color:'color'};
+        Object.entries(values).forEach(([field, key]) => { const input = form.querySelector(`[name="${field}"]`); if (input) input.value = row.dataset[key] || ''; });
+        disclosure.open = true;
+        disclosure.scrollIntoView({behavior:'smooth',block:'center'});
+      };
+      const search = document.getElementById('productSearch');
+      const category = document.getElementById('categoryFilter');
+      const status = document.getElementById('statusFilter');
+      const rows = [...document.querySelectorAll('.admin-product-row')];
+      const noResults = document.getElementById('noFilterResults');
+      const count = document.getElementById('productCount');
+      const filterRows = () => {
+        const term = search.value.trim().toLocaleLowerCase('es');
+        let visible = 0;
+        rows.forEach(row => {
+          const match = `${row.dataset.name} ${row.dataset.ref}`.includes(term)
+            && (!category.value || row.dataset.category === category.value)
+            && (!status.value || row.dataset.status === status.value);
+          row.hidden = !match;
+          if (match) visible++;
+        });
+        noResults.hidden = visible !== 0 || rows.length === 0;
+        count.textContent = `Mostrando ${visible} de ${rows.length} productos`;
+      };
+      [search, category, status].forEach(control => control.addEventListener('input', filterRows));
+      [category, status].forEach(control => control.addEventListener('change', filterRows));
+    })();
+  </script>
+  <script th:src="@{/JavaScript/admin-operations-menu.js(v=1)}" defer></script>
+</body>
+</html>

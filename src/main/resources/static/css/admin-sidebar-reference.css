@@ -1,0 +1,46 @@
+/* Navegación lateral con dimensiones y movimiento de la referencia del Resumen. */
+body.admin-operations-page .admin-rail{
+  box-sizing:border-box;width:252px;padding:24px 16px;
+  background:linear-gradient(180deg,#10160df5,#172014f5 58%,#10160ef7),url('/img/patriota-camuflaje.svg') center/440px auto;
+  border-right:1px solid #b69d52;color:#f2eee2;
+}
+body.admin-operations-page .admin-rail__brand{min-height:155px}
+body.admin-operations-page .admin-rail nav{display:grid;gap:9px}
+body.admin-operations-page .admin-rail nav a{
+  box-sizing:border-box;min-height:68px;padding:12px 16px;gap:14px;
+  border:1px solid transparent;border-radius:18px;color:#eeeadd;
+  font-size:16px;line-height:1.3;
+  transition:background .25s,border-color .25s,box-shadow .25s,transform .25s;
+}
+body.admin-operations-page .admin-rail nav a span{width:28px;color:#dfc76d;font-size:22px}
+body.admin-operations-page .admin-rail nav a:hover,
+body.admin-operations-page .admin-rail nav a:focus-visible{
+  transform:translateX(2px);border-color:#bda44e;
+  background:linear-gradient(105deg,#4a5132,#303a25);color:#fff1bc;
+  box-shadow:0 5px 18px #0c100a70;
+}
+body.admin-operations-page .admin-rail nav a.is-active{
+  border-color:#c6aa48;background:linear-gradient(105deg,#383b22,#292d1b);
+  color:#fff0b7;box-shadow:inset 3px 0 #e3ca68,0 0 15px #c2a44023;
+  animation:admin-sidebar-arrive .36s ease-out both;
+}
+body.admin-operations-page .admin-ops-topbar,
+body.admin-operations-page .admin-ops-content{margin-left:252px!important}
+@keyframes admin-sidebar-arrive{
+  from{opacity:.65;transform:translateX(-5px);box-shadow:inset 0 0 #e3ca68}
+  to{opacity:1;transform:translateX(0);box-shadow:inset 3px 0 #e3ca68,0 0 15px #c2a44023}
+}
+@media(max-width:1050px){
+  body.admin-operations-page .admin-rail{width:252px}
+  body.admin-operations-page .admin-ops-topbar,
+  body.admin-operations-page .admin-ops-content{margin-left:252px!important}
+}
+@media(max-width:760px){
+  body.admin-operations-page .admin-rail{width:auto;padding:9px 12px}
+  body.admin-operations-page .admin-rail nav{display:flex;gap:4px}
+  body.admin-operations-page .admin-rail nav a{min-height:42px;padding:7px 10px;gap:6px;border-radius:11px;font-size:12px}
+  body.admin-operations-page .admin-rail nav a span{width:auto;font-size:16px}
+  body.admin-operations-page .admin-ops-topbar,
+  body.admin-operations-page .admin-ops-content{margin-left:0!important}
+}
+@media(prefers-reduced-motion:reduce){body.admin-operations-page .admin-rail nav a.is-active{animation:none}}
