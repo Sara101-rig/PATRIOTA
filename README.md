@@ -1,13 +1,11 @@
-# DESPLEGAR_PATRIOTA
-
-Proyecto para desplegar la aplicación web PATRIOTA, construida con Java 17, Spring Boot, Thymeleaf y MySQL.
+# PATRIOTA
 
 ## Desplegar en Railway
 
 Railway detecta el proyecto Java mediante `pom.xml`; `railpack.json` indica el comando para iniciar la aplicación. La aplicación escucha el puerto que Railway asigne en `PORT` y usa `8081` como puerto local predeterminado.
 
 1. Crea un proyecto en Railway y agrega un servicio MySQL.
-2. Conecta el repositorio `Sara101-rig/DESPLEGAR_PATRIOTA` como servicio web y deja la raíz del servicio en `/`.
+2. Conecta el repositorio `Sara101-rig/Patriota` como servicio web y deja la raíz del servicio en `/`.
 3. En las variables del servicio web, configura:
 
    - `DB_URL`: `jdbc:mysql://${{MySQL.MYSQLHOST}}:${{MySQL.MYSQLPORT}}/${{MySQL.MYSQLDATABASE}}?useUnicode=true&serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true`
