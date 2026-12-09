@@ -24,6 +24,7 @@
     <a th:href="@{/admin/vendedores}"><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5.5a3 3 0 0 1 0 5.8M18 14a4 4 0 0 1 3 4v2"/></svg></span><span class="seller-nav__label">Vendedores</span></a>
     <a th:href="@{/admin/comercial}"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 7 9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10M7 5l9 4"/></svg></span><span class="seller-nav__label">Mayoristas</span></a>
     <a th:href="@{/admin/reportes}"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4m0 1 14-2-3.5 5L19 13 5 11"/></svg></span><span class="seller-nav__label">Reportes de fallas</span></a>
+    <a th:href="@{/admin/ayuda}"><span aria-hidden="true">?</span><span class="seller-nav__label">Centro de ayuda</span></a>
   </nav>
   <div class="seller-sidebar__bottom">
     <div class="seller-sidebar__profile"><span class="seller-avatar" th:text="${#strings.substring(nombreAdmin,0,1)}">A</span><span class="seller-sidebar__profile-copy"><b th:text="${nombreAdmin}">Administración</b><small>Cuenta administradora</small></span></div>

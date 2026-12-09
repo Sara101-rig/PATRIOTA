@@ -22,6 +22,10 @@ public class CsrfProtectionInterceptor implements HandlerInterceptor {
         response.setHeader("X-Content-Type-Options", "nosniff");
         response.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
         response.setHeader("X-Frame-Options", "DENY");
+        // Prevent private pages from being restored from the browser cache after logout.
+        response.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0");
+        response.setHeader("Pragma", "no-cache");
+        response.setDateHeader("Expires", 0);
         HttpSession session = request.getSession(true);
         String token = (String) session.getAttribute(SESSION_KEY);
         if (token == null) {

@@ -24,7 +24,7 @@
       <form th:action="@{/recuperar}" method="post">
         <label class="password-field" for="correo">
           <span class="password-field__label"><span class="password-field__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>Correo electrónico</span>
-          <input type="email" id="correo" name="correo" placeholder="nombre@gmail.com" required autocomplete="email" maxlength="100" th:value="${correoRecuperacion}">
+          <input type="email" id="correo" name="correo" placeholder="nombre@correo.com" required autocomplete="email" maxlength="100" th:value="${correoRecuperacion}">
         </label>
         <button type="submit" class="password-submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4zM22 2 11 13"/></svg>Enviar código de recuperación<span aria-hidden="true">›</span></button>
       </form>

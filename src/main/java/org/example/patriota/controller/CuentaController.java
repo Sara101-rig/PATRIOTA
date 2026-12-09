@@ -19,7 +19,7 @@ public class CuentaController {
     public CuentaController(CuentaService cuentas){this.cuentas=cuentas;}
 
     @ModelAttribute("fechaNacimientoMaxima")
-    public String fechaNacimientoMaxima(){return LocalDate.now().withDayOfYear(1).minusDays(1).toString();}
+    public String fechaNacimientoMaxima(){return LocalDate.now().minusDays(1).toString();}
 
     @GetMapping("/login") public String login(){return "login";}
     @PostMapping("/login") public String procesarLogin(@RequestParam String correo,@RequestParam("password") String password,@RequestParam(required=false) String continuar,HttpServletRequest request,RedirectAttributes flash){

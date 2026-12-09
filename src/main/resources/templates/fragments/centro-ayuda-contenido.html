@@ -1,0 +1,50 @@
+<section class="help-workspace" th:fragment="contenido" aria-label="Guías de ayuda">
+  <section class="help-task-picker" aria-labelledby="help-task-heading">
+    <h2 id="help-task-heading">¿Qué vas a hacer?</h2>
+    <p>Guías para <span th:text="${etiquetaRolAyuda}">tu rol</span></p>
+    <div class="help-task-list" role="group" aria-label="Seleccionar una guía">
+      <button th:each="tema,iter : ${temasAyuda}" type="button" class="help-task-button" th:attr="data-help-index=${iter.index},aria-pressed=${iter.index == 0}" th:classappend="${iter.index == 0 ? ' is-selected' : ''}">
+        <span th:text="${tema.titulo}">Tarea</span><span class="help-task-arrow" aria-hidden="true">›</span>
+      </button>
+    </div>
+  </section>
+  <section class="help-guide" id="help-guide-panel" aria-live="polite" aria-labelledby="help-guide-title"></section>
+  <div class="help-guide-data" hidden>
+    <article th:each="tema,iter : ${temasAyuda}" th:attr="data-help-guide=${iter.index}">
+      <h3 data-guide-title th:text="${tema.titulo}">Título de guía</h3>
+      <p data-guide-intro th:text="${tema.introduccion}">Introducción</p>
+      <ol data-guide-steps><li th:each="paso : ${tema.pasos}" th:text="${paso}">Paso</li></ol>
+      <p data-guide-note th:text="${tema.nota}">Nota</p>
+    </article>
+  </div>
+  <script>
+    (() => {
+      const workspace = document.currentScript.closest('.help-workspace');
+      if (!workspace) return;
+      const buttons = [...workspace.querySelectorAll('.help-task-button')];
+      const panel = workspace.querySelector('#help-guide-panel');
+      const guides = [...workspace.querySelectorAll('[data-help-guide]')];
+      const render = (index) => {
+        buttons.forEach((button, position) => {
+          const selected = position === index;
+          button.setAttribute('aria-pressed', String(selected));
+          button.classList.toggle('is-selected', selected);
+        });
+        const guide = guides[index];
+        if (!guide) return;
+        const title = guide.querySelector('[data-guide-title]').textContent;
+        const intro = guide.querySelector('[data-guide-intro]').textContent;
+        const note = guide.querySelector('[data-guide-note]').textContent;
+        const steps = [...guide.querySelectorAll('[data-guide-steps] li')].map((step, position) =>
+          `<li><span class="help-step-number">${position + 1}</span><span class="help-step-text">${step.textContent}</span></li>`
+        ).join('');
+        panel.innerHTML = `<header class="help-guide-heading"><div><span>GUÍA PASO A PASO</span><h2 id="help-guide-title"></h2><p></p></div><b aria-hidden="true">✓</b></header><ol class="help-guide-steps">${steps}</ol><p class="help-guide-note"></p>`;
+        panel.querySelector('#help-guide-title').textContent = title;
+        panel.querySelector('.help-guide-heading p').textContent = intro;
+        panel.querySelector('.help-guide-note').textContent = note;
+      };
+      buttons.forEach(button => button.addEventListener('click', () => render(Number(button.dataset.helpIndex))));
+      render(0);
+    })();
+  </script>
+</section>

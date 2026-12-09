@@ -17,6 +17,7 @@ public class CarritoController {
     public CarritoController(CarritoService carrito){this.carrito=carrito;}
     @SuppressWarnings("unchecked") private Map<Integer,Integer> carrito(HttpSession s){Object raw=s.getAttribute("carritoPatriota");if(raw instanceof Map<?,?>)return (Map<Integer,Integer>)raw;Map<Integer,Integer> map=new LinkedHashMap<>();s.setAttribute("carritoPatriota",map);return map;}
     @GetMapping("/carrito") public String ver(HttpSession session,Model model,@ModelAttribute("pedidoForm") org.example.patriota.dto.PedidoForm form){List<LineaCarrito> items=carrito.cargar(carrito(session));model.addAttribute("lineasCarrito",items);model.addAttribute("totalCarrito",items.stream().map(LineaCarrito::getTotal).reduce(BigDecimal.ZERO,BigDecimal::add));model.addAttribute("cantidadUnidadesCarrito",items.stream().mapToInt(LineaCarrito::getCantidad).sum());return "carrito";}
+    @GetMapping("/carrito/actualizar") public String abrirActualizacion(){return "redirect:/carrito";}
     @PostMapping("/carrito/agregar") public Object agregar(@RequestParam Integer variante,@RequestParam Integer cantidad,HttpSession session,RedirectAttributes flash,@RequestHeader(value="X-Requested-With",required=false) String requestedWith){
         boolean ajax="XMLHttpRequest".equalsIgnoreCase(requestedWith);
         if(cantidad==null||cantidad<1||cantidad>99||!carrito.disponible(variante,cantidad)){

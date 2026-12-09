@@ -1,0 +1,52 @@
+.help-page-main { width: 100%; max-width: none; }
+.help-page-heading { margin: 0 0 22px; }
+.help-page-heading > p { margin: 0 0 5px; color: #85815b; font-size: 11px; font-weight: 800; letter-spacing: .15em; }
+.help-page-heading h1 { margin: 0; color: #22291c; font-size: clamp(28px, 3vw, 38px); line-height: 1.12; }
+.help-page-heading > span { display: block; margin-top: 8px; color: #6c6c61; font-size: 14px; }
+.help-workspace { display: grid; grid-template-columns: minmax(300px, .76fr) minmax(0, 1.42fr); align-items: stretch; gap: 18px; }
+.help-task-picker, .help-guide { border: 1px solid #e5dfd0; border-radius: 17px; background: #fffdf8; box-shadow: 0 8px 24px #352d170c; }
+.help-task-picker { padding: clamp(22px, 2.2vw, 34px) clamp(18px, 1.7vw, 28px); }
+.help-task-picker h2 { margin: 0 7px 5px; color: #22291c; font-size: clamp(22px, 1.7vw, 30px); }
+.help-task-picker > p { margin: 0 7px 18px; color: #77766c; font-size: clamp(15px, 1.05vw, 19px); }
+.help-task-list { display: grid; gap: 8px; }
+.help-task-button { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 62px; padding: 13px 17px; border: 0; border-radius: 13px; color: #29301f; background: transparent; text-align: left; font: inherit; font-size: clamp(16px, 1.15vw, 20px); cursor: pointer; }
+.help-task-button:hover { background: #f5f1e6; }
+.help-task-button.is-selected { background: #f2ecd9; font-weight: 700; box-shadow: inset 3px 0 #d1b24e; }
+.help-task-arrow { color: #837642; font-size: 23px; }
+.help-guide { min-height: 500px; padding: clamp(24px, 2.4vw, 38px); display: flex; flex-direction: column; }
+.help-guide-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; padding-bottom: 22px; border-bottom: 1px solid #ebe5d7; }
+.help-guide-heading > div > span { color: #837b51; font-size: clamp(12px, .9vw, 16px); font-weight: 800; letter-spacing: .14em; }
+.help-guide-heading h2 { margin: 7px 0 0; color: #21281c; font-size: clamp(25px, 2.1vw, 36px); line-height: 1.2; }
+.help-guide-heading p { margin: 9px 0 0; color: #77766c; font-size: clamp(16px, 1.2vw, 21px); }
+.help-guide-heading > b { display: grid; flex: 0 0 58px; width: 58px; height: 58px; place-items: center; border-radius: 16px; color: #26321e; background: #d9bd59; font-size: 26px; }
+.help-guide-steps { display: grid; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.help-guide-steps li { display: grid; grid-template-columns: 42px 1fr; gap: 18px; align-items: start; padding: 11px 0; }
+.help-step-number { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 50%; color: #fffdf5; background: #34432a; font-size: 20px; font-weight: 700; }
+.help-step-text { padding-top: 5px; color: #33382c; font-size: clamp(17px, 1.25vw, 22px); }
+.help-guide-note { margin: auto 0 0; padding: 17px 20px; border-left: 4px solid #d4b44f; border-radius: 10px; color: #646458; background: #f6f2e7; font-size: clamp(15px, 1.1vw, 19px); }
+.help-guide-data { display: none; }
+.help-client-page { min-height: 100vh; background: #f5f2e9; }
+.help-client-main { width: min(1180px, calc(100% - 48px)); margin: 34px auto 54px; }
+@media (min-width: 861px) {
+  body.help-role-page .seller-sidebar .seller-nav > a { height: 72px; min-height: 72px; flex: 0 0 72px; gap: 18px; font-size: 16px; }
+  body.help-role-page .seller-sidebar .seller-nav > a > span:first-child { width: 24px; flex-basis: 24px; }
+  body.help-role-page .seller-sidebar .seller-nav > a > span:first-child svg { width: 23px; height: 23px; }
+  body.help-role-page .seller-sidebar .seller-nav > a > .seller-nav__label { font-size: 16px; font-weight: 600; }
+}
+@media (max-width: 860px) {
+  body.help-role-page .seller-sidebar.is-open .seller-nav > a { height: 80px; min-height: 80px; flex: 0 0 80px; font-size: 16px; }
+  body.help-role-page .seller-sidebar.is-open .seller-nav > a > span:first-child svg { width: 23px; height: 23px; }
+  body.help-role-page .seller-sidebar.is-open .seller-nav > a > .seller-nav__label { font-size: 16px; font-weight: 600; }
+}
+@media (max-width: 820px) { .help-workspace { grid-template-columns: minmax(180px, .78fr) minmax(0, 1.2fr); gap: 10px; } }
+@media (max-width: 640px) {
+  .help-workspace { grid-template-columns: 1fr; }
+  .help-task-list { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .help-task-picker { padding: 20px 16px; }
+  .help-task-button { min-height: 54px; font-size: 16px; }
+  .help-guide { min-height: 360px; padding: 21px 17px; }
+  .help-guide-heading h2 { font-size: 24px; }
+  .help-guide-heading p, .help-step-text { font-size: 16px; }
+  .help-client-main { width: min(100% - 24px, 1180px); margin: 24px auto 38px; }
+  .help-page-heading { margin-bottom: 16px; }
+}

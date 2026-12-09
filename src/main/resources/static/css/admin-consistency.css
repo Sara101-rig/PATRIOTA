@@ -282,3 +282,27 @@ body.admin-operations-page.admin-nav-collapsed .admin-ops-content { margin-left:
 @media (prefers-reduced-motion: reduce) {
   body.admin-operations-page *, body.admin-operations-page *::before, body.admin-operations-page *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Preserve the compact mobile navigation defined by admin-operations.css. */
+@media (max-width: 760px) {
+  body.admin-operations-page .admin-rail { position: relative !important; inset: auto !important; z-index: 20; width: 100% !important; min-height: 0 !important; height: auto !important; padding: 9px 12px !important; display: flex !important; flex-direction: row !important; align-items: center !important; gap: 12px !important; overflow: hidden; }
+  body.admin-operations-page .admin-rail__brand { min-width: 120px; min-height: 45px !important; height: 45px !important; flex-direction: row !important; gap: 6px; }
+  body.admin-operations-page .admin-rail__brand img { width: 32px !important; height: 30px !important; }
+  body.admin-operations-page .admin-rail__brand > span { font-size: 13px !important; }
+  body.admin-operations-page .admin-rail__brand small { font-size: 5px !important; }
+  body.admin-operations-page .admin-rail > p,
+  body.admin-operations-page .admin-rail__footer { display: none !important; }
+  body.admin-operations-page .admin-rail nav { min-width: 0; display: flex !important; gap: 4px; overflow-x: auto; }
+  body.admin-operations-page .admin-rail nav a { min-height: 36px; flex: 0 0 auto; padding: 6px 8px; gap: 5px; white-space: nowrap; font-size: 10px; }
+  body.admin-operations-page .admin-rail nav a span { width: auto; font-size: 15px; }
+  body.admin-operations-page .admin-ops-topbar,
+  body.admin-operations-page .admin-ops-content,
+  body.admin-operations-page.admin-nav-collapsed .admin-ops-topbar,
+  body.admin-operations-page.admin-nav-collapsed .admin-ops-content { margin-left: 0 !important; }
+}
+@media (max-width: 480px) {
+  body.admin-operations-page .admin-rail { align-items: flex-start !important; flex-direction: column !important; gap: 5px !important; }
+  body.admin-operations-page .admin-rail__brand { width: 100%; min-height: 38px !important; height: 38px !important; justify-content: flex-start; }
+  body.admin-operations-page .admin-rail nav { width: 100%; }
+  body.admin-operations-page .admin-ops-content { padding-inline: 11px !important; }
+}

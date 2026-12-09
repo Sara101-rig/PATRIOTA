@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Algo salió mal | PATRIOTA</title>
+  <style>
+    *{box-sizing:border-box}body{min-height:100vh;margin:0;display:grid;place-items:center;padding:22px;background:#ede8d9;color:#202719;font-family:Arial,sans-serif}.error-card{width:min(520px,100%);padding:clamp(24px,6vw,42px);border:1px solid #d4c38a;border-radius:22px;background:#faf8f0;box-shadow:0 18px 50px #19201220;text-align:center}.error-mark{width:54px;height:54px;margin:0 auto 16px;display:grid;place-items:center;border-radius:17px;background:#26311f;color:#ecd27c;font:bold 23px Georgia,serif}.error-code{margin:0;color:#8a7436;font-size:11px;font-weight:800;letter-spacing:.2em}.error-card h1{margin:9px 0;color:#1b2419;font-size:clamp(25px,6vw,34px)}.error-card p:not(.error-code){margin:0;color:#5b6053;font-size:15px;line-height:1.6}.error-actions{margin-top:23px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.error-actions a{min-height:43px;padding:12px 17px;border:1px solid #34412b;border-radius:999px;background:#25311f;color:#f7f1dd;font-size:13px;font-weight:700;text-decoration:none}.error-actions a:last-child{background:transparent;color:#273222}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <main class="error-card">
+    <div class="error-mark" aria-hidden="true">PT</div>
+    <p class="error-code" th:text="${status != null ? 'ERROR ' + status : 'ERROR'}">ERROR</p>
+    <h1>No pudimos completar esta acción</h1>
+    <p>Ocurrió un problema al cargar la página. Puedes volver al inicio o abrir el catálogo e intentarlo de nuevo.</p>
+    <nav class="error-actions" aria-label="Opciones">
+      <a th:href="@{/}">Volver al inicio</a>
+      <a th:href="@{/catalogo}">Ir al catálogo</a>
+    </nav>
+  </main>
+</body>
+</html>

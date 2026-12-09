@@ -20,7 +20,7 @@ import java.time.LocalDate;
 public class AdminController {
     private final AdminCatalogoService catalogo;private final VendedorService vendedores;private final GestionPedidosService pedidos;private final ReporteFallaService fallas;private final DashboardResumenService resumen;
     public AdminController(AdminCatalogoService catalogo,VendedorService vendedores,GestionPedidosService pedidos,ReporteFallaService fallas,DashboardResumenService resumen){this.catalogo=catalogo;this.vendedores=vendedores;this.pedidos=pedidos;this.fallas=fallas;this.resumen=resumen;}
-    @ModelAttribute("fechaNacimientoMaxima") public String fechaNacimientoMaxima(){return LocalDate.now().withDayOfYear(1).minusDays(1).toString();}
+    @ModelAttribute("fechaNacimientoMaxima") public String fechaNacimientoMaxima(){return LocalDate.now().minusDays(1).toString();}
     @GetMapping("/panel") public String panel(HttpSession session,Model model){
         model.addAttribute("adminSection","resumen");
         model.addAttribute("adminSectionLabel","Resumen");

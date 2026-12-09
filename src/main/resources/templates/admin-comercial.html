@@ -25,7 +25,7 @@
       <div><span class="module-rule-icon">◆</span><div><h2>Regla de descuento mayorista</h2><p>Define el descuento que se aplicará a cada prenda al aprobar.</p></div></div>
       <form th:action="@{/admin/comercial/descuento}" method="post">
         <label for="descuento">Descuento por prenda</label>
-        <div class="module-rule-input"><span>$</span><input id="descuento" name="descuento" type="number" min="0.01" step="0.01" th:value="${descuentoMayorista}" required><button type="submit">Guardar regla</button></div>
+        <div class="module-rule-input"><span>$</span><input id="descuento" name="descuento" type="number" min="0.01" max="99999999.99" step="0.01" th:value="${descuentoMayorista}" required><button type="submit">Guardar regla</button></div>
       </form>
     </section>
 

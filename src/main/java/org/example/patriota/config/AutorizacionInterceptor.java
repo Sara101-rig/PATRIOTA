@@ -16,6 +16,9 @@ public class AutorizacionInterceptor implements HandlerInterceptor {
         HttpSession session=request.getSession(false);Object raw=session==null?null:session.getAttribute("usuarioId");
         if(!(raw instanceof Number)){String destino=path.equals("/carrito")||path.startsWith("/carrito/")?"/login?continuar=carrito":"/login";response.sendRedirect(request.getContextPath()+destino);return false;}
         Object rawRole=session.getAttribute("rolUsuario");int role=rawRole instanceof Number?((Number)rawRole).intValue():-1;
+        if(path.equals("/ayuda")&&role!=3){response.sendError(403,"El centro de ayuda es exclusivo para clientes en esta ruta.");return false;}
+        if(path.equals("/vendedor/ayuda")&&role!=2){response.sendError(403,"El centro de ayuda de vendedor es exclusivo para ese rol.");return false;}
+        if(path.equals("/admin/ayuda")&&role!=1){response.sendError(403,"El centro de ayuda administrativo es exclusivo para administración.");return false;}
         if(path.startsWith("/admin/")&&role!=1){response.sendError(403,"Solo administración puede acceder a esta sección.");return false;}
         if(path.startsWith("/vendedor/")&&role!=1&&role!=2){response.sendError(403,"Esta sección es para ventas y administración.");return false;}
         if(path.startsWith("/vendedor/")&&role==1&&"POST".equalsIgnoreCase(request.getMethod())){response.sendError(403,"Administración puede supervisar pedidos, pero solo la vendedora actualiza su entrega.");return false;}
@@ -23,7 +26,7 @@ public class AutorizacionInterceptor implements HandlerInterceptor {
         if(esSoloCliente(path)&&role!=3){response.sendError(403,"Esta función está disponible para cuentas de cliente.");return false;}
         return true;
     }
-    private boolean requiereSesion(String p){return p.equals("/perfil")||p.equals("/logout")||p.equals("/carrito")||(p.startsWith("/carrito/")&&!p.equals("/carrito/agregar"))||p.equals("/pedidos")||p.equals("/mis-pedidos")||p.startsWith("/reportar-falla")||p.startsWith("/reportes/foto/")||p.equals("/mis-reportes")||p.startsWith("/admin/")||p.startsWith("/vendedor/");}
-    private boolean esSoloCliente(String p){return p.equals("/carrito")||(p.startsWith("/carrito/")&&!p.equals("/carrito/agregar"))||p.equals("/pedidos")||p.equals("/mis-pedidos")||p.startsWith("/reportar-falla")||p.equals("/mis-reportes");}
+    private boolean requiereSesion(String p){return p.equals("/perfil")||p.equals("/logout")||p.equals("/ayuda")||p.equals("/carrito")||(p.startsWith("/carrito/")&&!p.equals("/carrito/agregar"))||p.equals("/pedidos")||p.equals("/mis-pedidos")||p.startsWith("/reportar-falla")||p.startsWith("/reportes/foto/")||p.equals("/mis-reportes")||p.startsWith("/admin/")||p.startsWith("/vendedor/");}
+    private boolean esSoloCliente(String p){return p.equals("/ayuda")||p.equals("/carrito")||(p.startsWith("/carrito/")&&!p.equals("/carrito/agregar"))||p.equals("/pedidos")||p.equals("/mis-pedidos")||p.startsWith("/reportar-falla")||p.equals("/mis-reportes");}
 }
 

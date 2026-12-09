@@ -28,11 +28,10 @@ public class CuentaService {
     public Usuario registrar(RegistroForm form){
         if(form==null||!form.isAceptaTratamientoDatos())throw new IllegalArgumentException("Debes aceptar el tratamiento de datos personales para crear tu cuenta.");
         String correo=form.getCorreo().trim().toLowerCase(Locale.ROOT);
-        if(!correo.matches("^[^\\s@]+@gmail\\.com$"))throw new IllegalArgumentException("Usa una dirección que termine en @gmail.com.");
         if(!form.getNumeroIdentidad().matches("[0-9]{6,10}"))throw new IllegalArgumentException("El documento debe tener entre 6 y 10 dígitos.");
         if(!form.getTelefono().matches("[0-9]{7,10}"))throw new IllegalArgumentException("El teléfono debe tener entre 7 y 10 dígitos.");
         if(usuarios.existsByCorreoIgnoreCase(correo))throw new IllegalArgumentException("Ya existe una cuenta con ese correo.");
-        if(form.getFechaNacimiento()==null||form.getFechaNacimiento().getYear()>=LocalDate.now().getYear())throw new IllegalArgumentException("El año de nacimiento debe ser anterior al año actual.");
+        if(form.getFechaNacimiento()==null||!form.getFechaNacimiento().isBefore(LocalDate.now()))throw new IllegalArgumentException("La fecha de nacimiento debe ser anterior a hoy.");
         Rol cliente=roles.findById(3).orElseThrow(()->new IllegalStateException("No está configurado el rol Cliente (id 3) en la base existente."));
         Usuario u=new Usuario(); u.setNombre(form.getNombre().trim());u.setApellido(form.getApellido().trim());u.setTipoDocumentoId(form.getTipoDocumento());
         u.setNumeroIdentidad(form.getNumeroIdentidad().trim());u.setFechaNacimiento(form.getFechaNacimiento());u.setCorreo(correo);

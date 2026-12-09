@@ -10,6 +10,7 @@
     <a th:href="@{/admin/vendedores}" th:classappend="${adminSection == 'vendedores' ? 'is-active' : ''}" title="Vendedores"><span class="admin-rail__icon" aria-hidden="true">♙</span><span class="admin-rail__label">Vendedores</span></a>
     <a th:href="@{/admin/comercial}" th:classappend="${adminSection == 'mayoristas' ? 'is-active' : ''}" title="Mayoristas"><span class="admin-rail__icon" aria-hidden="true">◇</span><span class="admin-rail__label">Mayoristas</span></a>
     <a th:href="@{/admin/reportes}" th:classappend="${adminSection == 'reportes' ? 'is-active' : ''}" title="Reportes de fallas"><span class="admin-rail__icon" aria-hidden="true">⚑</span><span class="admin-rail__label">Reportes de fallas</span></a>
+    <a th:href="@{/admin/ayuda}" th:classappend="${adminSection == 'ayuda' ? 'is-active' : ''}" title="Centro de ayuda"><span class="admin-rail__icon" aria-hidden="true">?</span><span class="admin-rail__label">Centro de ayuda</span></a>
   </nav>
   <div class="admin-rail__footer">
     <div class="admin-rail__profile"><span class="admin-rail__avatar" th:text="${#strings.substring(session.nombreUsuario,0,1)}">S</span><span><b th:text="${session.nombreUsuario}">Sandy</b><small>Cuenta administradora</small></span></div>

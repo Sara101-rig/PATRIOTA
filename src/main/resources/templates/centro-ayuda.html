@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Centro de ayuda | PATRIOTA</title>
+  <link rel="stylesheet" th:if="${rolAyuda == 3}" th:href="@{/css/global-header.css(v=2)}">
+  <link rel="stylesheet" th:if="${rolAyuda == 3}" th:href="@{/css/catalogo-patriota.css}">
+  <link rel="stylesheet" th:if="${rolAyuda != 3}" th:href="@{/css/vendedor-panel.css}">
+  <link rel="stylesheet" th:if="${rolAyuda == 2}" th:href="@{/css/vendedor-panel-reference.css}">
+  <link rel="stylesheet" th:if="${rolAyuda != 3}" th:href="@{/css/panel-glass.css}">
+  <link rel="stylesheet" th:if="${rolAyuda == 2}" th:href="@{/css/admin-panel-reference.css(v=3)}">
+  <link rel="stylesheet" th:if="${rolAyuda == 2}" th:href="@{/css/vendedor-panel-light.css(v=3)}">
+  <link rel="stylesheet" th:if="${rolAyuda == 1}" th:href="@{/css/admin-panel.css}">
+  <link rel="stylesheet" th:if="${rolAyuda == 1}" th:href="@{/css/admin-panel-reference.css(v=1)}">
+  <link rel="stylesheet" th:if="${rolAyuda == 1}" th:href="@{/css/admin-panel-beige.css(v=2)}">
+  <link rel="stylesheet" th:href="@{/css/patriota-typography.css}">
+  <link rel="stylesheet" th:href="@{/css/centro-ayuda.css(v=4)}">
+</head>
+<body th:class="${rolAyuda == 3 ? 'help-customer-page' : 'seller-page admin-page help-role-page'}">
+  <div class="dashboard-orbs" aria-hidden="true" th:if="${rolAyuda != 3}"><span class="dashboard-orb dashboard-orb--gold"></span><span class="dashboard-orb dashboard-orb--olive"></span><span class="dashboard-orb dashboard-orb--sage"></span></div>
+
+  <aside class="seller-sidebar" id="admin-sidebar" th:if="${rolAyuda == 1}">
+    <div class="seller-sidebar__header"><a class="seller-brand" th:href="@{/admin/panel}"><span class="seller-brand__seal"><img th:src="@{/img/seller-brand-icon.jpg}" alt=""></span><span class="seller-brand__copy">PATRIOTA<small>UNIFORMES Y DOTACIÓN</small></span></a><button class="seller-sidebar-close" type="button" data-sidebar-close aria-controls="admin-sidebar" aria-label="Cerrar menú"><span aria-hidden="true">×</span></button></div>
+    <div class="seller-sidebar__divider" aria-hidden="true"></div><p class="seller-sidebar__section">ADMINISTRACIÓN</p>
+    <nav class="seller-nav" aria-label="Menú de administración">
+      <a th:href="@{/admin/panel}"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5.5 9v11h5v-6h3v6h5V9"/></svg></span><span class="seller-nav__label">Resumen</span></a>
+      <a th:href="@{/admin/productos}"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM7 7h4v4H7zM13 8h4M13 11h4M7 15h10M7 18h10"/></svg></span><span class="seller-nav__label">Productos</span></a>
+      <a th:href="@{/admin/vendedores}"><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5.5a3 3 0 0 1 0 5.8M18 14a4 4 0 0 1 3 4v2"/></svg></span><span class="seller-nav__label">Vendedores</span></a>
+      <a th:href="@{/admin/comercial}"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 7 9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10M7 5l9 4"/></svg></span><span class="seller-nav__label">Mayoristas</span></a>
+      <a th:href="@{/admin/reportes}"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4m0 1 14-2-3.5 5L19 13 5 11"/></svg></span><span class="seller-nav__label">Reportes de fallas</span></a>
+      <a class="is-active" th:href="@{/admin/ayuda}" aria-current="page"><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.7 9a2.4 2.4 0 1 1 4.3 1.5c-.8 1-2 1.1-2 2.7M12 17h.01"/></svg></span><span class="seller-nav__label">Centro de ayuda</span></a>
+    </nav>
+    <div class="seller-sidebar__bottom"><div class="seller-sidebar__profile"><span class="seller-avatar" th:text="${#strings.substring(nombreAyuda,0,1)}">A</span><span class="seller-sidebar__profile-copy"><b th:text="${nombreAyuda}">Administración</b><small>Cuenta administradora</small></span></div><form class="seller-logout" th:action="@{/logout}" method="post"><button type="submit">Cerrar sesión</button></form></div>
+  </aside>
+
+  <aside class="seller-sidebar" id="seller-sidebar" th:if="${rolAyuda == 2}">
+    <div class="seller-sidebar__header"><a class="seller-brand" th:href="@{/vendedor/dashboard}"><span class="seller-brand__seal"><img th:src="@{/img/seller-brand-icon.jpg}" alt=""></span><span class="seller-brand__copy">PATRIOTA<small>UNIFORMES Y DOTACIÓN</small></span></a><button class="seller-sidebar-close" type="button" data-sidebar-close aria-controls="seller-sidebar" aria-label="Cerrar menú"><span aria-hidden="true">×</span></button></div>
+    <div class="seller-sidebar__divider" aria-hidden="true"></div><p class="seller-sidebar__section">OPERACIONES</p>
+    <nav class="seller-nav" aria-label="Menú del vendedor">
+      <a th:href="@{/vendedor/dashboard}"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5.5 9v11h5v-6h3v6h5V9"/></svg></span><span class="seller-nav__label">Dashboard</span></a>
+      <a th:href="@{/vendedor/mis-pedidos}"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8ZM8 8V6a4 4 0 0 1 8 0v2"/></svg></span><span class="seller-nav__label">Pedidos</span></a>
+      <a th:href="@{/vendedor/seguimiento}"><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 1v3M23 12h-3M12 23v-3M1 12h3"/></svg></span><span class="seller-nav__label">Seguimiento</span></a>
+      <a th:href="@{/vendedor/clientes}"><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5.5a3 3 0 0 1 0 5.8M18 14a4 4 0 0 1 3 4v2"/></svg></span><span class="seller-nav__label">Clientes</span></a>
+      <a class="is-active" th:href="@{/vendedor/ayuda}" aria-current="page"><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.7 9a2.4 2.4 0 1 1 4.3 1.5c-.8 1-2 1.1-2 2.7M12 17h.01"/></svg></span><span class="seller-nav__label">Centro de ayuda</span></a>
+    </nav>
+    <div class="seller-sidebar__bottom"><div class="seller-sidebar__profile"><span class="seller-avatar" th:text="${#strings.substring(nombreAyuda,0,1)}">V</span><span class="seller-sidebar__profile-copy"><b th:text="${nombreAyuda}">Vendedor</b><small>Vendedor PATRIOTA</small></span></div><form class="seller-logout" th:action="@{/logout}" method="post"><button type="submit">Cerrar sesión</button></form></div>
+  </aside>
+  <button class="seller-sidebar-backdrop" type="button" aria-label="Cerrar menú" th:if="${rolAyuda != 3}"></button>
+
+  <div class="seller-main" th:if="${rolAyuda != 3}">
+    <header class="seller-topbar"><button class="seller-menu-toggle" type="button" aria-label="Abrir menú" th:attr="aria-controls=${rolAyuda == 1 ? 'admin-sidebar' : 'seller-sidebar'}" aria-expanded="false">☰</button><div class="seller-crumb"><a th:href="${rolAyuda == 1 ? '/admin/panel' : '/vendedor/dashboard'}">PATRIOTA</a><span>/</span><b>Centro de ayuda</b></div><div class="seller-user"><span class="seller-avatar" th:text="${#strings.substring(nombreAyuda,0,1)}">U</span><span><b th:text="${nombreAyuda}">Usuario</b><small th:text="${#strings.toUpperCase(etiquetaRolAyuda)}">ROL</small></span></div></header>
+    <main class="seller-content help-page-main"><header class="help-page-heading"><p>AYUDA PARA TU ROL</p><h1>Centro de ayuda</h1><span>Selecciona una tarea para consultar cómo realizarla.</span></header><div th:replace="~{fragments/centro-ayuda-contenido :: contenido}"></div></main>
+  </div>
+
+  <div th:if="${rolAyuda == 3}"><div th:replace="~{fragments/header :: header(homeNav=false)}"></div><main class="help-client-main"><header class="help-page-heading"><p>AYUDA PARA TU ROL</p><h1>Centro de ayuda</h1><span>Selecciona una tarea para consultar cómo realizarla.</span></header><div th:replace="~{fragments/centro-ayuda-contenido :: contenido}"></div></main></div>
+  <script th:if="${rolAyuda == 1}" th:src="@{/JavaScript/admin-panel.js}" defer></script>
+  <script th:if="${rolAyuda == 2}" th:src="@{/JavaScript/vendedor-panel.js}" defer></script>
+</body>
+</html>
