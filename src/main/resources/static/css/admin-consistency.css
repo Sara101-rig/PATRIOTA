@@ -306,3 +306,18 @@ body.admin-operations-page.admin-nav-collapsed .admin-ops-content { margin-left:
   body.admin-operations-page .admin-rail nav { width: 100%; }
   body.admin-operations-page .admin-ops-content { padding-inline: 11px !important; }
 }
+
+/* Ajuste del encabezado en celulares angostos: conserva el avatar dentro del viewport. */
+@media(max-width:560px){
+  body.admin-operations-page .admin-ops-topbar{min-width:0;gap:8px!important;padding-right:10px!important;padding-left:10px!important;overflow:hidden}
+  body.admin-operations-page .admin-consistency-menu{width:32px;flex:0 0 32px}
+  body.admin-operations-page .admin-consistency-crumb{min-width:0;flex:1;gap:6px;font-size:12px;white-space:nowrap}
+  body.admin-operations-page .admin-consistency-crumb b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  body.admin-operations-page .admin-consistency-notifications{width:30px;min-width:30px;flex:0 0 30px}
+  body.admin-operations-page .admin-consistency-user{min-width:0;flex:0 0 auto;gap:0}
+  body.admin-operations-page .admin-consistency-user .admin-rail__avatar{width:34px;height:34px;flex:0 0 34px}
+}
+@media(max-width:420px){
+  body.admin-operations-page .admin-consistency-user>span:last-child{display:none}
+  body.admin-operations-page .admin-consistency-crumb{gap:5px;font-size:11px}
+}

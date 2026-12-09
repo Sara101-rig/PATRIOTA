@@ -123,3 +123,37 @@ body.admin-module-page .failure-response-saved p{font-size:13px}
 @media(max-width:1050px){body.admin-module-page .module-table{min-width:980px}}
 @media(max-width:760px){body.admin-module-page .admin-ops-topbar{min-height:60px;padding:9px 16px}body.admin-module-page .admin-module-content{min-height:calc(100vh - 60px);padding:22px 16px 34px!important}body.admin-module-page .module-hero{min-height:150px;padding:23px 22px}body.admin-module-page .module-hero h1{font-size:clamp(32px,7vw,42px)}body.admin-module-page .module-hero>p:last-child{font-size:15px}body.admin-module-page .module-table-card{padding:18px 16px 15px}}
 @media(max-width:560px){body.admin-module-page .module-toolbar{grid-template-columns:1fr}body.admin-module-page .module-rule-card{padding:16px}body.admin-module-page .module-rule-card form{min-width:0}body.admin-module-page .module-table-heading h2{font-size:20px}body.admin-module-page .module-empty-row>td{padding:28px 12px}}
+
+@media(max-width:600px){
+  body.admin-majoristas-page .module-table-wrap{overflow:hidden}
+  body.admin-majoristas-page .module-table{display:block;width:100%;min-width:0!important;table-layout:fixed}
+  body.admin-majoristas-page .module-table thead{display:none}
+  body.admin-majoristas-page .module-table tbody{display:grid;gap:10px;padding:10px}
+  body.admin-majoristas-page .module-table tbody tr.majorista-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"date date" "person person" "email email" "items total" "state actions";gap:9px 12px;padding:13px;border:1px solid #ded5c1;border-radius:14px;background:#fffdf7;box-shadow:0 4px 12px #1b201710}
+  body.admin-majoristas-page .module-table tbody tr.majorista-row:nth-child(even){background:#f8f4e9}
+  body.admin-majoristas-page .module-table tbody tr.majorista-row[hidden]{display:none}
+  body.admin-majoristas-page .majorista-row>td{display:flex;min-width:0;flex-direction:column;gap:3px;padding:0!important;border:0!important;background:transparent!important;font-size:12px!important;line-height:1.4;overflow-wrap:anywhere}
+  body.admin-majoristas-page .majorista-row>td::before{color:#827448;font-size:9px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+  body.admin-majoristas-page .majorista-row>td:nth-child(1){grid-area:date;color:#747061;font-size:10px!important}
+  body.admin-majoristas-page .majorista-row>td:nth-child(1)::before{content:"Fecha"}
+  body.admin-majoristas-page .majorista-row>td:nth-child(2){grid-area:person}
+  body.admin-majoristas-page .majorista-row>td:nth-child(2)::before{content:"Solicitante"}
+  body.admin-majoristas-page .majorista-row>td:nth-child(3){grid-area:email}
+  body.admin-majoristas-page .majorista-row>td:nth-child(3)::before{content:"Correo"}
+  body.admin-majoristas-page .majorista-row>td:nth-child(4){grid-area:items}
+  body.admin-majoristas-page .majorista-row>td:nth-child(4)::before{content:"Prendas"}
+  body.admin-majoristas-page .majorista-row>td:nth-child(5){grid-area:total}
+  body.admin-majoristas-page .majorista-row>td:nth-child(5)::before{content:"Total preliminar"}
+  body.admin-majoristas-page .majorista-row>td:nth-child(6){grid-area:state;align-self:center}
+  body.admin-majoristas-page .majorista-row>td:nth-child(6)::before{content:"Estado"}
+  body.admin-majoristas-page .majorista-row>td:nth-child(7){grid-area:actions;flex-direction:row;align-items:center;justify-content:flex-end;gap:7px}
+  body.admin-majoristas-page .majorista-row>td:nth-child(7)::before{content:"Acciones";margin-right:auto}
+  body.admin-majoristas-page .module-detail-row{display:block}
+  body.admin-majoristas-page .module-detail-row[hidden]{display:none}
+  body.admin-majoristas-page .module-detail-row>td{display:block;padding:12px!important;white-space:normal;overflow-wrap:anywhere}
+  body.admin-majoristas-page .module-empty-row{display:block}
+  body.admin-majoristas-page .module-empty-row[hidden]{display:none}
+  body.admin-majoristas-page .module-empty-row>td{display:block;padding:23px 10px!important;white-space:normal;overflow-wrap:anywhere}
+  body.admin-majoristas-page .module-empty-row small{line-height:1.5}
+  body.admin-majoristas-page .module-table-footer{flex-direction:column;gap:5px}
+}

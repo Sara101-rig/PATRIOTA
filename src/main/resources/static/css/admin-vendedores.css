@@ -93,3 +93,53 @@ body.admin-vendors-view .vendor-account-card button{min-height:38px;padding:8px 
 @media(max-width:850px){body.admin-vendors-view .vendor-field-grid{gap:15px}}
 @media(max-width:760px){body.admin-vendors-view .admin-ops-topbar{min-height:60px;padding:9px 16px}body.admin-vendors-view .admin-vendor-content{min-height:calc(100vh - 60px);padding:22px 16px 34px!important}body.admin-vendors-view .vendor-hero{min-height:150px;padding:23px 22px}body.admin-vendors-view .vendor-hero h1{font-size:clamp(32px,7vw,42px)}body.admin-vendors-view .vendor-hero>p:last-child{font-size:15px}}
 @media(max-width:560px){body.admin-vendors-view .vendor-form-card{padding:18px}body.admin-vendors-view .vendor-field{grid-template-rows:minmax(21px,auto) 48px}body.admin-vendors-view .vendor-management-card{padding:18px 15px}}
+
+/* Alta de vendedor: una tarjeta inicial con formulario bajo demanda. */
+body.admin-vendors-view .vendor-hero{position:relative;padding-right:245px}
+body.admin-vendors-view .vendor-kicker{color:#927831}
+body.admin-vendors-view .vendor-create-trigger{position:absolute;right:24px;bottom:22px;min-height:48px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid #b49b4e;border-radius:999px;background:linear-gradient(120deg,#303b25,#172014);color:#f6e9b5;font:700 14px "DM Sans",Arial,sans-serif;box-shadow:0 7px 18px #17201430;cursor:pointer;transition:transform .18s,box-shadow .18s}
+body.admin-vendors-view .vendor-create-trigger:hover{transform:translateY(-2px);box-shadow:0 10px 22px #17201440}
+body.admin-vendors-view .vendor-create-trigger svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.admin-vendors-view .vendor-create-trigger b{display:none;font-size:18px;line-height:1}
+body.admin-vendors-view .vendor-form-card:not(.is-open){display:none!important}
+body.admin-vendors-view .vendor-form-card.is-open{display:block!important;scroll-margin-top:16px;animation:vendor-form-enter .3s ease both}
+@keyframes vendor-form-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+body.admin-vendors-view .vendor-form-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 17px;padding:0 0 13px;border-bottom:1px solid #d8ceb6}
+body.admin-vendors-view .vendor-form-heading p{margin:0 0 3px;color:#917936;font-size:10px;font-weight:800;letter-spacing:.15em}
+body.admin-vendors-view .vendor-form-heading h2{margin:0;color:#20251b;font-size:20px;font-weight:800}
+body.admin-vendors-view .vendor-form-close{width:38px;height:38px;display:grid;place-items:center;border:1px solid #d5c9ac;border-radius:11px;background:#fffdf7;color:#35402d;font-size:23px;cursor:pointer}
+
+@media(max-width:760px){
+  body.admin-vendors-view .vendor-hero{min-height:0;padding:21px 20px 20px}
+  body.admin-vendors-view .vendor-create-trigger{position:static;margin-top:16px;min-height:46px;padding:0 18px}
+  body.admin-vendors-view .vendor-form-card{padding:19px 17px}
+  body.admin-vendors-view .vendor-form-layout{grid-template-columns:minmax(0,1fr);gap:14px}
+  body.admin-vendors-view .vendor-form-emblem{width:66px;height:66px;margin:0 auto;border-radius:17px}
+  body.admin-vendors-view .vendor-form-emblem svg{width:42px;height:42px}
+  body.admin-vendors-view .vendor-field-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px 12px}
+  body.admin-vendors-view .vendor-field{grid-template-rows:minmax(19px,auto) 46px;font-size:12px}
+  body.admin-vendors-view .vendor-field input,body.admin-vendors-view .vendor-field select{height:46px;min-height:46px;font-size:14px}
+  body.admin-vendors-view .vendor-field--address{margin-top:13px}
+  body.admin-vendors-view .vendor-form-actions{flex-direction:column;gap:9px;margin-top:17px}
+  body.admin-vendors-view .vendor-button{width:100%;min-height:46px}
+  body.admin-vendors-view .vendor-management-card{padding:21px 17px}
+  body.admin-vendors-view .vendor-account-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  body.admin-vendors-view .vendor-hero{padding:19px 17px}
+  body.admin-vendors-view .vendor-hero h1{font-size:clamp(27px,8vw,34px);line-height:1.12}
+  body.admin-vendors-view .vendor-hero>p:last-child{font-size:14px}
+  body.admin-vendors-view .vendor-create-trigger{width:100%;justify-content:space-between}
+  body.admin-vendors-view .vendor-create-trigger b{display:inline}
+  body.admin-vendors-view .vendor-form-card{padding:16px 14px;border-radius:18px}
+  body.admin-vendors-view .vendor-form-heading{margin-bottom:14px}
+  body.admin-vendors-view .vendor-form-heading h2{font-size:18px}
+  body.admin-vendors-view .vendor-field-grid{grid-template-columns:1fr!important;gap:12px}
+  body.admin-vendors-view .vendor-field{grid-template-rows:minmax(19px,auto) 46px}
+  body.admin-vendors-view .vendor-form-actions{margin-top:15px}
+  body.admin-vendors-view .vendor-management-card{margin-top:14px;padding:20px 14px}
+  body.admin-vendors-view .vendor-management-card h2{font-size:18px}
+  body.admin-vendors-view .vendor-account-card{grid-template-columns:minmax(0,1fr) auto;padding:13px}
+  body.admin-vendors-view .vendor-account-card form{grid-column:1/-1}
+  body.admin-vendors-view .vendor-account-card button{width:100%;min-height:42px}
+}
