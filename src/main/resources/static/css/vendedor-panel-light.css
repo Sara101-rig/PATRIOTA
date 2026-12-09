@@ -71,4 +71,40 @@ body.seller-page.admin-page .seller-brand small{font-size:12px!important}
 body.seller-page.admin-page .seller-sidebar__motto>span{font-size:28px!important}
 @media(max-width:560px){body.seller-page.admin-page .seller-stat__copy b{font-size:25px!important}body.seller-page.admin-page .seller-stat__icon{font-size:19px!important}body.seller-page.admin-page .seller-sidebar__motto>span{font-size:25px!important}}
 
+/* En móvil, el menú del vendedor ocupa solo una parte del ancho y mantiene visible el panel. */
+@media(max-width:860px){
+  body.seller-role-page .seller-sidebar,
+  body.seller-role-page .seller-sidebar.is-open{
+    inset:12px auto 12px 12px!important;
+    width:min(320px,calc(100vw - 48px))!important;
+    max-width:calc(100vw - 48px)!important;
+    padding:18px 16px 16px!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    border:1px solid #c4ae5e88!important;
+    border-radius:24px!important;
+    background:radial-gradient(ellipse at 22% 14%,#343b25 0,transparent 48%),linear-gradient(155deg,#171d14 0%,#10150f 72%,#1b2117 100%)!important;
+    box-shadow:12px 0 38px #0b0e0a75, inset 0 1px #fff1!important;
+  }
+  body.seller-role-page .seller-sidebar.is-open{transform:translateX(0)!important}
+  body.seller-role-page .seller-sidebar__header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:0 0 14px}
+  body.seller-role-page .seller-brand{width:auto;height:auto;min-width:0;flex:1;align-items:flex-start;justify-content:flex-start;flex-direction:column;gap:7px;padding:0;text-align:left}
+  body.seller-role-page .seller-brand__seal{width:58px!important;height:58px!important;flex:0 0 58px;border-color:#d3bb62!important;background:#202719!important}
+  body.seller-role-page .seller-brand__seal img{width:48px!important;height:48px!important;object-fit:contain}
+  body.seller-role-page .seller-brand__copy{display:block!important;color:#e2ca78!important;font-size:23px!important;line-height:1.05;letter-spacing:.12em!important}
+  body.seller-role-page .seller-brand__copy small{display:block;margin-top:5px;color:#c9c0a2!important;font-size:9px!important;letter-spacing:.14em}
+  body.seller-role-page .seller-sidebar-close,
+  body.seller-role-page .seller-sidebar.is-open .seller-sidebar-close{width:42px!important;height:42px!important;flex:0 0 42px!important;display:grid!important;place-items:center;border:1px solid #c4ae5e55;border-radius:12px;background:#ffffff08;color:#f2e7bd;font-size:24px}
+  body.seller-role-page .seller-sidebar__divider{margin:0 0 18px;border-color:#c4ae5e77}
+  body.seller-role-page .seller-sidebar__section{display:block!important;margin:0 0 10px;color:#cdb965;font-size:11px!important;letter-spacing:.18em}
+  body.seller-role-page .seller-nav{gap:7px;margin-top:0}
+  body.seller-role-page .seller-sidebar.is-open .seller-nav a{width:100%!important;min-height:54px!important;justify-content:flex-start!important;gap:13px!important;padding:0 13px!important;border-radius:13px;color:#f3efdf;font-size:15px!important}
+  body.seller-role-page .seller-sidebar.is-open .seller-nav a>.seller-nav__label{display:block!important;flex:1;font-size:15px!important}
+  body.seller-role-page .seller-sidebar.is-open .seller-nav a>span:first-child{width:24px;flex:0 0 24px;color:#ddc265;font-size:19px}
+  body.seller-role-page .seller-sidebar__bottom{margin-top:auto;padding:14px 0 0;border-color:#c4ae5e77}
+  body.seller-role-page .seller-sidebar__profile{gap:10px}
+  body.seller-role-page .seller-sidebar__profile-copy{display:block!important}
+  body.seller-role-page .seller-logout button{min-height:48px;border-color:#c4ae5e55;background:#ffffff08;color:#f3efdf}
+}
+
 

@@ -97,6 +97,32 @@
 @media(max-width:650px){.patriota-home-page .ln-global-header--cliente{top:0;width:100%;margin:0;border-radius:0}}
 @media(max-width:650px){.patriota-home-page .patriota-hero{background-position:center,right center;background-size:cover,auto 78%}}
 
+/* Acciones y navegación del inicio en una composición compacta para celular. */
+@media(max-width:600px){
+  .patriota-home-page .ln-global-header--home{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:7px 8px;padding:9px 12px}
+  .patriota-home-page .ln-global-header--home .ln-global-brand{grid-column:1;grid-row:1;width:100%;min-width:0;gap:6px}
+  .patriota-home-page .ln-global-header--home .ln-global-brand__mark{flex:0 0 34px;width:34px;height:34px;padding-right:5px}
+  .patriota-home-page .ln-global-header--home .patriota-home-logo{width:29px;height:24px}
+  .patriota-home-page .ln-global-header--home .ln-global-brand__text{min-width:0}
+  .patriota-home-page .ln-global-header--home .ln-global-brand__name{font-size:clamp(14px,4vw,17px);letter-spacing:.04em}
+  .patriota-home-page .ln-global-header--home .ln-global-brand__subtitle{font-size:clamp(5px,1.45vw,6px);letter-spacing:.08em;white-space:nowrap}
+  .patriota-home-page .ln-global-header--home .ln-global-actions{grid-column:2;grid-row:1;gap:5px;min-width:0;padding-left:0;border:0}
+  .patriota-home-page .ln-global-header--home .ln-global-login,.patriota-home-page .ln-global-header--home .ln-global-register{min-height:32px;padding:5px 8px;font-size:clamp(10px,2.8vw,12px);line-height:1.1;white-space:nowrap}
+  .patriota-home-page .ln-global-header--home .ln-global-login{display:inline-flex;align-items:center;justify-content:center}
+  .patriota-home-page .ln-global-header--home .ln-global-register{display:inline-flex;align-items:center;justify-content:center}
+  .patriota-home-page .ln-global-header--home .ln-global-explore{display:none}
+  .patriota-home-page .ln-global-header--home .ln-global-nav{grid-column:1/-1;grid-row:2;width:100%;justify-content:flex-start;gap:4px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+  .patriota-home-page .ln-global-header--home .ln-global-nav::-webkit-scrollbar{display:none}
+  .patriota-home-page .ln-global-header--home .ln-global-nav a{flex:0 0 auto;gap:5px;padding:7px 8px;font-size:11px}
+  .patriota-home-page .ln-global-header--home .ln-global-nav a svg{width:14px;height:14px}
+}
+@media(max-width:370px){
+  .patriota-home-page .ln-global-header--home{grid-template-columns:minmax(0,1fr);gap:6px;padding:8px 10px}
+  .patriota-home-page .ln-global-header--home .ln-global-brand{grid-column:1;grid-row:1}
+  .patriota-home-page .ln-global-header--home .ln-global-actions{grid-column:1;grid-row:2;justify-content:flex-end}
+  .patriota-home-page .ln-global-header--home .ln-global-nav{grid-column:1;grid-row:3}
+}
+
 /* Entrada suave de portada: texto y paisaje aparecen juntos, sin distraer. */
 .patriota-home-page .patriota-hero{animation:patriota-home-landscape-in 1.25s cubic-bezier(.2,.65,.25,1) both}
 .patriota-home-page .patriota-home-slide__copy>*{opacity:0;animation:patriota-home-copy-in .72s cubic-bezier(.2,.75,.25,1) both}
