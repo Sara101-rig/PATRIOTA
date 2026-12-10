@@ -21,7 +21,7 @@ public class AdminCatalogoService {
         if(f.getPrecio()==null||f.getPrecio().signum()<0)throw new IllegalArgumentException("Ingresa un precio válido, igual o mayor que cero.");
         if(f.getColor()!=null&&!f.getColor().isBlank()&&!COLORES.contains(f.getColor().trim().toUpperCase()))throw new IllegalArgumentException("Selecciona un color permitido.");
         Producto p=f.getId()==null?new Producto():productos.findById(f.getId()).orElseThrow(()->new IllegalArgumentException("Prenda no encontrada."));
-        p.setReferencia(referencia);p.setNombre(f.getNombre().trim());p.setDescripcion(f.getDescripcion());p.setPrecio(f.getPrecio());p.setImagenPrincipal(blankToNull(f.getImagenPrincipal()));p.setActivo(p.getActivo()==null?1:p.getActivo());
+        p.setReferencia(referencia);p.setNombre(f.getNombre().trim());p.setDescripcion(f.getDescripcion());p.setPrecio(f.getPrecio());p.setImagenPrincipal(blankToNull(f.getImagenPrincipal()));p.setImagenSecundaria(blankToNull(f.getImagenSecundaria()));p.setActivo(p.getActivo()==null?1:p.getActivo());
         if(f.getCategoriaId()!=null)p.setCategoria(categorias.findById(f.getCategoriaId()).orElseThrow(()->new IllegalArgumentException("Categoría no encontrada.")));
         Producto saved=productos.save(p);
         if(f.getTalla()!=null&&!f.getTalla().isBlank()&&f.getColor()!=null&&!f.getColor().isBlank()){

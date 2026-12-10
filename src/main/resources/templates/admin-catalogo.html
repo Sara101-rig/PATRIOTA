@@ -46,7 +46,7 @@
           <thead><tr><th>Imagen</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Tallas y colores</th><th>Estado</th><th>Acciones</th></tr></thead>
           <tbody id="productRows">
             <tr class="admin-product-row" th:each="p : ${productosAdmin}"
-                th:attr="data-name=${#strings.toLowerCase(p.nombre)},data-ref=${#strings.toLowerCase(p.referencia)},data-category=${p.categoria != null ? p.categoria.nombre : 'Sin categoría'},data-status=${p.activo == 1 ? 'activo' : 'inactivo'},data-id=${p.id},data-reference=${p.referencia},data-product-name=${p.nombre},data-description=${p.descripcion},data-price=${p.precio},data-image=${p.imagenPrincipal},data-category-id=${p.categoria != null ? p.categoria.id : ''},data-size=${!#lists.isEmpty(p.variantes) ? p.variantes[0].talla : ''},data-color=${!#lists.isEmpty(p.variantes) ? p.variantes[0].color : ''}">
+                th:attr="data-name=${#strings.toLowerCase(p.nombre)},data-ref=${#strings.toLowerCase(p.referencia)},data-category=${p.categoria != null ? p.categoria.nombre : 'Sin categoría'},data-status=${p.activo == 1 ? 'activo' : 'inactivo'},data-id=${p.id},data-reference=${p.referencia},data-product-name=${p.nombre},data-description=${p.descripcion},data-price=${p.precio},data-image=${p.imagenPrincipal},data-image-secondary=${p.imagenSecundaria},data-category-id=${p.categoria != null ? p.categoria.id : ''},data-size=${!#lists.isEmpty(p.variantes) ? p.variantes[0].talla : ''},data-color=${!#lists.isEmpty(p.variantes) ? p.variantes[0].color : ''}">
               <td class="admin-product-thumb">
                 <img th:if="${p.imagenPrincipal != null and !#strings.isEmpty(p.imagenPrincipal)}" th:src="@{/img/{file}(file=${p.imagenPrincipal})}" th:alt="${p.nombre}" loading="lazy">
                 <span th:if="${p.imagenPrincipal == null or #strings.isEmpty(p.imagenPrincipal)}">PT</span>
@@ -82,7 +82,7 @@
           <label>Nombre<input th:field="*{nombre}" placeholder="Ej. Camiseta deportiva" required maxlength="150"></label>
           <label>Categoría<select th:field="*{categoriaId}"><option value="">Sin categoría</option><option th:each="c : ${categorias}" th:value="${c.id}" th:text="${c.nombre}"></option></select></label>
           <label>Precio<input th:field="*{precio}" type="number" min="0" step="0.01" placeholder="0" required></label>
-          <label>Imagen (nombre del archivo)<input th:field="*{imagenPrincipal}" placeholder="imagen-prenda.jpg"></label>
+          <label>Imagen frontal (nombre del archivo)<input th:field="*{imagenPrincipal}" placeholder="imagen-prenda-frente.jpg"></label><label>Imagen trasera (opcional)<input th:field="*{imagenSecundaria}" placeholder="imagen-prenda-espalda.jpg"></label>
           <label>Descripción<textarea th:field="*{descripcion}" maxlength="10000" placeholder="Describe la prenda"></textarea></label>
           <label>Talla de variante<input th:field="*{talla}" maxlength="20" placeholder="Ej. M"></label>
           <label>Color<select th:field="*{color}"><option value="">Sin variante</option><option value="VERDE MILITAR">Verde militar</option><option value="NEGRO">Negro</option><option value="ARENA">Arena</option><option value="BEIGE">Beige</option><option value="AZUL OSCURO">Azul oscuro</option><option value="GRIS">Gris</option><option value="BLANCO">Blanco</option><option value="ROJO / BLANCO">Rojo / blanco</option><option value="VERDE MILITAR / CAMUFLADO">Verde militar / camuflado</option></select></label>
@@ -104,7 +104,7 @@
       resetButton.addEventListener('click', () => { form.reset(); form.querySelector('[name="id"]').value = ''; });
       window.editProduct = button => {
         const row = button.closest('tr');
-        const values = {id:'id', referencia:'reference', nombre:'productName', descripcion:'description', precio:'price', imagenPrincipal:'image', categoriaId:'categoryId', talla:'size', color:'color'};
+        const values = {id:'id', referencia:'reference', nombre:'productName', descripcion:'description', precio:'price', imagenPrincipal:'image', imagenSecundaria:'imageSecondary', categoriaId:'categoryId', talla:'size', color:'color'};
         Object.entries(values).forEach(([field, key]) => { const input = form.querySelector(`[name="${field}"]`); if (input) input.value = row.dataset[key] || ''; });
         disclosure.open = true;
         disclosure.scrollIntoView({behavior:'smooth',block:'center'});

@@ -47,6 +47,7 @@ CREATE TABLE IF NOT EXISTS producto (
     categoria_producto_id INT NULL,
     precio DECIMAL(10,2) NOT NULL,
     imagen_principal VARCHAR(255) NULL,
+    imagen_secundaria VARCHAR(255) NULL,
     activo TINYINT NOT NULL DEFAULT 1,
     creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     actualizado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP

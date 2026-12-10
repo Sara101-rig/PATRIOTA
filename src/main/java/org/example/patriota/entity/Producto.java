@@ -21,6 +21,7 @@ public class Producto {
     @JoinColumn(name = "categoria_producto_id") private CategoriaProducto categoria;
     @Column(nullable = false, precision = 10, scale = 2) private BigDecimal precio;
     @Column(name = "imagen_principal", length = 255) private String imagenPrincipal;
+    @Column(name = "imagen_secundaria", length = 255) private String imagenSecundaria;
     @Column(nullable = false) private Integer activo = 1;
     @OneToMany(mappedBy = "producto", fetch = FetchType.LAZY)
     private List<ProductoVariante> variantes = new ArrayList<>();

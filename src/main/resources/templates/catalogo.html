@@ -7,7 +7,7 @@
   <link rel="stylesheet" th:href="@{/css/catalogo-patriota.css}">
   <link rel="stylesheet" th:href="@{/css/pedidos-patriota.css}">
   <link rel="stylesheet" th:href="@{/css/catalogo-tienda.css}">
-  <link rel="stylesheet" th:href="@{/css/catalogo-vitrina.css(v=18)}">
+  <link rel="stylesheet" th:href="@{/css/catalogo-vitrina.css(v=19)}">
 <link rel="stylesheet" th:href="@{/css/patriota-typography.css}"></head>
 <body class="catalogo-tienda-page">
   <div th:replace="~{fragments/header :: header(homeNav=false)}"></div>
@@ -35,13 +35,13 @@
         <article class="catalog-product" th:each="producto : ${productos}"
                  th:attr="data-category=${producto.categoria != null ? producto.categoria.nombre : 'UNIFORME DEPORTIVO'}">
           <div class="catalog-product__photo"
-               th:classappend="${producto.imagenPrincipal == 'patriota-camiseta-arena-frente.png' ? ' has-gallery' : ''}"
-               th:attr="data-gallery=${producto.imagenPrincipal == 'patriota-camiseta-arena-frente.png'}">
+               th:classappend="${producto.imagenSecundaria != null and !#strings.isEmpty(producto.imagenSecundaria) ? ' has-gallery' : ''}"
+               th:attr="data-gallery=${producto.imagenSecundaria != null and !#strings.isEmpty(producto.imagenSecundaria)}">
             <div class="catalog-product__gallery-track">
               <img th:if="${producto.imagenPrincipal != null and !#strings.isEmpty(producto.imagenPrincipal)}" th:src="@{/img/{file}(file=${producto.imagenPrincipal})}" th:alt="|${producto.nombre}, vista frontal|" loading="lazy">
-              <img th:if="${producto.imagenPrincipal == 'patriota-camiseta-arena-frente.png'}" th:src="@{/img/patriota-camiseta-arena-espalda.png}" th:alt="|${producto.nombre}, vista trasera|" loading="lazy">
+              <img th:if="${producto.imagenSecundaria != null and !#strings.isEmpty(producto.imagenSecundaria)}" th:src="@{/img/{file}(file=${producto.imagenSecundaria})}" th:alt="|${producto.nombre}, vista trasera|" loading="lazy">
             </div>
-            <span class="catalog-product__gallery-label" th:if="${producto.imagenPrincipal == 'patriota-camiseta-arena-frente.png'}" aria-hidden="true">Vista frontal <span>↔</span> Vista trasera</span>
+            <span class="catalog-product__gallery-label" th:if="${producto.imagenSecundaria != null and !#strings.isEmpty(producto.imagenSecundaria)}" aria-hidden="true">Vista frontal <span>↔</span> Vista trasera</span>
             <span class="catalog-product__placeholder" th:if="${producto.imagenPrincipal == null or #strings.isEmpty(producto.imagenPrincipal)}">PT</span>
             <span class="catalog-product__ref">REF. <span th:text="${producto.referencia}">PAT-001</span></span>
           </div>
