@@ -163,8 +163,9 @@
  .patriota-home-starline:before,.patriota-home-starline:after{width:clamp(35px,14vw,90px)}
  .patriota-home-page .patriota-home-slide__copy h1{font-size:clamp(54px,15vw,76px)}
  .patriota-home-page .patriota-home-slide__sub{font-size:12px;letter-spacing:.16em}
- .patriota-home-page .patriota-hero__actions{gap:10px;margin-top:23px;flex-wrap:wrap}
- .patriota-home-page .patriota-button{min-width:205px;min-height:52px;font-size:14px}
- .patriota-home-page .patriota-text-link{min-width:160px;min-height:52px;font-size:14px}
+ .patriota-home-page .patriota-hero__actions{gap:9px;margin-top:21px;flex-wrap:wrap}
+ .patriota-home-page .patriota-button{min-width:184px;min-height:48px;padding:5px 8px 5px 16px;gap:12px;font-size:13px}
+ .patriota-home-page .patriota-button__arrow{width:36px;height:36px;font-size:27px}
+ .patriota-home-page .patriota-text-link{min-width:146px;min-height:46px;padding:8px 14px;font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){.patriota-home-page .patriota-hero-art,.patriota-home-page .patriota-home-scroll-cue{animation:none!important;transform:none;translate:none}}

@@ -19,7 +19,7 @@ public class CuentaController {
     public CuentaController(CuentaService cuentas){this.cuentas=cuentas;}
 
     @ModelAttribute("fechaNacimientoMaxima")
-    public String fechaNacimientoMaxima(){return LocalDate.now().minusDays(1).toString();}
+    public String fechaNacimientoMaxima(){return LocalDate.now().minusYears(18).toString();}
 
     @GetMapping("/login") public String login(){return "login";}
     @PostMapping("/login") public String procesarLogin(@RequestParam String correo,@RequestParam("password") String password,@RequestParam(required=false) String continuar,HttpServletRequest request,RedirectAttributes flash){
@@ -34,6 +34,7 @@ public class CuentaController {
     }
     @GetMapping("/registro") public String registro(Model model){if(!model.containsAttribute("registroForm"))model.addAttribute("registroForm",new RegistroForm());return "registro";}
     @PostMapping("/registro") public String procesarRegistro(@Valid @ModelAttribute RegistroForm registroForm,BindingResult result,HttpServletRequest request,RedirectAttributes flash,Model model){
+        if(registroForm.getContrasena()!=null&&registroForm.getConfirmarContrasena()!=null&&!registroForm.getContrasena().equals(registroForm.getConfirmarContrasena()))result.rejectValue("confirmarContrasena","Mismatch","Las contraseñas no coinciden.");
         if(result.hasErrors()){model.addAttribute("registroForm",registroForm);return "registro";}
         try {cuentas.registrar(registroForm);HttpSession old=request.getSession(false);if(old!=null)old.invalidate();flash.addFlashAttribute("cuentaCreada","Tu cuenta se creó correctamente. Inicia sesión con tu correo y contraseña.");return "redirect:/login";}
         catch(IllegalArgumentException|IllegalStateException ex){model.addAttribute("errorRegistro",ex.getMessage());return "registro";}

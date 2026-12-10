@@ -14,9 +14,10 @@
   <link rel="stylesheet" th:if="${rolAyuda == 1}" th:href="@{/css/admin-panel-reference.css(v=1)}">
   <link rel="stylesheet" th:if="${rolAyuda == 1}" th:href="@{/css/admin-panel-beige.css(v=2)}">
   <link rel="stylesheet" th:href="@{/css/patriota-typography.css}">
-  <link rel="stylesheet" th:href="@{/css/centro-ayuda.css(v=4)}">
+  <link rel="stylesheet" th:href="@{/css/centro-ayuda.css(v=5)}">
+  <link rel="stylesheet" th:if="${rolAyuda == 1}" th:href="@{/css/admin-consistency.css(v=9)}">
 </head>
-<body th:class="${rolAyuda == 3 ? 'help-customer-page' : (rolAyuda == 2 ? 'seller-page admin-page help-role-page seller-role-page' : 'seller-page admin-page help-role-page')}">
+<body th:class="${rolAyuda == 3 ? 'help-customer-page' : (rolAyuda == 2 ? 'seller-page admin-page help-role-page seller-role-page' : 'seller-page admin-page help-role-page admin-role-help-page')}">
   <div class="dashboard-orbs" aria-hidden="true" th:if="${rolAyuda != 3}"><span class="dashboard-orb dashboard-orb--gold"></span><span class="dashboard-orb dashboard-orb--olive"></span><span class="dashboard-orb dashboard-orb--sage"></span></div>
 
   <aside class="seller-sidebar" id="admin-sidebar" th:if="${rolAyuda == 1}">

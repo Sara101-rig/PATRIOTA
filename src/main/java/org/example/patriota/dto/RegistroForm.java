@@ -16,6 +16,7 @@ public class RegistroForm {
     @NotBlank @Email @Size(max=100) private String correo;
     @NotBlank @Pattern(regexp="[0-9]{7,10}", message="Escribe un teléfono de 7 a 10 dígitos, sin letras ni símbolos.") private String telefono;
     @NotBlank @Size(max=100) private String direccion;
-    @NotBlank @Size(min=8,max=100) private String contrasena;
+    @NotBlank @Size(min=8,max=100) @Pattern(regexp="(?=.*[A-Z])(?=.*[^A-Za-z0-9\\s]).{8,100}", message="Usa de 8 a 100 caracteres, al menos una mayúscula y un carácter especial.") private String contrasena;
+    @NotBlank @Size(min=8,max=100) private String confirmarContrasena;
     @AssertTrue(message="Debes aceptar el tratamiento de datos personales para crear tu cuenta.") private boolean aceptaTratamientoDatos;
 }
